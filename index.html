@@ -433,6 +433,7 @@ body.intro .lang.ico { opacity: 0; pointer-events: none; }
     <ol class="gb-list" id="gb-list"></ol>
     <form class="gb-form" id="gb-form">
       <input id="gb-name" maxlength="24" data-i18n-ph="gbName" placeholder="你的名字" aria-label="你的名字">
+      <input type="checkbox" id="gb-bot" tabindex="-1" autocomplete="off" hidden aria-hidden="true">
       <textarea id="gb-text" maxlength="200" data-i18n-ph="gbText" placeholder="想說的話…" aria-label="想說的話"></textarea>
       <div class="row"><span class="msg" id="gb-msg" role="status"></span><button type="button" id="gb-close" data-i18n="gbClose">關閉</button><button type="submit" data-i18n="gbSign">簽名</button></div>
     </form>
@@ -863,10 +864,10 @@ const I18N = {
     putBack: '放回', bookHint: '點菜名端詳那道菜 · 點菜單外回到餐桌', enter: '入座', loading: '正在擺設餐桌…',
     ready: '輕觸入座 · 建議開啟聲音', land: '最佳觀賞為橫屏', noWebgl: '此瀏覽器無法啟用 WebGL', noLink: '這件作品的連結還沒設定', lang: 'EN', langLabel: 'Switch to English',
     stLive: '即時預覽', stWait: '停下後開始路徑追蹤', stBuild: '建立路徑追蹤…', stPt: (n, m) => `路徑追蹤 ${n} / ${m}`, stDone: (m) => `路徑追蹤完成 · ${m} 樣本`,
-    gbTitle: '留言簿', gbHint: '留下你的名字和一句話，大家都看得到', gbName: '你的名字', gbText: '想說的話…', gbSign: '簽名', gbClose: '關閉', gbEmpty: '還沒有人留言，成為第一個吧', gbLocal: '預覽模式：留言只存在你的瀏覽器', gbSaved: '簽好了，謝謝你', gbFail: '沒有送出，請稍後再試', gbNoWrite: '這裡只能閱讀留言', gbLoading: '正在翻開留言簿…', gbBook: '留言簿', gbBookSub: '簽下你的名字', gbAnon: '一位客人',
+    gbTitle: '留言簿', gbHint: '留下你的名字和一句話，大家都看得到', gbName: '你的名字', gbText: '想說的話…', gbSign: '簽名', gbClose: '關閉', gbEmpty: '還沒有人留言，成為第一個吧', gbLocal: '預覽模式：留言只存在你的瀏覽器', gbMail: '留下你的名字和一句話，會直接寄給我', gbSaved: '簽好了，謝謝你', gbFail: '沒有送出，請稍後再試', gbNoWrite: '這裡只能閱讀留言', gbLoading: '正在翻開留言簿…', gbBook: '留言簿', gbBookSub: '簽下你的名字', gbAnon: '一位客人',
     namePh: '你的名字', guideGlass: (n) => `${n ? n + '，' : ''}先拿一杯酒吧`, wallOut: ['窗外有一片草地', '去戶外坐坐  →'], wallGb: ['留言簿就在桌上 · 簽下名字', '摘回的花會紮成花束放在這裡'], posyTitle: '摘下的花', posyBack: '回到室內，花會紮成一束', bqReady: '你摘的花束好了，就在留言台上', bqSave: '把花束帶走 · 存成桌布', bqSaved: '桌布存好了', bqFail: '這裡無法下載，試試在瀏覽器中開啟',
     weather: '天氣', wSun: '晴天', wRain: '雨天', nWork: '精選作品', nAll: '所有作品', nAbout: '關於我', nGuest: '留言', nContact: '聯絡', wander: '四處走走', plStand: '花架', introWho: 'CINDY LAI 的作品集', introRole: '創意總監｜概念與體驗設計', mailHi: '寫信給我', narr0: '我總用自己喜歡的東西招待朋友。紅酒、白酒，還是一杯紅茶？先挑一杯吧！', narr0b: '桌上六道小點心都可以嚐嚐，希望有一道合你的胃口。', narr5: '這面牆上，貼著我過去的一些作品。挑一張看看吧。', narr2: '有什麼話想留給我嗎？桌上的本子，可以留下你來過的痕跡。', narrMail: '我在草地上用小花寫下了信箱。拖曳可以轉動視角，點一下白花，就能寫信給我。', narrGo: '前往下一站',
-    narr0n: '吃得還開心嗎？牆上還貼著我以前的作品，跟著蝴蝶過去看看吧', narr5n: '想多認識我一點嗎？沙發旁的小桌上，有一份我的報紙', narr4n: '謝謝你讀到這裡。有什麼想對我說的嗎？留言簿在花架上',
+    narr0n: '吃得還開心嗎？牆上還貼著我以前的作品，跟著蝴蝶過去看看吧', narr5n: '想多認識我一點嗎？扶手椅旁的小桌上，放著我的履歷', narr4n: '謝謝你讀到這裡。有什麼想對我說的嗎？留言簿在花架上',
     narr2n: '不想寫也沒關係。想直接聯絡我，就去草地上找找看', narr2s: '收到了，謝謝你！想直接聯絡我的話，去草地上找找看', narrEnd: '謝謝你來吃這頓飯。想再待一會兒，草地上的椅子可以坐坐', vTable: '餐桌', vOut: '戶外', vStand: '留言區', vWall: '拍立得牆', vLamp: '星燈', vSofa: '沙發', outBack: '回到室內', outHint: '點草地摘花 · 摘好的花會紮成花束', mailNote: '紙飛機送到了，寫信給我吧', mailOpen: '寫信', mailCopy: '複製', mailCopied: '已複製', mailClose: '關閉',
     bookSix: '六件作品 · 六道菜', bookFlip: '翻頁看每一道', bookView: '查看作品  →', bookMore: '更多作品  →', bookThanks: '謝謝你來用餐',
   },
@@ -876,10 +877,10 @@ const I18N = {
     putBack: 'Put back', bookHint: 'Click a course to hold it up · click off the menu to return', enter: 'Take a seat', loading: 'Setting the table…',
     ready: 'Tap to be seated · best with sound on', land: 'Best viewed in landscape', noWebgl: 'This browser cannot start WebGL', noLink: 'This work has no link yet', lang: '中', langLabel: '切換為中文',
     stLive: 'Live view', stWait: 'Path tracing starts when you pause', stBuild: 'Preparing the path tracer…', stPt: (n, m) => `Path tracing ${n} / ${m}`, stDone: (m) => `Path traced · ${m} samples`,
-    gbTitle: 'Guestbook', gbHint: 'Leave your name and a line; everyone can read it', gbName: 'Your name', gbText: 'A few words…', gbSign: 'Sign', gbClose: 'Close', gbEmpty: 'No one has signed yet. Be the first', gbLocal: 'Preview: your note stays in this browser only', gbSaved: 'Signed. Thank you', gbFail: 'Not sent. Please try again', gbNoWrite: 'You can read the notes here', gbLoading: 'Opening the guestbook…', gbBook: 'Guestbook', gbBookSub: 'sign your name', gbAnon: 'A guest',
+    gbTitle: 'Guestbook', gbHint: 'Leave your name and a line; everyone can read it', gbName: 'Your name', gbText: 'A few words…', gbSign: 'Sign', gbClose: 'Close', gbEmpty: 'No one has signed yet. Be the first', gbLocal: 'Preview: your note stays in this browser only', gbMail: 'Leave your name and a line; it comes straight to me', gbSaved: 'Signed. Thank you', gbFail: 'Not sent. Please try again', gbNoWrite: 'You can read the notes here', gbLoading: 'Opening the guestbook…', gbBook: 'Guestbook', gbBookSub: 'sign your name', gbAnon: 'A guest',
     namePh: 'Your name', guideGlass: (n) => `${n ? n + ', ' : ''}take a glass first`, wallOut: ['A MEADOW PAST THE WINDOW', 'GO AND SIT OUTSIDE  →'], wallGb: ['THE GUESTBOOK IS ON THE TABLE', 'PICKED FLOWERS ARE TIED HERE'], posyTitle: 'Picked', posyBack: 'Go back inside and they become a bouquet', bqReady: 'Your bouquet is ready, on the guestbook stand', bqSave: 'Take the bouquet · save as wallpaper', bqSaved: 'Wallpaper saved', bqFail: 'Downloads are blocked here; try opening the page in a browser',
     weather: 'Weather', wSun: 'Sunny', wRain: 'Rain', nWork: 'Work', nAll: 'All projects', nAbout: 'About', nGuest: 'Guestbook', nContact: 'Contact', wander: 'Wander', plStand: 'The flower stand', introWho: 'THE PORTFOLIO OF CINDY LAI', introRole: 'Creative Director | Concept & Experience Design', mailHi: 'Write to me', narr0: 'I like to welcome friends with the things I love. Red, white, or a cup of black tea? Pick one first!', narr0b: 'Six small bites on the table, all for tasting. I hope one is to your liking.', narr5: 'On this wall are some of the things I made before. Pick one to look at.', narr2: 'Anything you would like to tell me? The book on the table keeps a trace of your visit.', narrMail: 'I spelled my address in flowers on the lawn. Drag to look around; tap the white flowers to write to me.', narrGo: 'On to the next place',
-    narr0n: 'Enjoying it? There is more of my past work on the wall. Follow the butterfly', narr5n: 'Want to know me a little better? There is a newspaper about me by the armchair', narr4n: 'Thanks for reading this far. Anything you would like to tell me? The guestbook is on the flower stand',
+    narr0n: 'Enjoying it? There is more of my past work on the wall. Follow the butterfly', narr5n: 'Want to know me a little better? My CV is on the little table by the armchair', narr4n: 'Thanks for reading this far. Anything you would like to tell me? The guestbook is on the flower stand',
     narr2n: 'No need to write. To reach me directly, look out on the lawn', narr2s: 'Got it, thank you! To reach me directly, look out on the lawn', narrEnd: 'Thank you for coming to dinner. If you would like to stay a while, the chairs on the lawn are yours', vTable: 'The table', vOut: 'Outside', vStand: 'Guestbook', vWall: 'Polaroids', vLamp: 'The lamp', vSofa: 'The armchair', outBack: 'Back inside', outHint: 'Click the grass to pick flowers · they will be tied into a posy', mailNote: 'Your paper plane arrived. Write to me', mailOpen: 'Write', mailCopy: 'Copy', mailCopied: 'Copied', mailClose: 'Close',
     bookSix: 'six works · six courses', bookFlip: 'turn the page for each course', bookView: 'View the work  →', bookMore: 'More works  →', bookThanks: 'Thank you for dining',
   },
@@ -5975,12 +5976,14 @@ if (SEAT.name) { GUEST.name = SEAT.name; PAPERS.forEach((f) => f()); }
 
 /* ---------- the guestbook on the writing table ----------
    An open book; click it to read what guests have written and sign it. Entries are shared through the page's
-   database (one entry per person, theirs to rewrite); where that is not available (a local preview), a note
-   stays in this browser only and says so. Everything a guest writes is shown as plain text. */
+   database (one entry per person, theirs to rewrite); where that is not available (the GitHub site) a note is
+   mailed to Cindy through Web3Forms when GB_MAIL_KEY is set, the guest keeping a copy in their own browser;
+   with no key (a local preview) a note stays in this browser only and says so. Everything a guest writes is shown as plain text. */
+const GB_MAIL_KEY = 'e7dd7696-9011-488b-9173-30148a315581';   // (Web3Forms access key: notes signed on the GitHub site are mailed to the address it was made for)
 const Guestbook = (() => {
   const panel = document.getElementById('guestbook'), list = document.getElementById('gb-list'), note = document.getElementById('gb-note');
   const form = document.getElementById('gb-form'), nameIn = document.getElementById('gb-name'), textIn = document.getElementById('gb-text'), msg = document.getElementById('gb-msg');
-  let entries = [], mode = 'loading', db = null, uid = null;
+  let entries = [], mode = 'loading', db = null, uid = null, sending = false;
   // the book: a cloth cover and two pages, lying open
   const PW = 0.2, PH = 0.27, cv = document.createElement('canvas'); cv.width = 1536; cv.height = 1024;
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
@@ -6017,7 +6020,7 @@ const Guestbook = (() => {
       who.className = 'who'; what.className = 'what'; who.textContent = String(e.name || tr('gbAnon')).slice(0, 24); what.textContent = String(e.text || '').slice(0, 200);
       li.append(who, what); list.append(li);
     }
-    note.textContent = mode === 'local' ? tr('gbLocal') : mode === 'read' ? tr('gbNoWrite') : tr('gbHint');
+    note.textContent = mode === 'mail' ? tr('gbMail') : mode === 'local' ? tr('gbLocal') : mode === 'read' ? tr('gbNoWrite') : tr('gbHint');
     form.querySelector('[type=submit]').disabled = mode === 'read' || mode === 'loading';
     paintBook();
   }
@@ -6028,7 +6031,7 @@ const Guestbook = (() => {
       try { db = await C.use('db'); const user = await C.use('user'); uid = user ? await user.id() : null;
         if (db && user && (await user.can('data.write')) === false) mode = 'read'; } catch (e) { db = null; }
     }
-    if (!db) { mode = 'local'; entries = local(); render(); return; }
+    if (!db) { mode = GB_MAIL_KEY ? 'mail' : 'local'; entries = local(); render(); return; }
     if (mode !== 'read') mode = uid ? 'shared' : 'read';
     const timer = setTimeout(() => { if (!entries.length) render(); }, 10000);
     db.collection('guestbook').orderBy('at', 'desc').limit(80).onSnapshot((snap) => {
@@ -6040,13 +6043,19 @@ const Guestbook = (() => {
     const name = nameIn.value.trim().slice(0, 24), text = textIn.value.trim().slice(0, 200);
     if (!text && !name) return;
     const entry = { name, text, at: Date.now() };
+    if (sending) return; sending = true;   // (a note on its way by mail is not sent twice)
     try {
       if (mode === 'shared') await db.collection('guestbook').doc(uid).set(entry);
+      else if (mode === 'mail') {
+        const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ access_key: GB_MAIL_KEY, subject: `Dine with Cin 留言 · ${name || tr('gbAnon')}`, from_name: 'Dine with Cin', name: name || tr('gbAnon'), message: text, botcheck: document.getElementById('gb-bot').checked }) });
+        const j = await r.json().catch(() => ({})); if (!r.ok || !j.success) throw new Error(j.message || 'mail');
+        const all = [entry, ...local()].slice(0, 80); localStorage.setItem('dwc-guestbook', JSON.stringify(all)); entries = all; render(); }
       else if (mode === 'local') { const all = [entry, ...local()].slice(0, 80); localStorage.setItem('dwc-guestbook', JSON.stringify(all)); entries = all; render(); }
       else return;
       msg.textContent = tr('gbSaved'); textIn.value = ''; Sound.page();
       if (GB.onSigned) setTimeout(() => { hide(); GB.onSigned(entry, book); }, 900);   // (the page leaves the book as a paper plane)
-    } catch (err) { msg.textContent = tr('gbFail'); }
+    } catch (err) { msg.textContent = tr('gbFail'); } finally { sending = false; }
   });
   let open = false;
   function show() { open = true; nameIn.value = nameIn.value || GUEST.name; msg.textContent = ''; render(); panel.classList.add('on'); panel.setAttribute('aria-hidden', 'false'); Sound.page(); setTimeout(() => (nameIn.value ? textIn : nameIn).focus(), 300); }
