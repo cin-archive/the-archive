@@ -66,6 +66,27 @@ body.closed .acts,body.closed .count{opacity:0;pointer-events:none}
 body.globe:not(.view) #shareBar{opacity:1;transform:translate(-50%,0);pointer-events:auto;transition:opacity .6s 2s,transform .6s 2s}
 #shareBar button{height:44px;min-height:0;padding:0 20px;border-radius:999px;border:1px solid rgba(60,45,30,.16);background:var(--paper),#fbf9f4;font:400 15px/1 var(--df);letter-spacing:.08em;color:#5f574e;box-shadow:0 2px 0 #e3dccf,0 10px 24px rgba(0,0,0,.2)}
 #shareBar button.pri{background:#8a6818;color:#fff8e6;border-color:#8a6818;box-shadow:0 2px 0 #6a4f10,0 10px 24px rgba(0,0,0,.25)}
+.cardview{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;background:rgba(20,14,10,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cardview[hidden]{display:none}
+.cv-inner{width:min(420px,100%);display:grid;gap:12px;justify-items:center}
+.cv-frame{width:min(100%,calc((100dvh - 230px) * 2 / 3));aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:#2a1a10 var(--paper);box-shadow:0 20px 50px rgba(0,0,0,.45);position:relative}
+.cv-frame img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .3s}
+.cardview.busy .cv-frame img{opacity:.35}
+.cardview.busy .cv-frame::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;border:2px solid rgba(255,240,210,.3);border-top-color:#f3dc9a;animation:cvspin 1s linear infinite}
+@keyframes cvspin{to{transform:rotate(360deg)}}
+.cv-bgs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.cv-sw{min-height:0;height:40px;padding:0 12px 0 6px;border-radius:999px;display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,240,210,.25);background:rgba(255,250,240,.08);color:#f6ead2;font:400 13px/1 var(--df)}
+.cv-sw[aria-pressed=true]{border-color:#e6c26a;background:rgba(230,194,106,.18)}
+.cv-sw i{width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.sw-boughs i{background:radial-gradient(circle at 35% 40%,#c8183a 0 18%,transparent 20%),radial-gradient(circle at 68% 62%,#9a5ad8 0 16%,transparent 18%),linear-gradient(135deg,#2f6b45,#5b3a22)}
+.sw-stripe i{background:repeating-linear-gradient(-45deg,#c42032 0 5px,#f6eee1 5px 10px)}
+.sw-paper i{background:linear-gradient(135deg,#b02a38,#7c1220)}
+.sw-tartan i{background:linear-gradient(90deg,transparent 40%,rgba(140,26,36,.7) 40% 70%,transparent 70%),linear-gradient(0deg,#1d4a32 40%,rgba(140,26,36,.7) 40% 70%,#1d4a32 70%)}
+.cv-note{margin:0;font:400 12.5px/1.5 var(--df);color:rgba(246,234,210,.85);text-align:center;min-height:1.5em}
+.cv-row{display:flex;gap:10px}
+.cv-row button{height:44px;min-height:0;padding:0 22px;border-radius:999px;border:1px solid rgba(255,240,210,.3);background:transparent;color:#f6ead2;font:400 15px/1 var(--df);letter-spacing:.08em}
+.cv-row button.pri{background:#8a6818;border-color:#8a6818;color:#fff8e6}
+.cv-row button:disabled{opacity:.4}
 body.view #dock,body.view #undo,body.view #clear{display:none}
 #toast{position:fixed;left:50%;bottom:calc(var(--dh) + 12px);transform:translate(-50%,6px);padding:8px 16px;border-radius:999px;background:var(--panel);border:1px solid var(--rim);font-size:13px;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;white-space:nowrap;z-index:3}
 #toast.on{opacity:1;transform:translate(-50%,0)}
@@ -232,7 +253,8 @@ body.intro-on .topbar .acts,body.intro-on .topbar .count{opacity:0;pointer-event
   <div class="weRow"><span></span><button class="weBtn" id="geCancel" type="button">取消</button><button class="weBtn pri" id="geOk" type="button">包起來</button></div>
 </div>
 <div id="toast" role="status"></div>
-<div id="shareBar"><button id="shareLink" class="pri" type="button">分享網址</button><button id="shareImg" type="button">存成圖片</button></div>
+<div id="shareBar"><button id="shareImg" class="pri" type="button">分享卡片</button><button id="shareLink" type="button">複製連結</button></div>
+<div id="cardView" class="cardview" hidden><div class="cv-inner"><div class="cv-frame"><img id="cvImg" alt=""></div><div class="cv-bgs" id="cvBgs"></div><p class="cv-note" id="cvNote"></p><div class="cv-row"><button id="cvClose" type="button">關閉</button><button id="cvSave" class="pri" type="button">儲存卡片</button></div></div></div>
 <section class="dial" id="dock" aria-label="工具羅盤">
   <div class="ghostp l" id="ghostL" aria-hidden="true"></div><div class="ghostp r" id="ghostR" aria-hidden="true"></div>
   <div class="deck" id="deck">
@@ -2073,7 +2095,7 @@ const syncLang = () => {
   $('done').textContent = tr('完成', 'Done'); $('geTitle').textContent = tr('寫一張小卡', 'Write a gift tag'); $('geToL').textContent = tr('給', 'To'); $('geFromL').textContent = tr('來自', 'From'); $('geCancel').textContent = tr('取消', 'Cancel'); $('geOk').textContent = tr('包起來', 'Wrap it'); dial.setAttribute('aria-label', tr('工具羅盤', 'Tool dial'));
   syncUI(); if (dialReady) renderDial();
 };
-$('lang').addEventListener('click', () => { setTimeout(() => { $('shareLink').textContent = tr('分享網址', 'Share link'); $('shareImg').textContent = tr('存成圖片', 'Save picture'); if (GLOBE.on) $('done').textContent = VIEW ? tr('我也要做一棵', 'Make my own') : tr('繼續裝飾', 'Keep decorating'); }, 0); lang = lang === 'en' ? 'zh' : 'en'; store.set('gem-lang', lang); syncLang(); });
+$('lang').addEventListener('click', () => { setTimeout(() => { $('shareLink').textContent = tr('複製連結', 'Copy link'); $('shareImg').textContent = tr('分享卡片', 'Share card'); if (GLOBE.on) $('done').textContent = VIEW ? tr('我也要做一棵', 'Make my own') : tr('繼續裝飾', 'Keep decorating'); }, 0); lang = lang === 'en' ? 'zh' : 'en'; store.set('gem-lang', lang); syncLang(); });
 
 const setBg = (bg) => {
   document.documentElement.dataset.bg = bg; store.set('gem-bg', bg);
@@ -2867,31 +2889,135 @@ if (VIEW) unpack(VIEW).then(d => { shared = d; applyShared(d); if (typeof introT
   .catch(() => { VIEW = null; document.body.classList.remove('view'); load(); loadChains(); syncUI(); });
 // copy without the clipboard API (older Safari, or when it is refused)
 const copyText = (t) => { const ta = document.createElement('textarea'); ta.value = t; ta.style.cssText = 'position:fixed;opacity:0;top:0'; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} ta.remove(); return ok; };
+// the link: copied, never handed to a share sheet (some chat apps turn a shared URL into a mystery file)
 $('shareLink').addEventListener('click', () => {
   const url = shareURL; if (!url) { say(tr('連結準備中，再點一次', 'Preparing the link — tap again')); return; }
-  const text = tr('送你一棵我裝飾的寶石聖誕樹', 'A gem Christmas tree I decorated for you');
-  if (navigator.share && coarse) { navigator.share({ title: 'Glamorous Gem', text, url }).catch(() => {}); return; }
-  const done = () => say(tr('連結已複製，貼給對方就好', 'Link copied — paste it to them'));
+  const done = () => say(tr('連結已複製，貼到聊天裡就好', 'Link copied — paste it into a chat'));
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, () => { copyText(url) ? done() : say(url); });
   else copyText(url) ? done() : say(url);
 });
-// the picture: this very frame, framed 4:5 round the globe, with a small caption; shared to Photos on phones, downloaded elsewhere
-$('shareImg').addEventListener('click', () => {
-  renderFrame();
-  const c = renderer.domElement, W = 1080, H = 1350, out = document.createElement('canvas'); out.width = W; out.height = H; const g = out.getContext('2d');
-  const sc = Math.max(W / c.width, H / c.height), dw = c.width * sc, dh = c.height * sc;
-  const p = V(0, 1.6, 0); card.localToWorld(p).project(camera); const gy = (1 - (p.y + 1) / 2) * dh;
-  g.drawImage(c, (W - dw) / 2, THREE.MathUtils.clamp(H * 0.44 - gy, H - dh, 0), dw, dh);
-  const fade = g.createLinearGradient(0, H * 0.8, 0, H); fade.addColorStop(0, 'rgba(0,0,0,0)'); fade.addColorStop(1, 'rgba(0,0,0,.42)'); g.fillStyle = fade; g.fillRect(0, H * 0.8, W, H * 0.2);
-  g.textAlign = 'center'; g.fillStyle = '#fff8ea'; g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 12;
-  g.font = '86px "Pinyon Script", cursive'; g.fillText('Glamorous Gem', W / 2, H - 92);
-  g.font = '500 22px "Bodoni Moda", serif'; g.letterSpacing = '8px'; g.fillText('MAKING CHRISTMAS TREE', W / 2, H - 46); g.letterSpacing = '0px';
-  const url = out.toDataURL('image/png'), bin = atob(url.split(',')[1]), bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  const file = new File([bytes], 'glamorous-gem.png', { type: 'image/png' });
-  if (coarse && navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: 'Glamorous Gem' }).catch(() => {}); return; }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = 'glamorous-gem.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  say(tr('圖片已存好', 'Picture saved'));
-});
+/* ---------- the share card: a deckle-edged note with the wish and a QR code, our snow globe beside it, on a choice of backgrounds ---------- */
+const CARD_BGS = [['boughs', '樹枝寶石', 'Boughs & gems'], ['stripe', '紅白條紋', 'Candy stripe'], ['paper', '紅色紙張', 'Red paper'], ['tartan', '格紋毛呢', 'Tartan wool']];
+let cardBg = store.get('gem-cardbg', 'boughs'), cardFile = null, cardJob = 0, qrLib = null;
+if (!CARD_BGS.some(b => b[0] === cardBg)) cardBg = 'boughs';
+const loadQR = () => qrLib || (qrLib = new Promise((ok) => {
+  if (window.qrcode) { ok(window.qrcode); return; }
+  const urls = ['https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js', 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js'];
+  const next = (i) => { if (i >= urls.length) { ok(null); return; } const sc = document.createElement('script'); sc.src = urls[i]; sc.onload = () => (window.qrcode ? ok(window.qrcode) : next(i + 1)); sc.onerror = () => next(i + 1); document.head.appendChild(sc); };
+  next(0); }));
+const loadImg = (src) => new Promise((ok) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
+// the globe alone, on a transparent ground, seen a little from above
+const globeCut = () => {
+  const N = 900, rt = new THREE.WebGLRenderTarget(N, N, { samples: 4 }), cam = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
+  const c = V(0, 2.0, 0); card.localToWorld(c);
+  const dir = camera.position.clone().sub(c); dir.y = 0; if (dir.lengthSq() < 1e-6) dir.set(0, 0, 1); dir.normalize();
+  const dist = 3.75 / Math.tan(THREE.MathUtils.degToRad(14)); cam.position.copy(c).addScaledVector(dir, dist * Math.cos(0.22)); cam.position.y += dist * Math.sin(0.22); cam.lookAt(c);
+  const hide = [WORLD.grp, snow, doodles, floorShadow, shadowCatcher], vis = hide.map(o => o.visible); hide.forEach(o => { o.visible = false; });
+  const bg = scene.background; scene.background = null;
+  renderer.setRenderTarget(rt); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(scene, cam);
+  const buf = new Uint8Array(N * N * 4); renderer.readRenderTargetPixels(rt, 0, 0, N, N, buf);
+  renderer.setRenderTarget(null); renderer.setClearColor(0x000000, 1); scene.background = bg; hide.forEach((o, i) => { o.visible = vis[i]; }); rt.dispose();
+  const cv = document.createElement('canvas'); cv.width = cv.height = N; const cx = cv.getContext('2d'), img = cx.createImageData(N, N);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const s = ((N - 1 - y) * N + x) * 4, d = (y * N + x) * 4, a = buf[s + 3] / 255;
+    for (let k = 0; k < 3; k++) img.data[d + k] = a > 0 ? Math.round(255 * Math.min(1, toSRGB(Math.min(1, buf[s + k] / 255 / a)))) : 0;
+    img.data[d + 3] = buf[s + 3]; }
+  cx.putImageData(img, 0, 0); return cv; };
+const seeded = (n) => () => (n = (n * 16807) % 2147483647) / 2147483647;
+const grain = (g, W, H, amt, seed) => { const r = seeded(seed), im = g.getImageData(0, 0, W, H), d = im.data; for (let i = 0; i < d.length; i += 4) { const n = (r() - 0.5) * amt; d[i] += n; d[i + 1] += n; d[i + 2] += n; } g.putImageData(im, 0, 0); };
+const vignette = (g, W, H, a) => { const v = g.createRadialGradient(W / 2, H * 0.45, H * 0.3, W / 2, H * 0.45, H * 0.85); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, `rgba(0,0,0,${a})`); g.fillStyle = v; g.fillRect(0, 0, W, H); };
+const paintBg = async (g, W, H, key) => {
+  if (key === 'stripe') {
+    g.fillStyle = '#f6eee1'; g.fillRect(0, 0, W, H); g.save(); g.translate(W / 2, H / 2); g.rotate(-Math.PI / 4); g.fillStyle = '#c42032';
+    for (let x = -H * 1.2; x < H * 1.2; x += 120) g.fillRect(x, -H * 1.2, 60, H * 2.4);
+    g.fillStyle = 'rgba(255,255,255,.18)'; for (let x = -H * 1.2; x < H * 1.2; x += 120) g.fillRect(x + 6, -H * 1.2, 4, H * 2.4);
+    g.restore(); grain(g, W, H, 14, 11); vignette(g, W, H, 0.28); return; }
+  if (key === 'paper') {
+    const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#a81f2e'); gr.addColorStop(1, '#7c1220'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    const r = seeded(23); for (let i = 0; i < 60; i++) { const x = r() * W, y = r() * H, rr = 80 + r() * 260, m = g.createRadialGradient(x, y, 0, x, y, rr); m.addColorStop(0, `rgba(${r() < 0.5 ? '255,120,120' : '60,0,8'},.07)`); m.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = m; g.fillRect(x - rr, y - rr, rr * 2, rr * 2); }
+    g.lineCap = 'round'; for (let i = 0; i < 2600; i++) { const x = r() * W, y = r() * H, a = r() * 6.28, l = 4 + r() * 14; g.strokeStyle = `rgba(255,${200 + r() * 55 | 0},${190 + r() * 40 | 0},${0.06 + r() * 0.1})`; g.lineWidth = 0.6 + r(); g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+    for (let i = 0; i < 140; i++) { g.fillStyle = `rgba(235,195,110,${0.3 + r() * 0.5})`; g.beginPath(); g.arc(r() * W, r() * H, 0.6 + r() * 1.8, 0, 7); g.fill(); }
+    grain(g, W, H, 12, 5); vignette(g, W, H, 0.3); return; }
+  if (key === 'tartan') {
+    g.fillStyle = '#1d4a32'; g.fillRect(0, 0, W, H);
+    const sett = [[0, 150, '#8c1a24', 0.85], [190, 26, '#0f2a1c', 0.7], [260, 70, '#8c1a24', 0.6], [360, 8, '#e8c95a', 0.85], [400, 10, '#f3efe4', 0.7]], P = 470;
+    for (const [o, w, c, a] of sett) { g.globalAlpha = a * 0.62; g.fillStyle = c; for (let x = -P; x < W + P; x += P) g.fillRect(x + o, 0, w, H); for (let y = -P; y < H + P; y += P) g.fillRect(0, y + o, W, w); }
+    g.globalAlpha = 1;
+    // twill: fine diagonal threads, then fuzz
+    g.strokeStyle = 'rgba(0,0,0,.12)'; g.lineWidth = 1; for (let k = -H; k < W; k += 4) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k + H, H); g.stroke(); }
+    const r = seeded(41); for (let i = 0; i < 9000; i++) { const x = r() * W, y = r() * H, a = r() * 6.28, l = 2 + r() * 6; g.strokeStyle = `rgba(${r() < 0.5 ? '255,255,255' : '0,0,0'},${0.04 + r() * 0.06})`; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+    grain(g, W, H, 16, 9); vignette(g, W, H, 0.35); return; }
+  // boughs & gems: warm wood, the cover's paper-cut boughs round the edges, loose stones catching the light
+  const gr = g.createRadialGradient(W * 0.55, H * 0.45, 60, W * 0.5, H * 0.5, H * 0.8); gr.addColorStop(0, '#8a5a32'); gr.addColorStop(0.6, '#4e3019'); gr.addColorStop(1, '#24150b'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  grain(g, W, H, 18, 3);
+  const ims = (await Promise.all(BOUGH_SRC.map(loadImg))).filter(Boolean), r = seeded(77);
+  const spots = [[-0.05, 0.08, 40], [0.45, -0.04, 170], [1.02, 0.12, 150], [1.05, 0.42, 200], [-0.08, 0.45, 10], [-0.06, 0.82, -20], [0.5, 1.03, -10], [1.05, 0.9, 210], [0.22, 0.97, 20]];
+  if (ims.length) spots.forEach(([fx, fy, rot], i) => { const im = ims[i % ims.length], s = W * (0.85 + r() * 0.25); g.save(); g.translate(fx * W, fy * H); g.rotate(rot * Math.PI / 180); g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 24; g.shadowOffsetY = 12; g.drawImage(im, -s / 2, -s / 2, s, s); g.restore(); });
+  const stones = [[0.3, 0.07, 5], [0.62, 0.11, 7], [0.86, 0.12, 0], [0.06, 0.55, 12], [0.14, 0.88, 14], [0.7, 0.83, 8], [0.92, 0.96, 5], [0.5, 0.95, 9]];
+  for (const [fx, fy, t] of stones) { const im = await loadImg(gemThumb(t, pick(['oval', 'round', 'emerald', 'cushion', 'pear']))); if (!im) continue; const s = 150 + r() * 60; g.save(); g.translate(fx * W, fy * H); g.rotate((r() - 0.5) * 1.2); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 18; g.shadowOffsetY = 10; g.drawImage(im, -s / 2, -s / 2, s, s); g.restore(); }
+  const beam = g.createLinearGradient(0, 0, W, H); beam.addColorStop(0.2, 'rgba(255,214,150,0)'); beam.addColorStop(0.5, 'rgba(255,214,150,.12)'); beam.addColorStop(0.8, 'rgba(255,214,150,0)'); g.fillStyle = beam; g.fillRect(0, 0, W, H);
+  vignette(g, W, H, 0.4); };
+const deckle = (g, x, y, w, h, seed) => { const r = seeded(seed), pts = [], edge = (x0, y0, x1, y1, nx, ny) => { const L = Math.hypot(x1 - x0, y1 - y0), n = Math.round(L / 9); for (let i = 0; i < n; i++) { const u = i / n, b = Math.sin(u * L / 14) * 2.6 + (r() - 0.5) * 3.2; pts.push([x0 + (x1 - x0) * u + nx * b, y0 + (y1 - y0) * u + ny * b]); } };
+  edge(x, y, x + w, y, 0, -1); edge(x + w, y, x + w, y + h, 1, 0); edge(x + w, y + h, x, y + h, 0, 1); edge(x, y + h, x, y, -1, 0);
+  g.beginPath(); pts.forEach(([px, py], i) => (i ? g.lineTo(px, py) : g.moveTo(px, py))); g.closePath(); };
+const stamp = (g, x, y, w, h) => { // a red postage stamp with a gem tree drawn in fine line
+  g.save(); g.translate(x, y); g.rotate(-0.13); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 14; g.shadowOffsetY = 6;
+  g.fillStyle = '#fbf6ec'; g.beginPath(); g.rect(-w / 2, -h / 2, w, h); g.fill(); g.shadowColor = 'transparent';
+  g.globalCompositeOperation = 'destination-out'; const p = 9; for (let k = -w / 2; k <= w / 2; k += p * 2) { g.beginPath(); g.arc(k, -h / 2, p * 0.55, 0, 7); g.arc(k, h / 2, p * 0.55, 0, 7); g.fill(); } for (let k = -h / 2; k <= h / 2; k += p * 2) { g.beginPath(); g.arc(-w / 2, k, p * 0.55, 0, 7); g.arc(w / 2, k, p * 0.55, 0, 7); g.fill(); }
+  g.globalCompositeOperation = 'source-over'; const iw = w - 30, ih = h - 30; g.fillStyle = '#d62b33'; g.fillRect(-iw / 2, -ih / 2, iw, ih); g.strokeStyle = '#7a0f18'; g.lineWidth = 2; g.strokeRect(-iw / 2 + 8, -ih / 2 + 8, iw - 16, ih - 16);
+  g.strokeStyle = '#5a0a12'; g.lineWidth = 2.2; g.lineJoin = 'round';
+  [[-ih * 0.3, 0.16, 0.2], [-ih * 0.12, 0.25, 0.22], [ih * 0.07, 0.34, 0.24]].forEach(([ty, hw, th]) => { g.beginPath(); g.moveTo(0, ty - ih * th * 0.7); g.lineTo(-iw * hw, ty + ih * 0.12); g.lineTo(iw * hw, ty + ih * 0.12); g.closePath(); g.stroke(); });
+  g.strokeRect(-5, ih * 0.19, 10, ih * 0.1);
+  const gem = (cx, cy, s) => { g.beginPath(); g.moveTo(cx, cy - s); g.lineTo(cx + s * 0.75, cy - s * 0.25); g.lineTo(cx, cy + s); g.lineTo(cx - s * 0.75, cy - s * 0.25); g.closePath(); g.moveTo(cx - s * 0.75, cy - s * 0.25); g.lineTo(cx + s * 0.75, cy - s * 0.25); g.stroke(); };
+  [[0, -ih * 0.2, 9], [-iw * 0.12, -ih * 0.02, 8], [iw * 0.13, -ih * 0.05, 8], [-iw * 0.2, ih * 0.14, 9], [iw * 0.03, ih * 0.11, 10], [iw * 0.22, ih * 0.15, 8]].forEach(([cx, cy, s]) => gem(cx, cy, s));
+  g.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? 4 : 10; g.lineTo(Math.cos(a) * rr, -ih * 0.42 + Math.sin(a) * rr); } g.closePath(); g.stroke();
+  g.restore(); };
+const wrapLines = (g, text, maxW) => { const out = []; let line = ''; for (const ch of [...text]) { if (g.measureText(line + ch).width > maxW && line) { out.push(line); line = ch.trim() ? ch : ''; } else line += ch; } if (line) out.push(line); return out.slice(0, 3); };
+const composeCard = async (key) => {
+  const W = 1080, H = 1620, out = document.createElement('canvas'); out.width = W; out.height = H; const g = out.getContext('2d');
+  await Promise.race([Promise.all(['110px "Pinyon Script"', 'italic 44px "Playfair Display"', '500 40px "Playfair Display"', '40px "Cactus Classical Serif"'].map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 2000))]).catch(() => {});
+  const shot = globeCut(); let qrMod = await loadQR();
+  await paintBg(g, W, H, key);
+  // the note
+  const cx0 = 150, cy0 = 300, cw = 740, ch = 1000, mid = cx0 + cw / 2;
+  g.save(); g.translate(mid, cy0 + ch / 2); g.rotate(-0.012); g.translate(-mid, -(cy0 + ch / 2));
+  g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 30; g.shadowOffsetY = 14; deckle(g, cx0, cy0, cw, ch, 5); const pg = g.createLinearGradient(cx0, cy0, cx0 + cw, cy0 + ch); pg.addColorStop(0, '#fbf6e9'); pg.addColorStop(1, '#f1e8d4'); g.fillStyle = pg; g.fill(); g.shadowColor = 'transparent';
+  g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  g.fillStyle = '#8a1c25'; g.font = '112px "Pinyon Script", cursive'; g.fillText('Merry Christmas', mid, cy0 + 170);
+  const to = $('geTo').value.trim() || (shared && shared.to) || '', fr = $('geFrom').value.trim() || (shared && shared.fr) || '', wish = gIn.value.trim() || 'MERRY CHRISTMAS', latin = /^[\x00-\x7f]*$/.test(wish);
+  g.fillStyle = '#5f574e'; g.font = 'italic 42px "Playfair Display", "Cactus Classical Serif", serif'; if (to) g.fillText(`To ${to}`, mid, cy0 + 268);
+  g.fillStyle = '#2a2420'; g.font = latin ? '500 46px "Playfair Display", serif' : '48px "Cactus Classical Serif", "Noto Serif TC", serif'; if (latin) g.letterSpacing = '4px';
+  const ls = wrapLines(g, wish, cw - 140); ls.forEach((l, i) => g.fillText(l, mid, cy0 + 360 + i * 62)); g.letterSpacing = '0px';
+  g.fillStyle = '#5f574e'; g.font = 'italic 40px "Playfair Display", "Cactus Classical Serif", serif'; if (fr) g.fillText(`from ${fr}`, mid, cy0 + 380 + ls.length * 62 + 34);
+  g.strokeStyle = '#c9a03a'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(mid - 120, cy0 + 520 + ls.length * 40); g.lineTo(mid + 120, cy0 + 520 + ls.length * 40); g.stroke();
+  // the QR code, lower left of the note
+  const qx = cx0 + 64, qy = cy0 + ch - 330, qs = 250;
+  if (qrMod && shareURL) { try { const q = qrMod(0, 'L'); q.addData(shareURL); q.make(); const n = q.getModuleCount(), cell = qs / n;
+      g.fillStyle = '#fffdf7'; g.fillRect(qx - 14, qy - 14, qs + 28, qs + 28); g.fillStyle = '#2a2420';
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) g.fillRect(qx + c * cell, qy + r * cell, cell + 0.4, cell + 0.4);
+      g.textAlign = 'left'; g.fillStyle = '#5f574e'; g.font = '24px "Noto Sans TC", sans-serif'; g.fillText(tr('掃描打開', 'Scan to open'), qx, qy + qs + 50); g.fillText(tr('我做的聖誕樹', 'my Christmas tree'), qx, qy + qs + 82);
+    } catch (e) { qrMod = null; } }
+  g.restore();
+  stamp(g, 170, 330, 200, 248);
+  // our snow globe, standing at the note's lower right
+  const gs = 640; g.drawImage(shot, W - gs + 40, H - gs - 30, gs, gs);
+  g.textAlign = 'left'; g.fillStyle = key === 'stripe' ? 'rgba(60,20,20,.7)' : 'rgba(255,246,230,.8)'; g.font = '30px "Pinyon Script", cursive'; g.fillText('Glamorous Gem', 40, H - 34);
+  return { canvas: out, qr: !!(qrMod && shareURL) }; };
+const dataFile = (cv) => { const u = cv.toDataURL('image/png'), bin = atob(u.split(',')[1]), bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); return { file: new File([bytes], 'glamorous-gem-card.png', { type: 'image/png' }), url: u }; };
+const cardSwatches = () => { $('cvBgs').innerHTML = CARD_BGS.map(([k, zh, en]) => `<button type="button" class="cv-sw sw-${k}" data-k="${k}" aria-pressed="${k === cardBg}"><i></i><span>${tr(zh, en)}</span></button>`).join(''); };
+const buildCard = async () => {
+  const job = ++cardJob; cardFile = null; $('cvSave').disabled = true; $('cvNote').textContent = tr('卡片製作中…', 'Making your card…'); $('cardView').classList.add('busy');
+  if (!shareURL) { try { shareURL = location.origin + location.pathname + '#g=' + await pack(snapshot()); } catch (e) {} }
+  const res = await composeCard(cardBg); if (job !== cardJob) return;
+  const f = dataFile(res.canvas); cardFile = f.file; $('cvImg').src = f.url; $('cvSave').disabled = false; $('cardView').classList.remove('busy');
+  $('cvNote').textContent = res.qr ? tr('對方掃描卡片上的二維碼，就能打開你做的聖誕樹', 'Scanning the code opens your tree') : tr('二維碼暫時產生不了，卡片上會先沒有它', 'The QR code could not be made just now'); };
+$('shareImg').addEventListener('click', () => { cardSwatches(); $('cvClose').textContent = tr('關閉', 'Close'); $('cvSave').textContent = tr('儲存卡片', 'Save card'); $('cardView').hidden = false; buildCard(); });
+$('cvBgs').addEventListener('click', (e) => { const b = e.target.closest('.cv-sw'); if (!b || b.dataset.k === cardBg) return; cardBg = b.dataset.k; store.set('gem-cardbg', cardBg); cardSwatches(); buildCard(); });
+$('cvClose').addEventListener('click', () => { cardJob++; $('cardView').hidden = true; });
+$('cvSave').addEventListener('click', () => {
+  const file = cardFile; if (!file) return;
+  if (coarse && navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(() => {}); return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  say(tr('卡片已存好', 'Card saved')); });
 const snapAt = (obj, N, sc = thumbScene, cam = thumbCam, post = null) => {
   const rt = new THREE.WebGLRenderTarget(N, N), buf = new Uint8Array(N * N * 4), cv = document.createElement('canvas'); cv.width = cv.height = N;
   const cx = cv.getContext('2d'), img = cx.createImageData(N, N);
@@ -2952,9 +3078,10 @@ const branchImg = (seed) => {
 const introText = () => {
   if (VIEW && shared) { $('isub1').textContent = shared.fr ? tr(`${shared.fr} 送你一棵聖誕樹`, `${shared.fr} made you a Christmas tree`) : tr('有人送你一棵聖誕樹', 'Someone made you a Christmas tree');
     $('isub2').textContent = shared.to ? tr(`給 ${shared.to}`, `for ${shared.to}`) : ''; $('icap').textContent = tr('輕觸打開 ・ 建議開啟聲音', 'tap to open · sound on'); $('istart').firstElementChild.textContent = tr('打開禮物', 'Open the gift'); return; } $('isub1').textContent = tr('寶 石 聖 誕 樹', 'A TREE OF GEMS'); $('isub2').textContent = tr('挑選寶石｜掛上枝頭｜送給重要的人', 'pick a gem · hang it · send it'); $('icap').textContent = tr('輕觸開始 ・ 建議開啟聲音', 'tap to begin · sound on'); };
+let BOUGH_SRC = [];
 const buildIntro = () => {
   introText(); $('lang').addEventListener('click', () => setTimeout(introText, 0));
-  const boughs = [branchImg(7), branchImg(21), branchImg(33), branchImg(48), branchImg(61)];
+  const boughs = [branchImg(7), branchImg(21), branchImg(33), branchImg(48), branchImg(61)]; BOUGH_SRC = boughs.map(b => b.src);
   const LAY = [$('ibrL0'), $('ibrR0'), $('ibrL1'), $('ibrR1'), $('ibrL2'), $('ibrR2')];
   // three depths: back (big, dark, soft), middle, front (with the glinting stones); each side reaches past the middle
   // layout B: boughs sweep in only from the top-left and bottom-right corners, leaving the other two open
