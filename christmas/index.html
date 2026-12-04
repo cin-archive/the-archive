@@ -278,7 +278,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 {
 const $ = (id) => document.getElementById(id);
-let VIEW = /^#g=[zj]/.test(location.hash) ? location.hash.slice(3) : null, shared = null, shareURL = '';
+let VIEW = /^#g=[zjb]/.test(location.hash) ? location.hash.slice(3) : null, shared = null, shareURL = '';
 if (VIEW) document.body.classList.add('view');
 if (new URLSearchParams(location.search).get('from') === 'archive') document.getElementById('back').hidden = false;
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
@@ -1424,7 +1424,7 @@ const autoWrap = () => {
   const nAuto = chainList.filter(c => c.auto).length, turns = 2, n = 12, dir = nAuto % 2 ? 1 : -1;
   const yTop = YMAX - 0.3 - (nAuto % 3) * 0.18, yBot = YMIN + 0.2;
   const anchors = Array.from({ length: n }, (_, k) => ({ y: yTop + (yBot - yTop) * k / (n - 1), a: a0 + dir * k / (n - 1) * turns * Math.PI * 2 }));
-  const c = { k: pickChain, seed: Math.floor(rnd(1e9)), anchors, born: anchors.map(() => ++bornSeq), auto: true };
+  const c = { k: pickChain, seed: Math.floor(rnd(65536)), anchors, born: anchors.map(() => ++bornSeq), auto: true };
   chainList.push(c); buildChain(c); activeChain = null;
   MUSIC.chime(); saveChains(); syncUI(); say(tr('繞好了 · 復原一次就能整條拿掉', 'Wrapped · one undo takes the whole strand off'));
 };
@@ -2628,7 +2628,7 @@ cv.addEventListener('pointerup', e => {
     const y = THREE.MathUtils.clamp(p.y, YMIN, YMAX), a = Math.atan2(p.z, p.x);
     if (!activeChain || activeChain.k !== pickChain || activeChain.anchors.length >= 12) {
       if (chainList.length >= 15) { say(tr('鏈子夠多了，先復原幾條', 'That is plenty of strands — undo a few first')); return; }
-      activeChain = { k: pickChain, seed: Math.floor(rnd(1e9)), anchors: [], born: [] }; chainList.push(activeChain);
+      activeChain = { k: pickChain, seed: Math.floor(rnd(65536)), anchors: [], born: [] }; chainList.push(activeChain);
     }
     const c = activeChain;
     c.anchors.push({ y, a }); c.born.push(++bornSeq); buildChain(c);
@@ -2862,9 +2862,34 @@ dialReady = true; setCat(0); syncLang();
 const CUTK = CUTS.map(c => c[0]), SIZEK = SIZES.map(z => z[0]), BEADK = Object.keys(BEAD), r2 = (v) => Math.round(v * 100);
 function b64u(bytes) { let t = ''; for (let i = 0; i < bytes.length; i++) t += String.fromCharCode(bytes[i]); return btoa(t).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
 function ub64(str) { const bin = atob(str.replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(bin, ch => ch.charCodeAt(0)); }
-async function pack(obj) { const raw = new TextEncoder().encode(JSON.stringify(obj));
+// bit-packed tree (prefix 'b'): about a quarter the size of the JSON form, so the QR code stays coarse enough to scan
+const YQ = (y) => Math.round(THREE.MathUtils.clamp((y - YMIN) / (YMAX - YMIN), 0, 1) * 127), YD = (q) => YMIN + q / 127 * (YMAX - YMIN);
+const AQ = (a) => Math.round((((a % TAU2) + TAU2) % TAU2) / TAU2 * 256) & 255, AD = (q) => q / 256 * TAU2, TAU2 = Math.PI * 2;
+const TOPK = ['crystal', 'gold', 'silver', 'flake', 'bow'], BGK = ['white', 'black', 'red'], SHK = ['oval', 'bar', 'cushion'], MEK = ['gold', 'rose', 'silver'];
+function packBin(d) {
+  const bits = []; const put = (v, n) => { for (let i = n - 1; i >= 0; i--) bits.push((v >> i) & 1); };
+  const str = (t) => { const b = new TextEncoder().encode(t || ''), n = Math.min(b.length, 60); put(n, 6); for (let i = 0; i < n; i++) put(b[i], 8); };
+  put(2, 3); put(d.m === 'flat' ? 1 : 0, 1); put(Math.max(0, BGK.indexOf(d.bg)), 2); put(d.tc === 'white' ? 1 : 0, 1); put(Math.max(0, TOPK.indexOf(d.top)), 3);
+  put(Math.max(0, SHK.indexOf(d.p[0])), 2); put(Math.max(0, MEK.indexOf(d.p[1])), 2); put(d.p[2] ? 1 : 0, 1);
+  str(d.to); str(d.fr); str(d.w);
+  const gs = gems.slice(0, 70); put(gs.length, 7);
+  gs.forEach(g => { const u = g.userData; put(u.t, 5); put(CUTK.indexOf(u.s), 4); put(SIZEK.indexOf(u.z), 2); put(YQ(u.y), 7); put(AQ(u.a), 8); put(Math.round(THREE.MathUtils.clamp((u.j - 0.7) / 0.6, 0, 1) * 7), 3); });
+  const cs = chainList.filter(c => c.anchors.length >= 2 && c.fall == null).slice(0, 15); put(cs.length, 4);
+  cs.forEach(c => { put(BEADK.indexOf(c.k), 3); put(c.seed & 0xffff, 16); put(c.auto ? 1 : 0, 1); const an = c.anchors.slice(0, 12); put(an.length, 4); an.forEach(a => { put(YQ(a.y), 7); put(AQ(a.a), 8); }); });
+  const out = new Uint8Array(Math.ceil(bits.length / 8)); bits.forEach((b, i) => { if (b) out[i >> 3] |= 128 >> (i & 7); });
+  return 'b' + b64u(out); }
+function unpackBin(str) {
+  const by = ub64(str.slice(1)); let pos = 0; const get = (n) => { let v = 0; for (let i = 0; i < n; i++) { v = (v << 1) | ((by[pos >> 3] >> (7 - (pos & 7))) & 1); pos++; } return v; };
+  const str2 = () => { const n = get(6), b = new Uint8Array(n); for (let i = 0; i < n; i++) b[i] = get(8); return new TextDecoder().decode(b); };
+  get(3); const d = { m: get(1) ? 'flat' : 'real', bg: BGK[get(2)] || 'red', tc: get(1) ? 'white' : 'green', top: TOPK[get(3)] || 'crystal' };
+  d.p = [SHK[get(2)] || 'oval', MEK[get(2)] || 'gold', get(1)]; d.to = str2(); d.fr = str2(); d.w = str2();
+  d.g = []; for (let n = get(7), i = 0; i < n; i++) { const t = get(5), s = get(4), z = get(2), y = YD(get(7)), a = AD(get(8)), j = 0.7 + get(3) / 7 * 0.6; d.g.push([t, s, z, Math.round(y * 100), Math.round(a * 100), Math.round(j * 100)]); }
+  d.c = []; for (let n = get(4), i = 0; i < n; i++) { const k = get(3), seed = get(16), auto = get(1), m = get(4), flat = []; for (let q = 0; q < m; q++) flat.push(Math.round(YD(get(7)) * 100), Math.round(AD(get(8)) * 100)); d.c.push([k, seed, auto, flat]); }
+  return d; }
+async function pack(obj) { try { return packBin(obj); } catch (e) {}
+  const raw = new TextEncoder().encode(JSON.stringify(obj));
   try { const buf = await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer(); return 'z' + b64u(new Uint8Array(buf)); } catch (e) { return 'j' + b64u(raw); } }
-async function unpack(str) { const bytes = ub64(str.slice(1));
+async function unpack(str) { if (str[0] === 'b') return unpackBin(str); const bytes = ub64(str.slice(1));
   if (str[0] === 'z') { const buf = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer(); return JSON.parse(new TextDecoder().decode(buf)); }
   return JSON.parse(new TextDecoder().decode(bytes)); }
 function snapshot() { return { v: 1,
@@ -2990,16 +3015,16 @@ const composeCard = async (key) => {
   g.fillStyle = '#5f574e'; g.font = 'italic 40px "Playfair Display", "Cactus Classical Serif", serif'; if (fr) g.fillText(`from ${fr}`, mid, cy0 + 380 + ls.length * 62 + 34);
   g.strokeStyle = '#c9a03a'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(mid - 120, cy0 + 520 + ls.length * 40); g.lineTo(mid + 120, cy0 + 520 + ls.length * 40); g.stroke();
   // the QR code, lower left of the note
-  const qx = cx0 + 64, qy = cy0 + ch - 330, qs = 250;
-  if (qrMod && shareURL) { try { const q = qrMod(0, 'L'); q.addData(shareURL); q.make(); const n = q.getModuleCount(), cell = qs / n;
-      g.fillStyle = '#fffdf7'; g.fillRect(qx - 14, qy - 14, qs + 28, qs + 28); g.fillStyle = '#2a2420';
-      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) g.fillRect(qx + c * cell, qy + r * cell, cell + 0.4, cell + 0.4);
-      g.textAlign = 'left'; g.fillStyle = '#5f574e'; g.font = '24px "Noto Sans TC", sans-serif'; g.fillText(tr('掃描打開', 'Scan to open'), qx, qy + qs + 50); g.fillText(tr('我做的聖誕樹', 'my Christmas tree'), qx, qy + qs + 82);
+  const qs = 330, qx = cx0 + 70, qy = cy0 + ch - qs - 120;
+  if (qrMod && shareURL) { try { const q = qrMod(0, 'L'); q.addData(shareURL); q.make(); const n = q.getModuleCount(), cell = Math.floor(qs / n * 4) / 4, side = cell * n, m = cell * 4;
+      g.fillStyle = '#ffffff'; g.fillRect(qx - m, qy - m, side + 2 * m, side + 2 * m); g.fillStyle = '#111111';
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) g.fillRect(Math.round(qx + c * cell), Math.round(qy + r * cell), Math.ceil(cell), Math.ceil(cell));
+      g.textAlign = 'left'; g.fillStyle = '#5f574e'; g.font = '26px "Noto Sans TC", sans-serif'; g.fillText(tr('掃描打開我做的聖誕樹', 'Scan to open my Christmas tree'), qx - m, qy + side + m + 40);
     } catch (e) { qrMod = null; } }
   g.restore();
   stamp(g, 170, 330, 200, 248);
   // our snow globe, standing at the note's lower right
-  const gs = 640; g.drawImage(shot, W - gs + 40, H - gs - 30, gs, gs);
+  const gs = 600; g.drawImage(shot, W - gs + 70, H - gs - 20, gs, gs);
   g.textAlign = 'left'; g.fillStyle = key === 'stripe' ? 'rgba(60,20,20,.7)' : 'rgba(255,246,230,.8)'; g.font = '30px "Pinyon Script", cursive'; g.fillText('Glamorous Gem', 40, H - 34);
   return { canvas: out, qr: !!(qrMod && shareURL) }; };
 const dataFile = (cv) => { const u = cv.toDataURL('image/png'), bin = atob(u.split(',')[1]), bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); return { file: new File([bytes], 'glamorous-gem-card.png', { type: 'image/png' }), url: u }; };
