@@ -79,6 +79,7 @@ body.view #dock,body.view #undo,body.view #clear{display:none}
 .labels .nm{position:absolute;width:0;height:0;font:400 13px/1 var(--df);color:var(--soft);pointer-events:none;font-style:var(--dfs)}
 .labels .nm.on{color:var(--gold)}
 .labels .nm .ch{white-space:pre}
+.ib.back{display:grid;place-items:center;text-decoration:none;height:34px}.ib.back[hidden]{display:none}
 .ib.lang{font:500 15px/1 "Noto Sans TC",sans-serif}
 .dial{perspective:700px;--gx:280px}
 .item{position:absolute;width:58px;min-height:0;height:auto;padding:0;border:0;background:transparent;display:grid;justify-items:center;gap:0;transition:opacity .2s}
@@ -211,6 +212,7 @@ body.intro-on .topbar .acts,body.intro-on .topbar .count{opacity:0;pointer-event
 <div id="stage"><p id="err" hidden>3D 場景載入不了，請換用支援 WebGL 的瀏覽器再試。</p></div>
 <div class="topbar" id="topbar">
   <div class="lead">
+    <a class="ib back" id="back" href="../index.html" aria-label="The Archive" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>
     <button class="ib lang" id="lang" aria-label="Language">中</button>
     <button class="ib" id="music" aria-label="背景音樂" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
     <button class="ib" id="undo" aria-label="復原"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
@@ -256,6 +258,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 const $ = (id) => document.getElementById(id);
 let VIEW = /^#g=[zj]/.test(location.hash) ? location.hash.slice(3) : null, shared = null, shareURL = '';
 if (VIEW) document.body.classList.add('view');
+if (new URLSearchParams(location.search).get('from') === 'archive') document.getElementById('back').hidden = false;
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a);
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -1630,7 +1633,8 @@ const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), postMat); quad.frustu
 /* ---------- ui ---------- */
 const store = { get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { if (VIEW) return; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 // language: one at a time (中 / EN); the greeting itself may mix both
-let lang = store.get('gem-lang', /^zh/i.test(navigator.language || '') ? 'zh' : 'en');
+const QS = new URLSearchParams(location.search), FROM_ARCHIVE = QS.get('from') === 'archive';
+let lang = ['zh', 'en'].includes(QS.get('lang')) ? QS.get('lang') : store.get('gem-lang', /^zh/i.test(navigator.language || '') ? 'zh' : 'en');
 const tr = (zh, en) => lang === 'en' ? en : zh;
 const GEM_EN = ['Citrine', 'Peridot', 'Morganite', 'Imperial Topaz', 'Aquamarine', 'Ruby', 'Emerald', 'Amethyst', 'Sapphire', 'Diamond', 'Tanzanite', 'Garnet', 'Tsavorite', 'Paraíba', 'Champagne', 'Pink Sapphire', 'White Topaz'];
 const CUT_EN = { round: 'Round', oval: 'Oval', pear: 'Pear', marquise: 'Marquise', emerald: 'Emerald', asscher: 'Asscher', princess: 'Princess', cushion: 'Cushion', baguette: 'Baguette', trillion: 'Trillion', kite: 'Kite' };

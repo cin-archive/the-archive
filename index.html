@@ -89,6 +89,17 @@ body.outside .out-hint { opacity: 1; } body.over .out-hint { opacity: 0; }
   box-shadow: 0 6px 18px rgba(30, 20, 10, 0.18); border-radius: 2px; opacity: 0; transition: opacity .45s ease; }
 .fortune.on { opacity: 1; }
 /* Handwritten course title that appears over the food on hover, lines stepping down to the right */
+.globe-go { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 20px; background: rgba(44, 43, 37, 0.18); opacity: 0; transition: opacity .3s; }
+.globe-go[hidden] { display: none; }
+.globe-go.on { opacity: 1; }
+.gg-card { width: min(360px, 100%); padding: 26px 26px 20px; border-radius: 18px; background: #fbf8f1; box-shadow: 0 1px 0 #fff inset, 0 18px 50px rgba(40, 30, 20, 0.28); transform: translateY(8px) scale(.98); transition: transform .3s; }
+.globe-go.on .gg-card { transform: none; }
+.gg-card h3 { margin: 0 0 8px; font: 500 22px/1.2 var(--display); letter-spacing: 0.12em; color: var(--ink); }
+.gg-card p { margin: 0 0 20px; font: 400 14px/1.7 var(--body); color: var(--ink-soft); }
+.gg-row { display: flex; gap: 10px; justify-content: flex-end; }
+.gg-row button, .gg-row a { min-height: 42px; padding: 0 18px; border-radius: 999px; display: inline-flex; align-items: center; font: 500 14px var(--body); text-decoration: none; }
+.gg-row button { border: 1px solid var(--line); color: var(--ink-soft); background: transparent; }
+.gg-row a { background: var(--accent); color: #fbf6ec; border: 1px solid var(--accent); }
 .dish-label { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 2; display: grid; gap: 0.12em;
   font-family: "Archive Hand", "Kaiti TC", "STKaiti", serif; font-size: clamp(22px, 2.6vw, 34px); line-height: 1.15;
   color: #fbf6ec; text-shadow: 0 1px 2px rgba(40, 28, 18, 0.35), 0 2px 16px rgba(40, 28, 18, 0.35); letter-spacing: 0.06em; }
@@ -419,6 +430,8 @@ body.intro .lang.ico { opacity: 0; pointer-events: none; }
 <div id="fortune" class="fortune" role="status"></div>
 <p id="narr" class="narr" aria-live="polite"></p>
 <div id="dish-label" class="dish-label" aria-live="polite"></div>
+<div id="globe-label" class="dish-label" aria-hidden="true"></div>
+<div id="globe-go" class="globe-go" role="dialog" aria-modal="true" hidden><div class="gg-card"><h3></h3><p></p><div class="gg-row"><button id="globe-stay" type="button"></button><a id="globe-open" href="christmas/index.html" target="_blank" rel="noopener"></a></div></div></div>
 <div id="book-hint" class="book-hint" role="status" data-i18n="bookHint"></div>
 <button id="out-back" class="out-back" type="button" data-i18n="outBack">回到室內</button>
 <aside id="posy" class="posy" aria-live="polite"><p class="posy-title" data-i18n="posyTitle">摘下的花</p><div class="posy-list" id="posy-list"></div><p class="posy-note" data-i18n="posyBack">回到室內，花會紮成一束</p></aside>
@@ -2072,23 +2085,102 @@ const footedBowl = (r) => lathe(shell([[0, 0], [r * 0.55, 0], [r * 0.56, 0.003],
     TABLE_ITEMS.push([x, z, r]);
   });
 }
-{                                                                 // green heirloom tomatoes on an octagonal steel plate
-  const x = 0.27, z = 0.5;
-  put(lathe(shell([[0, 0], [0.05, 0], [0.052, 0.003], [0.066, 0.008], [0.068, 0.01]], [[0, 0.004], [0.05, 0.0045], [0.064, 0.009], [0.066, 0.01]]), 8), STEEL, x, z);
-  const tom = new THREE.SphereGeometry(1, 64, 32), p = tom.attributes.position;
-  for (let i = 0; i < p.count; i++) { const X = p.getX(i), Y = p.getY(i), Z = p.getZ(i), th = Math.atan2(Z, X), rib = 1 + 0.09 * Math.pow(Math.abs(Math.cos(4 * th)), 0.7) * (1 - Y * Y);
-    p.setXYZ(i, X * rib, Y * (Y > 0 ? 0.62 - 0.18 * Math.exp(-(X * X + Z * Z) / 0.04) : 0.68), Z * rib); }
-  tom.computeVertexNormals();
-  const tomMat = fruitSkin(new THREE.MeshPhysicalMaterial({ roughness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.2 }), { base: '#8cbb48', dark: 'rgb(70,110,35)', light: 'rgb(205,220,120)', streaks: 18, specks: 60, speckCol: 'rgba(230,240,190,0.5)', seed: 47, bumpScale: 0.2 });
-  const calyx = new THREE.MeshStandardMaterial({ color: 0x3d5a22, roughness: 0.6, side: THREE.DoubleSide });
-  [[-0.018, -0.012, 0.031, 0.4], [0.022, 0.016, 0.027, 2.0]].forEach(([dx, dz, R, ry]) => {
-    const t = new THREE.Group(); t.position.set(x + dx, TOP + 0.004 + R * 0.66, z + dz); t.rotation.y = ry; liveRoot.add(t);
-    CUTE.tomatoes.push({ g: t, y0: t.position.y, ry, t: -1 });
-    put(tom, tomMat, 0, 0, 0, t).scale.setScalar(R);
-    for (let k = 0; k < 5; k++) { const s = put(new THREE.CircleGeometry(0.008, 10).scale(0.32, 1, 1).translate(0, 0.008, 0), calyx, 0, 0, R * 0.5, t); s.rotation.set(-Math.PI / 2 + 0.35, 0, 0); s.rotation.order = 'YXZ'; s.rotation.y = k * TAU / 5; }
-    put(new THREE.CylinderGeometry(0.0016, 0.002, 0.008, 8), calyx, 0, 0, R * 0.55, t);
-  });
-  TABLE_ITEMS.push([x, z, 0.07]);
+{                                                                 // a little snow globe (the way into the gem Christmas tree, christmas/)
+  const x = 0.27, z = 0.5, g = new THREE.Group(); g.position.set(x, TOP, z); g.rotation.y = -0.35; g.userData.noBake = 'live'; g.userData.noLM = true; liveRoot.add(g);
+  const live = (m, shadow = true) => { m.userData.live = true; m.castShadow = shadow; m.receiveShadow = true; return m; };
+  const add = (m, parent = g, shadow = true) => { parent.add(live(m, shadow)); return m; };
+  const GR = 0.04, BR = 0.0365, BH = 0.031, CY = BH + Math.sqrt(GR * GR - BR * BR) - 0.0008;
+  const rn = mulberry32(1225);
+  const lacquer = new THREE.MeshPhysicalMaterial({ color: 0x6e1220, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.06, sheen: 0.3, sheenColor: new THREE.Color(0xff9aa8) });
+  const gold = new THREE.MeshPhysicalMaterial({ color: 0xe2bd68, metalness: 1, roughness: 0.2, clearcoat: 0.5 });
+  const v2 = (a) => a.map(([u, w]) => new THREE.Vector2(u, w));
+  // plinth: an ogee-moulded lacquer base, a row of gold beads, gold rims, and a gilded band of lettering
+  add(new THREE.Mesh(new THREE.LatheGeometry(v2([[0, 0], [0.054, 0], [0.0558, 0.0012], [0.0558, 0.0042], [0.0535, 0.0058], [0.0505, 0.0085], [0.0478, 0.013], [0.0468, 0.0185], [0.0472, 0.0225], [0.0486, 0.0248], [0.0478, 0.0272], [0.0442, 0.0292], [BR + 0.0012, 0.0302], [BR, BH], [0, BH]]), 128), lacquer));
+  [[0.0559, 0.0028, 0.0016], [0.0487, 0.0247, 0.0011], [BR + 0.0008, BH - 0.0004, 0.0012]].forEach(([r, y, t]) => { const m = add(new THREE.Mesh(new THREE.TorusGeometry(r, t, 10, 128), gold)); m.rotation.x = Math.PI / 2; m.position.y = y; });
+  { const n = 72, beads = live(new THREE.InstancedMesh(new THREE.SphereGeometry(0.0011, 8, 6), gold, n), false), d = new THREE.Object3D();
+    for (let k = 0; k < n; k++) { const a = k / n * TAU; d.position.set(Math.cos(a) * 0.0538, 0.0068, Math.sin(a) * 0.0538); d.updateMatrix(); beads.setMatrixAt(k, d.matrix); } g.add(beads); }
+  const band = canvasTex(1024, (ctx, S) => { ctx.clearRect(0, 0, S, S); const gr = ctx.createLinearGradient(0, S * 0.44, 0, S * 0.56); gr.addColorStop(0, '#fff3cc'); gr.addColorStop(0.5, '#e6c26a'); gr.addColorStop(1, '#a8781f');
+    ctx.fillStyle = gr; ctx.strokeStyle = gr; ctx.lineWidth = 3; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '500 70px "Bodoni Moda", serif'; ctx.letterSpacing = '22px'; ctx.fillText('MERRY CHRISTMAS', S / 2, S / 2 + 2);
+    [S / 2 - 60, S / 2 + 60].forEach((y) => { ctx.beginPath(); ctx.moveTo(60, y); ctx.lineTo(S - 60, y); ctx.stroke(); });
+    [70, S - 70].forEach((cx) => { ctx.beginPath(); for (let k = 0; k < 8; k++) { const a = -Math.PI / 2 + k * Math.PI / 4, r = k % 2 ? 6 : 16; ctx.lineTo(cx + Math.cos(a) * r, S / 2 + Math.sin(a) * r); } ctx.fill(); }); }, true);
+  band.repeat.set(1, 0.16); band.offset.set(0, 0.42);
+  const bandM = add(new THREE.Mesh(new THREE.CylinderGeometry(0.04695, 0.04745, 0.0105, 64, 1, true, -1.0, 2.0), new THREE.MeshPhysicalMaterial({ map: band, transparent: true, metalness: 0.9, roughness: 0.25 })), g, false); bandM.position.y = 0.0158;
+  // soft contact shade under the plinth (the cloth is baked, so the globe brings its own)
+  const ao = new THREE.Mesh(new THREE.PlaneGeometry(0.15, 0.15).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false,
+    map: canvasTex(128, (ctx, S) => { const r = ctx.createRadialGradient(S / 2, S / 2, S * 0.3, S / 2, S / 2, S / 2); r.addColorStop(0, 'rgba(46,30,20,0.38)'); r.addColorStop(0.35, 'rgba(46,30,20,0.16)'); r.addColorStop(1, 'rgba(46,30,20,0)'); ctx.fillStyle = r; ctx.fillRect(0, 0, S, S); }, true) }));
+  ao.position.y = 0.0012; ao.renderOrder = 1; g.add(ao);
+  // inside: a snowy mound, a fir dense with needles, a pearl garland and gem baubles, a gold star; two cottages behind
+  const snowMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.82 });
+  const mound = add(new THREE.Mesh(new THREE.SphereGeometry(BR * 1.5, 48, 14, 0, TAU, 0, 0.42), snowMat), g, false); mound.position.y = BH - BR * 1.5 * Math.cos(0.42) + 0.0003;
+  const moundTop = BH + BR * 1.5 * (1 - Math.cos(0.42)) - 0.0005, tree = new THREE.Group(); tree.position.y = moundTop - 0.0012; g.add(tree);
+  const TH = 0.044, TRR = 0.0158, rAt = (y) => TRR * Math.max(0, 1 - y / TH);
+  add(new THREE.Mesh(new THREE.CylinderGeometry(0.0016, 0.0022, 0.007, 8), new THREE.MeshStandardMaterial({ color: 0x4a3220, roughness: 0.9 })), tree).position.y = 0.0035;
+  add(new THREE.Mesh(new THREE.ConeGeometry(TRR * 0.72, TH * 0.92, 16), new THREE.MeshStandardMaterial({ color: 0x173f27, roughness: 1 })), tree).position.y = 0.004 + TH * 0.46;
+  { const n = 2600, needle = new THREE.ConeGeometry(0.00042, 0.0042, 3, 1, true).translate(0, 0.0021, 0), m = live(new THREE.InstancedMesh(needle, new THREE.MeshStandardMaterial({ roughness: 0.7, side: THREE.DoubleSide, flatShading: true }), n)), d = new THREE.Object3D(), c = new THREE.Color(), up = new THREE.Vector3(0, 1, 0), dir = new THREE.Vector3(), frost = new THREE.Color(0xeaf2f0);
+    const greens = [0x1e5534, 0x276a40, 0x2f7a4b, 0x3a8a55, 0x1a4a2e];
+    for (let k = 0; k < n; k++) { const y = 0.005 + TH * (1 - Math.sqrt(rn())) * 0.97, a = rn() * TAU, r = rAt(y - 0.004) * (0.75 + rn() * 0.3);
+      dir.set(Math.cos(a) * 0.8, -0.25 + rn() * 0.5, Math.sin(a) * 0.8).normalize(); d.position.set(Math.cos(a) * r, y, Math.sin(a) * r); d.quaternion.setFromUnitVectors(up, dir); d.scale.setScalar(0.8 + rn() * 0.5); d.updateMatrix(); m.setMatrixAt(k, d.matrix);
+      c.setHex(greens[Math.floor(rn() * greens.length)]); if (y > 0.004 + TH * 0.8 || rn() < 0.06) c.lerp(frost, 0.45 * rn()); m.setColorAt(k, c); }
+    tree.add(m); }
+  { const n = 140, pearl = live(new THREE.InstancedMesh(new THREE.SphereGeometry(0.00075, 8, 6), new THREE.MeshPhysicalMaterial({ color: 0xfbf6ee, roughness: 0.2, iridescence: 0.5, sheen: 1, sheenColor: new THREE.Color(0xffe8f0) }), n), false), d = new THREE.Object3D();
+    for (let k = 0; k < n; k++) { const f = k / n, y = 0.008 + f * TH * 0.78, a = f * 3.2 * TAU + 0.6, r = rAt(y - 0.004) + 0.0009; d.position.set(Math.cos(a) * r, y - 0.0018 * Math.sin(f * 3.2 * TAU * 3), Math.sin(a) * r); d.updateMatrix(); pearl.setMatrixAt(k, d.matrix); }
+    tree.add(pearl); }
+  { const cols = [0xc8183a, 0xf2c230, 0x2850c8, 0xff6fa8, 0x0f9a6a, 0x9a5ad8, 0xe8f0ff], gem = new THREE.OctahedronGeometry(0.0017, 0), capG = new THREE.CylinderGeometry(0.0006, 0.0006, 0.0008, 8);
+    for (let k = 0; k < 22; k++) { const y = 0.009 + rn() * TH * 0.72, a = rn() * TAU, r = rAt(y - 0.004) + 0.0012, hold = new THREE.Group(); hold.position.set(Math.cos(a) * r, y, Math.sin(a) * r); hold.rotation.y = -a; tree.add(hold);
+      const col = cols[k % cols.length], st = add(new THREE.Mesh(gem, new THREE.MeshPhysicalMaterial({ color: col, roughness: 0.02, metalness: 0.05, clearcoat: 1, emissive: col, emissiveIntensity: 0.22, flatShading: true })), hold, false); st.scale.set(0.8, 1.25, 0.8); st.position.y = -0.0022;
+      add(new THREE.Mesh(capG, gold), hold, false).position.y = -0.0001; } }
+  { const sh = new THREE.Shape(); for (let k = 0; k <= 16; k++) { const a = Math.PI / 2 + k * Math.PI / 8, r = k % 2 ? 0.0016 : (k % 4 ? 0.0034 : 0.0047); if (k) sh.lineTo(Math.cos(a) * r, Math.sin(a) * r); else sh.moveTo(Math.cos(a) * r, Math.sin(a) * r); }
+    const star = add(new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.0006, bevelEnabled: true, bevelThickness: 0.0006, bevelSize: 0.0004, bevelSegments: 2 }).center(), gold), tree, false); star.position.y = 0.004 + TH + 0.0035; }
+  const cottage = (hx, hz, w, h, wall, roof) => { const hg = new THREE.Group(); hg.position.set(hx, moundTop - 0.0012, hz); hg.rotation.y = Math.atan2(-hx, 0.2 - hz); g.add(hg); const d = w * 0.8;
+    add(new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({ color: wall, roughness: 0.7 })), hg).position.y = h / 2;
+    const rs = new THREE.Shape([new THREE.Vector2(-w / 2 - 0.0008, 0), new THREE.Vector2(w / 2 + 0.0008, 0), new THREE.Vector2(0, w * 0.55)]);
+    const rf = add(new THREE.Mesh(new THREE.ExtrudeGeometry(rs, { depth: d + 0.0016, bevelEnabled: false }).translate(0, 0, -(d + 0.0016) / 2), new THREE.MeshStandardMaterial({ color: roof, roughness: 0.6 })), hg); rf.position.y = h;
+    const ss = new THREE.Shape([new THREE.Vector2(-w * 0.36, w * 0.2), new THREE.Vector2(w * 0.36, w * 0.2), new THREE.Vector2(0, w * 0.6)]);
+    add(new THREE.Mesh(new THREE.ExtrudeGeometry(ss, { depth: d + 0.0008, bevelEnabled: true, bevelThickness: 0.0003, bevelSize: 0.0003, bevelSegments: 1 }).translate(0, 0, -(d + 0.0008) / 2), snowMat), hg, false).position.y = h;
+    add(new THREE.Mesh(new THREE.BoxGeometry(0.0016, 0.0042, 0.0016), new THREE.MeshStandardMaterial({ color: 0x8a4a3a })), hg).position.set(w * 0.22, h + w * 0.4, -d * 0.1);
+    const lit = new THREE.MeshBasicMaterial({ color: 0xffc46a, toneMapped: false }), dark = new THREE.MeshStandardMaterial({ color: 0x4a2e20 });
+    [[-w * 0.26, h * 0.62], [w * 0.26, h * 0.62]].forEach(([wx, wy]) => { const q = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.2, h * 0.22), lit); q.position.set(wx, wy, d / 2 + 0.0001); hg.add(q); });
+    const door = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.22, h * 0.42), dark); door.position.set(0, h * 0.21, d / 2 + 0.0001); hg.add(door);
+    const wr = new THREE.Mesh(new THREE.TorusGeometry(w * 0.07, w * 0.02, 6, 12), new THREE.MeshStandardMaterial({ color: 0x2f6b45 })); wr.position.set(0, h * 0.5, d / 2 + 0.0004); hg.add(wr);
+    for (let k = 0; k < 9; k++) { const u = k / 8, b = new THREE.Mesh(new THREE.SphereGeometry(0.00045, 6, 4), new THREE.MeshBasicMaterial({ color: [0xff5a4e, 0x6fe08a, 0xffd25a, 0xfff4dc][k % 4], toneMapped: false })); b.position.set(-w / 2 + u * w, h - 0.0004 - 0.0006 * Math.sin(u * Math.PI), d / 2 + 0.0012); hg.add(b); } };
+  cottage(-0.0205, -0.0125, 0.0115, 0.0105, 0xe9b8b0, 0x6d3a45); cottage(0.0215, -0.011, 0.0105, 0.0125, 0xf2dfb5, 0x3f5d74);
+  // snow in the water: settled on the mound until the globe is shaken
+  const N = 120, sp = new Float32Array(N * 3), sv = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) { const a = rn() * TAU, r = Math.sqrt(rn()) * BR * 0.92; sp.set([Math.cos(a) * r, moundTop + rn() * 0.0008, Math.sin(a) * r], i * 3); }
+  const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
+  const flakeTex = canvasTex(64, (ctx, S) => { const r = ctx.createRadialGradient(S / 2, S / 2, 0, S / 2, S / 2, S / 2); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.5, 'rgba(255,255,255,.9)'); r.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = r; ctx.fillRect(0, 0, S, S); }, true);
+  const flakes = new THREE.Points(sg, new THREE.PointsMaterial({ map: flakeTex, size: 0.0022, transparent: true, depthWrite: false })); flakes.frustumCulled = false; g.add(flakes);
+  const hit = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 12), new THREE.MeshBasicMaterial({ visible: false })); hit.position.y = 0.045; g.add(hit);
+  let shake = -1, stir = 0;
+  const step = (dt) => {
+    let any = false;
+    if (shake >= 0) { any = true; shake += dt; const k = shake, dec = Math.exp(-k * 3.2); g.rotation.set(Math.sin(k * 24) * 0.07 * dec, -0.35, Math.cos(k * 19) * 0.055 * dec); if (k > 1.6) { shake = -1; g.rotation.set(0, -0.35, 0); } }
+    let moving = false;
+    for (let i = 0; i < N; i++) { const o = i * 3; let vx = sv[o], vy = sv[o + 1], vz = sv[o + 2]; if (!vx && !vy && !vz) continue; moving = true;
+      let px = sp[o], py = sp[o + 1], pz = sp[o + 2]; const dr = Math.exp(-1.5 * dt); vx *= dr; vz *= dr; vy = Math.max(-0.007, vy * Math.exp(-1.2 * dt) - 0.02 * dt);
+      vx += -pz * 6 * stir * dt; vz += px * 6 * stir * dt; px += vx * dt; py += vy * dt; pz += vz * dt;
+      const dy = py - CY, d = Math.hypot(px, dy, pz), lim = GR - 0.003; if (d > lim) { const q = lim / d; px *= q; py = CY + dy * q; pz *= q; vx *= -0.3; vy *= -0.3; vz *= -0.3; }
+      if (py < moundTop) { py = moundTop; vx = vy = vz = 0; }
+      sp[o] = px; sp[o + 1] = py; sp[o + 2] = pz; sv[o] = vx; sv[o + 1] = vy; sv[o + 2] = vz; }
+    stir *= Math.exp(-0.6 * dt); if (moving) { any = true; sg.attributes.position.needsUpdate = true; }
+    return any; };
+  const shakeUp = () => { shake = 0; stir = 1;
+    for (let i = 0; i < N; i++) { const o = i * 3, r = Math.hypot(sp[o], sp[o + 2]) || 1; sv[o] = -sp[o + 2] / r * 0.05 + (rn() - 0.5) * 0.03; sv[o + 1] = 0.03 + rn() * 0.05; sv[o + 2] = sp[o] / r * 0.05 + (rn() - 0.5) * 0.03; } };
+  // a tap shakes the snow, then a small card asks before leaving: the tree opens in a new tab, so this table stays as it is
+  const card = document.getElementById('globe-go'), open = document.getElementById('globe-open');
+  const fill = () => { const zh = LANG === 'zh'; card.querySelector('h3').textContent = zh ? '寶石聖誕樹' : 'Glamorous Gem';
+    card.querySelector('p').textContent = zh ? '即將在新分頁打開一個小遊戲：挑選寶石、裝飾聖誕樹，做成一顆雪景球送給重要的人。' : 'A small game opens in a new tab: pick gems, dress a Christmas tree, and seal it in a snow globe for someone dear.';
+    open.textContent = zh ? '在新分頁打開' : 'Open in a new tab'; document.getElementById('globe-stay').textContent = zh ? '留在這裡' : 'Stay here';
+    open.href = `christmas/index.html?lang=${LANG}`; };
+  const close = () => { card.classList.remove('on'); setTimeout(() => { card.hidden = true; }, 300); };
+  const go = () => { shakeUp(); fill(); setTimeout(() => { card.hidden = false; void card.offsetWidth; card.classList.add('on'); }, 650); };
+  open.addEventListener('click', () => setTimeout(close, 200));
+  document.getElementById('globe-stay').addEventListener('click', close);
+  card.addEventListener('click', (e) => { if (e.target === card) close(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !card.hidden) close(); });
+  CUTE.globe = { g, hit, step, go, glassGeo: new THREE.SphereGeometry(GR, 72, 44, 0, TAU, 0, Math.acos(-(CY - BH) / GR)), CY };
+  TABLE_ITEMS.push([x, z, 0.06]);
 }
 /* ---------- flowers and grasses in coloured glass ----------
    Bud vases in amber, olive and clear glass (traced like the wine glasses, with water inside), each holding one
@@ -3156,6 +3248,9 @@ for (const m of glassParts) {
 }
 for (const m of liquidParts) { m.userData.pt = m.material; m.material = LIQUID.get(m.material); m.layers.set(L_LIQUID); }
 for (const m of wineParts) { m.userData.pt = m.material; m.material = redWineLite; }
+if (CUTE.globe) { const G = CUTE.globe, m = new THREE.Mesh(G.glassGeo, refractMat({ strength: 0.022, tint: [0.97, 0.99, 1], absorb: 0.15 }));
+  m.position.y = G.CY; m.renderOrder = 2; m.layers.set(L_GLASS); G.g.add(m);
+  const r = new THREE.Mesh(G.glassGeo, reflectMat({ env: 0.75, glint: 1.2 })); r.renderOrder = 4; m.add(r); m.userData.reflect = r; }
 
 /* Jelly: drawn in the glass pass, so it sees the scene behind it (including the flowers set inside it) through
    the capture. The ray's path through the box gives its thickness: thin edges stay clear, the middle turns
@@ -5779,7 +5874,7 @@ const Cute = (() => {
   blob.renderOrder = 2; blob.visible = false; scene.add(blob);   // (kept for the unbaked fallback only: the live shadow does this now)
   const _lp = new THREE.Vector3();
   const placeBlob = () => { lime.getWorldPosition(_lp); blob.position.set(_lp.x + 0.006, Math.max(TOP + 0.0012, _lp.y - R + 0.0006), _lp.z + 0.004); };
-  const targets = () => [lime, ...CUTE.olives.map((o) => o.m), ...CUTE.tomatoes.flatMap((t) => t.g.children.filter((c) => c.isMesh)), ...CUTE.votives.map((v) => v.hit), ...CUTE.plants.map((p) => p.hit)];
+  const targets = () => [lime, ...(CUTE.globe ? [CUTE.globe.hit] : []), ...CUTE.olives.map((o) => o.m), ...CUTE.tomatoes.flatMap((t) => t.g.children.filter((c) => c.isMesh)), ...CUTE.votives.map((v) => v.hit), ...CUTE.plants.map((p) => p.hit)];
   const dishMeshes = []; DISH_LABELS.forEach((d) => d.group.traverse((o) => { if (o.isMesh) dishMeshes.push(o); }));
   const busy = () => Inspect.active || FORTUNE.active || held || Outdoors.away;
   function pick(e) {
@@ -5836,6 +5931,7 @@ const Cute = (() => {
     else if (CUTE.tomatoes.find((x) => x.g === o.parent)) hop(CUTE.tomatoes.find((x) => x.g === o.parent));
     else if (CUTE.votives.find((x) => x.hit === o)) blow(CUTE.votives.find((x) => x.hit === o));
     else if (CUTE.plants.find((x) => x.hit === o)) nod(CUTE.plants.find((x) => x.hit === o), e);
+    else if (CUTE.globe && o === CUTE.globe.hit) { Sound.pop(panOf(CUTE.globe.g)); CUTE.globe.go(); }
     else used = false;
     if (used) { e.stopImmediatePropagation(); e.preventDefault(); touch(); }
   }, { capture: true });
@@ -5873,12 +5969,30 @@ const Cute = (() => {
       for (let k = 0; k < steps; k++) { p.v.x += (-p.a.x * 55 - p.v.x * 1.6) * h; p.v.y += (-p.a.y * 55 - p.v.y * 1.6) * h; p.a.addScaledVector(p.v, h); }
       p.sway.rotation.set(p.a.x * 0.25, 0, p.a.y * 0.25);        // a small nod at the neck, ringing down
     }
+    if (CUTE.globe && CUTE.globe.step(dt)) any = true;
     return any;
   }
   function reset() {
     if (L.away && !L.state) { limeHome.parent.attach(lime); lime.position.copy(limeHome.p); lime.quaternion.copy(limeHome.q); L.away = false; blob.material.opacity = 0; }
   }
   return { update, reset };
+})();
+
+/* ---------- the snow globe's name, on hover ---------- */
+(() => { if (!CUTE.globe) return;
+  const el = document.getElementById('globe-label'), ray = new THREE.Raycaster(), v = new THREE.Vector3(); let on = false;
+  const show = () => { if (on) return; on = true; const lines = LANG === 'zh' ? ['寶石', '聖誕樹'] : ['Glamorous', 'Gem'];
+    el.innerHTML = lines.map((ln) => `<span class="ln">${[...ln].map((c) => `<span class="ch">${c}</span>`).join('')}</span>`).join('');
+    let k = 0; el.querySelectorAll('.ch').forEach((c) => { c.style.transitionDelay = `${(k++) * 90}ms`; }); el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); };
+  const hide = () => { if (!on) return; on = false; el.querySelectorAll('.ch').forEach((c) => { c.style.transitionDelay = '0ms'; }); el.classList.remove('on'); };
+  const place = () => { CUTE.globe.g.getWorldPosition(v); v.y += 0.1; v.project(camera); const r = canvas.getBoundingClientRect(), w = el.offsetWidth, h = el.offsetHeight;
+    el.style.transform = `translate(${THREE.MathUtils.clamp(r.left + (v.x + 1) / 2 * r.width - w * 0.3, 16, innerWidth - w - 16)}px, ${THREE.MathUtils.clamp(r.top + (1 - v.y) / 2 * r.height - h, 86, innerHeight - h - 16)}px)`; };
+  addEventListener('pointermove', (e) => {
+    if (e.target !== canvas || e.buttons !== 0 || held || Book.reading || Inspect.active || !atTable()) { hide(); return; }
+    aim(e); ray.setFromCamera(pNdc, camera);
+    if (ray.intersectObject(CUTE.globe.hit, false).length) { show(); place(); } else hide();
+  });
+  canvas.addEventListener('pointerleave', hide);
 })();
 
 /* ---------- glints: a hint of what can be touched ----------
@@ -5911,7 +6025,7 @@ const Glints = (() => {
   add(POLAROIDS.spot, 0, 0.35, 0.016);   // (the polaroids open out into the wall of small projects)
   CUTE.votives.forEach((v) => add(v.g, 0.065, 0.02, 0.013, () => !v.out));
   CUTE.plants.forEach((p) => add(p.g, Math.min(0.3, topOf(p.sway) * 0.8), 0.03, 0.014));
-  CUTE.tomatoes.forEach((t, i) => { if (i === 0) add(t.g, 0.03, 0.03, 0.012); });
+  if (CUTE.globe) add(CUTE.globe.g, 0.09, 0.03, 0.014);
   let last = 0;
   function tick(now) {
     const t = now / 1000, off = Inspect.active || FORTUNE.active || held || Book.reading || Outdoors.away || paused;
