@@ -339,6 +339,15 @@ body.intro .lang.ico { opacity: 0; pointer-events: none; }
 .fo-nav { position: absolute; top: 50%; width: 44px; height: 44px; border-radius: 50%; background: rgba(42, 36, 29, 0.06); color: #2a241d; font: 400 20px/44px serif; text-align: center; cursor: pointer; padding: 0; }
 .fo-nav:hover { background: rgba(42, 36, 29, 0.12); } .fo-nav.p { left: 3vw; } .fo-nav.n { right: 3vw; }
 .fo-stage { position: relative; }
+/* a work with a site of its own: the folio holds that site instead of the plates */
+.fo-site, .fo-ext { display: none; }
+.folio.site .fo-stage, .folio.site .fo-dots, .folio.site .fo-text, .folio.site .fo-count { display: none; }
+.folio.site .fo-site { display: block; flex: 1; min-height: 0; position: relative; border-top: 1px solid rgba(42, 36, 29, 0.12); }
+.fo-site iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #f6f3ec; opacity: 0; transition: opacity .5s; }
+.fo-site.ready iframe { opacity: 1; }
+.folio.site .fo-ext { display: block; flex: 0 0 auto; color: #6b5e4f; font: 400 16px "Archive Hand", "Caveat", cursive; text-decoration: none; white-space: nowrap; }
+.folio.site .fo-ext:hover { color: #2a241d; }
+@media (max-width: 700px) { .folio.site .fo-ext { font-size: 0; } .folio.site .fo-ext::after { content: '↗'; font-size: 20px; } }
 .fo-dots { display: flex; gap: 6px; justify-content: center; margin-top: -14px; }
 .fo-dots i { width: 5px; height: 5px; border-radius: 50%; background: rgba(42, 36, 29, 0.2); transition: background .3s, width .3s; }
 .fo-dots i.on { width: 16px; border-radius: 3px; background: #2a241d; }
@@ -416,10 +425,11 @@ body.intro .lang.ico { opacity: 0; pointer-events: none; }
   <button class="inspect-close" type="button" data-i18n="putBack">放回</button>
 </section>
 <section id="folio" class="folio" role="dialog" aria-modal="true" aria-hidden="true">
-  <div class="fo-top"><button class="fo-back" id="fo-back" type="button"></button><div class="fo-head"><p class="fo-kicker" id="fo-kicker"></p><h2 class="fo-title" id="fo-title"></h2></div><span class="fo-count" id="fo-count"></span></div>
+  <div class="fo-top"><button class="fo-back" id="fo-back" type="button"></button><div class="fo-head"><p class="fo-kicker" id="fo-kicker"></p><h2 class="fo-title" id="fo-title"></h2></div><span class="fo-count" id="fo-count"></span><a class="fo-ext" id="fo-ext" target="_blank" rel="noopener"></a></div>
   <div class="fo-stage"><div class="fo-track" id="fo-track"></div><button class="fo-nav p" id="fo-prev" type="button" aria-label="previous">‹</button><button class="fo-nav n" id="fo-next" type="button" aria-label="next">›</button></div>
   <div class="fo-dots" id="fo-dots"></div>
   <div class="fo-text" id="fo-text"></div>
+  <div class="fo-site" id="fo-site"></div>
 </section>
 <section id="wall" class="wall" role="dialog" aria-modal="true" aria-hidden="true">
   <div class="wa-stage" id="wa-stage"><div class="wa-head" id="wa-head"></div></div>
@@ -5040,11 +5050,14 @@ function captureRoom() {
    read; click the right page to turn forward, the left page to turn back, a "view" line to open that work,
    anywhere off the book to look up again. A turning page is a strip bent around the spine: each column's angle
    lags a little behind the spine's, so the free edge trails and the page curls as it travels. */
-const WORKS = [                      // fill in titles, notes and links as the works are ready
-  { title: '古意與新感之間', en: 'Old Grace, New Pulse', note: '青花高足杯盛陳皮梨凍，山楂與茶凍。', noteEn: 'Pear jelly with tangerine peel in a blue-and-white stem cup; hawthorns, tea jelly.', url: '' },
+const WORKS = [                      // fill in titles, notes and links as the works are ready; a url opens that work's own site (works/…) in the folio
+  { title: '古意與新感之間', en: 'Old Grace, New Pulse', note: '青花高足杯盛陳皮梨凍，山楂與茶凍。', noteEn: 'Pear jelly with tangerine peel in a blue-and-white stem cup; hawthorns, tea jelly.', url: 'works/yuyao/',
+    site: ['同仁堂｜御藥傳奇 2.0', 'Tong Ren Tang: Imperial Legend 2.0'] },
   { title: 'SOAK', en: 'SOAK', note: '水晶冥想的體驗網站。', noteEn: 'An experience of crystal meditation.', url: '' },
-  { title: '津楚香舖', en: 'Jinchu Incense House', note: '讓等待成為一段可被設計的體驗。', noteEn: 'Waiting, made into an experience worth attention.', url: '' },
-  { title: 'Afterhours', en: 'Afterhours', note: '把日常城市轉化為可自由選擇的支線任務。', noteEn: 'The everyday city, turned into side quests you choose.', url: '' },
+  { title: '津楚香舖', en: 'Jinchu Incense House', note: '讓等待成為一段可被設計的體驗。', noteEn: 'Waiting, made into an experience worth attention.', url: 'works/jinchu/',
+    site: ['津楚香舖', 'Jinchu Incense House'] },
+  { title: 'Afterhours', en: 'Afterhours', note: '把日常城市轉化為可自由選擇的支線任務。', noteEn: 'The everyday city, turned into side quests you choose.', url: 'works/qianmen/',
+    site: ['同仁堂｜前門藥店中央區改造', 'Tong Ren Tang: Qianmen pharmacy, central hall renewal'] },
   { title: 'The Tube', en: 'The Tube', note: '倫敦地鐵主題酒吧的一盤小點，附一枚幸運餅。', noteEn: 'Small bites for an Underground-themed bar, with a fortune cookie.', url: '' },
   { title: 'Rebrand', en: 'Rebrand', note: '中醫藥內容平台：可信，也可親。', noteEn: 'A platform for Chinese medicine: trusted, and approachable.', url: '' },
 ];
@@ -5615,6 +5628,7 @@ const Folio = (() => {
   function forDish(d) {
     const w = WORKS[d.no - 1] || {}, pal = PLATE_PALETTES[(d.no - 1) % PLATE_PALETTES.length].slice(); pal[1] = d.accent || d.card || pal[1];
     const kicker = [`第 ${d.no} 道 · 作品`, `Course ${String(d.no).padStart(2, '0')} · Project`], P = PROJECTS[COURSE_PROJECT[d.no]];
+    if (w.url) return { kicker, title: w.site || [w.title, w.en], site: w.url };   // (its own site)
     if (P) return { kicker, title: [P.zh.t, P.en.t], intro: [P.zh.b, P.en.b], slides: pages(P, d.no * 10, pal) };
     // (not in the sheet: the course's own words, a plate for each)
     const zh = d.text || [], en = d.textEn || zh;
@@ -5632,6 +5646,7 @@ const Folio = (() => {
     document.getElementById('fo-back').textContent = zh ? '← 返回' : '← Back';
     document.getElementById('fo-kicker').textContent = L(cur.kicker);
     document.getElementById('fo-title').textContent = L(cur.title);
+    if (cur.site) { const x = document.getElementById('fo-ext'); x.href = cur.site; x.textContent = zh ? '新分頁開啟 ↗' : 'Open in a new tab ↗'; return; }
     track.innerHTML = cur.slides.map((s, i) => `<figure class="fo-slide" data-i="${i}"><img src="${s.img}" alt="${esc(L(s.h))}" draggable="false">`
       + `<figcaption class="fo-note ${i % 2 ? 'b' : 'a'}">${esc(L(s.n))}${arrow}</figcaption></figure>`).join('');
     dots.innerHTML = cur.slides.map(() => '<i></i>').join('');
@@ -5648,7 +5663,7 @@ const Folio = (() => {
     if (now || !changed) put(); else { text.classList.add('fade'); fadeT = setTimeout(put, 220); }
   }
   const centreOf = (k) => { const s = track.children[k]; return s ? s.offsetLeft + s.offsetWidth / 2 - track.clientWidth / 2 : 0; };
-  const go = (k, smooth = true) => { if (!cur) return; k = THREE.MathUtils.clamp(k, 0, cur.slides.length - 1); track.scrollTo({ left: centreOf(k), behavior: smooth ? 'smooth' : 'auto' }); setActive(k); };
+  const go = (k, smooth = true) => { if (!cur || cur.site) return; k = THREE.MathUtils.clamp(k, 0, cur.slides.length - 1); track.scrollTo({ left: centreOf(k), behavior: smooth ? 'smooth' : 'auto' }); setActive(k); };
   let raf = 0;
   track.addEventListener('scroll', () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; if (!cur) return;
     let best = 0, bd = Infinity; for (let k = 0; k < track.children.length; k++) { const d = Math.abs(centreOf(k) - track.scrollLeft); if (d < bd) { bd = d; best = k; } }
@@ -5663,11 +5678,21 @@ const Folio = (() => {
   document.getElementById('fo-prev').addEventListener('click', () => go(active - 1));
   document.getElementById('fo-next').addEventListener('click', () => go(active + 1));
   document.getElementById('fo-back').addEventListener('click', () => close());
+  const siteBox = document.getElementById('fo-site');
   function open(p) {
-    cur = p; active = 0; paint(); el.classList.add('on'); el.setAttribute('aria-hidden', 'false'); paged();
+    cur = p; active = 0; el.classList.toggle('site', !!p.site); paint(); el.classList.add('on'); el.setAttribute('aria-hidden', 'false'); paged();
+    if (p.site) {                                        // the work's own site, in a frame; Esc inside it puts it down too
+      siteBox.classList.remove('ready'); siteBox.replaceChildren();
+      const f = document.createElement('iframe'); f.title = L2(p.title); f.src = p.site;
+      f.addEventListener('load', () => { siteBox.classList.add('ready');
+        try { f.contentWindow.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); }); } catch (e) {} f.focus(); });
+      siteBox.append(f); return;
+    }
     requestAnimationFrame(() => { track.scrollLeft = 0; go(0, false); });
   }
-  function close() { if (!cur) return; cur = null; el.classList.remove('on'); el.setAttribute('aria-hidden', 'true'); paged(); }
+  const L2 = (v) => (LANG === 'zh' ? v[0] : v[1]);
+  function close() { if (!cur) return; const wasSite = !!cur.site; cur = null; el.classList.remove('on'); el.setAttribute('aria-hidden', 'true'); paged();
+    if (wasSite) setTimeout(() => { if (!cur) { siteBox.replaceChildren(); el.classList.remove('site'); } }, 500); }   // (after the fade)
   addEventListener('keydown', (e) => {
     if (!cur) return;
     if (e.key === 'Escape') { e.stopImmediatePropagation(); close(); }
