@@ -1730,7 +1730,7 @@ function mossOrchid(x, z, { r = 0.05, seed = 1, height = 0.2, toward = 0, flower
   }
   TABLE_ITEMS.push([x, z, r * 1.1]);
 }
-// 04 — Afterhours: an autumn sundae. A footed cream bowl on a dark wooden round tray, holding a scoop of ice cream
+// 04 — 藥店改造 (Pharmacy Renewal, the Qianmen pharmacy): an autumn sundae. A footed cream bowl on a dark wooden round tray, holding a scoop of ice cream
 // flecked with osmanthus, a pretzel, caramel pudding, a whole sugared persimmon, a fig wedge, a physalis in its
 // papery husk, tapioca pearls and a red maple leaf; a silver spoon and a fallen leaf on the tray.
 const mapleLeaf = (() => {                                       // a seven-lobed leaf, veins drawn on
@@ -1831,17 +1831,17 @@ const leafTex = (base, vein) => canvasTex(256, (ctx, s) => { ctx.fillStyle = bas
   put(new THREE.CylinderGeometry(0.0022, 0.0013, 0.1, 12).rotateZ(Math.PI / 2).scale(1, 0.55, 1.4).translate(0.05, 0.001, 0), silver, 0, 0, 0, spoon);   // a flattened, tapering handle
   const bowlS = new THREE.SphereGeometry(0.012, 32, 16, 0, TAU, Math.PI / 2, Math.PI / 2); const sp = put(bowlS, silver, -0.012, 0, 0.0045, spoon); sp.scale.set(1.25, 0.32, 0.85);
 
-  DISH_LABELS.push({ no: 4, lines: ['Afterhours'], linesEn: ['Afterhours'], titleEnLayout: ['AFTERHOURS', 'side quests of the everyday'], accent: '#93461f',
+  DISH_LABELS.push({ no: 4, lines: ['藥店', '改造'], linesEn: ['Pharmacy', 'Renewal'], titleEnLayout: ['PHARMACY RENEWAL', 'reimagining the familiar'], accent: '#93461f',
     group: dish, anchor: new THREE.Vector3(x, TOP + 0.13, z),
     text: [
-      '以「重新發現生活的樂趣」為核心命題，將日常城市轉化為可自由選擇的支線任務。',
-      '城市裡的支線任務',
-      '構想包含線上發布任務、自由創作與分享、線下窗口領取紙筆等輕量互動，初期優先探索線上的任務原型。',
+      '同仁堂前門藥店的中央區改造：從實際銷售場景出發，重新審視人、商品、空間與品牌之間的關係。',
+      '延續傳統信任感，重構現代體驗感',
+      '透過空間結構重組、傳統文化語彙的當代轉譯，以及照明與資訊系統的更新，探索歷史品牌在現代零售環境中的延續方式。',
     ],
     textEn: [
-      'At its heart: rediscovering the joy of daily life, turning the familiar city into side quests anyone is free to take up.',
-      'Side quests in the city',
-      'The idea spans light interactions: quests posted online, free creation and sharing, paper and pens to collect at a window in town. The first step explores the online quest prototype.',
+      'Renewing the central hall of Tong Ren Tang’s Qianmen pharmacy: starting from how the shop really sells, rethinking how people, products, space and brand meet.',
+      'Keep the old trust, rebuild the experience',
+      'Restructuring the space, translating traditional motifs for today, and renewing light and information: how a historic brand carries on in modern retail.',
     ] });
   TABLE_ITEMS.push([x, z, 0.12]);
 }
@@ -5052,11 +5052,11 @@ function captureRoom() {
    lags a little behind the spine's, so the free edge trails and the page curls as it travels. */
 const WORKS = [                      // fill in titles, notes and links as the works are ready; a url opens that work's own site (works/…) in the folio
   { title: '古意與新感之間', en: 'Old Grace, New Pulse', note: '青花高足杯盛陳皮梨凍，山楂與茶凍。', noteEn: 'Pear jelly with tangerine peel in a blue-and-white stem cup; hawthorns, tea jelly.', url: 'works/yuyao/',
-    site: ['同仁堂｜御藥傳奇 2.0', 'Tong Ren Tang: Imperial Legend 2.0'] },
+    site: ['同仁堂｜御藥傳奇－故宮特展', 'Tong Ren Tang: Imperial Legend, the Palace Museum exhibition'] },
   { title: 'SOAK', en: 'SOAK', note: '水晶冥想的體驗網站。', noteEn: 'An experience of crystal meditation.', url: '' },
   { title: '津楚香舖', en: 'Jinchu Incense House', note: '讓等待成為一段可被設計的體驗。', noteEn: 'Waiting, made into an experience worth attention.', url: 'works/jinchu/',
     site: ['津楚香舖', 'Jinchu Incense House'] },
-  { title: 'Afterhours', en: 'Afterhours', note: '把日常城市轉化為可自由選擇的支線任務。', noteEn: 'The everyday city, turned into side quests you choose.', url: 'works/qianmen/',
+  { title: '藥店改造', en: 'Pharmacy Renewal', note: '同仁堂前門藥店中央區改造。', noteEn: 'The central hall of Tong Ren Tang’s Qianmen pharmacy.', url: 'works/qianmen/',
     site: ['同仁堂｜前門藥店中央區改造', 'Tong Ren Tang: Qianmen pharmacy, central hall renewal'] },
   { title: 'The Tube', en: 'The Tube', note: '倫敦地鐵主題酒吧的一盤小點，附一枚幸運餅。', noteEn: 'Small bites for an Underground-themed bar, with a fortune cookie.', url: '' },
   { title: 'Rebrand', en: 'Rebrand', note: '中醫藥內容平台：可信，也可親。', noteEn: 'A platform for Chinese medicine: trusted, and approachable.', url: '' },
@@ -5606,7 +5606,7 @@ const PROJECTS = [
   {"zh": {"t": "北京the tube 酒吧設計", "s": "The Tube 酒吧", "role": "視覺設計", "ty": "酒吧品牌場景／空間概念／整合視覺設計", "b": "以倫敦地鐵為設計核心設計整個酒吧，包涵空間、視覺海報與節日內如", "sec": [["核心理念", "把倫敦地鐵的城市符號變成酒吧的空間語言，串起場域、海報與節慶內容。"], ["原始思考", "酒吧的辨識度不只出現在 LOGO 上，也發生在顧客走進場域、看到活動資訊或再次收到節慶邀請的每個瞬間。倫敦地鐵提供了一套已具公共記憶的視覺秩序：路線、站名、方向與轉乘。我希望把這些語彙轉譯成酒吧的品牌氛圍，讓主題可以延續到不同活動，而不在開幕後迅速耗盡新鮮感。"], ["設計取捨", "我把地鐵元素拆成可組合的視覺部件，而非將單一標誌重複貼滿空間。固定的識別元素負責維持熟悉感，活動標題、日期、節日主題則容許更自由的編排。這樣的系統可以兼顧場地的一致性與夜生活內容更新的速度。"], ["專案分析", "The Tube 以倫敦地鐵作為核心概念，具有直接可辨識的符號與路線文化。專案需要避免停留在表面裝飾，因此將地鐵系統的色彩、標記、站點與旅程聯想重新組織成酒吧空間及宣傳語言。現場氛圍、活動海報與節日視覺共用同一個主題世界。"], ["實作拆解", "概念定義：從地鐵站牌、路線和城市夜生活提取設計元素。\n場景視覺：規劃空間中的圖形、牆面與品牌識別關係。\n內容延展：設計活動海報與節慶主題，讓視覺可隨營運更新。"], ["項目價值", "建立具有鮮明故事世界的夜生活品牌場景，展現從空間概念到高頻宣傳內容的整合設計能力。"]]}, "en": {"t": "The Tube, Beijing", "s": "The Tube", "role": "Visual design", "ty": "Bar brand scene / spatial concept / integrated visuals", "b": "A whole bar designed around the London Underground: space, posters and festive content.", "sec": [["Concept", "Turning the London Underground's city symbols into the bar's spatial language, linking the room, posters and festive content."], ["Original thinking", "A bar's identity lives not only in its logo but in every moment: walking in, seeing an event, receiving the next festive invitation. The Underground offers a visual order already in public memory: lines, station names, directions, interchanges. I wanted to translate that into the bar's atmosphere, so the theme carries through every event instead of wearing thin after opening."], ["Design decisions", "I broke the Underground into combinable parts rather than repeating one sign everywhere. Fixed identity elements keep it familiar; event titles, dates and festive themes are freer. The system holds the venue together while keeping pace with nightlife."], ["Analysis", "The Underground offers instantly recognisable symbols and route culture. To avoid surface decoration, its colours, markings, stations and sense of journey were reorganised into the bar's space and promotion: atmosphere, event posters and festive visuals in one world."], ["Execution", "Concept: elements from station signs, lines and city nightlife.\nScene: graphics, walls and identity in the space.\nContent: event posters and festive themes that renew with operations."], ["Value", "A nightlife brand scene with a vivid story world: from spatial concept to frequent promotional content."]]}},
   {"zh": {"t": "Afterhours｜地球 Online（Self-Initiated）", "s": "Afterhours", "role": "發起人／概念與體驗設計（自發專案）", "ty": "Self-Initiated Series／體驗概念／城市任務／參與式互動", "b": "以「重新發現生活的樂趣」為核心命題，將日常城市轉化為可自由選擇的支線任務。構想包含線上發布任務、自由創作與分享、線下窗口領取紙筆等輕量互動，初期優先探索線上的任務原型。", "sec": [["核心理念", "將日常生活轉譯成可以自願認領的支線任務，讓成年人重新發現探索與創作的樂趣。"], ["原始思考", "我想探索的，是如何讓「玩」重新進入成年人的生活。許多日常行動已經被效率、績效與待辦事項佔據，純粹的好奇反而缺少舞台。若把熟悉城市看成有隱藏支線的世界，路過的熱狗店窗口可以留下謎語，一張紙可以成為創作起點，一段普通的散步也可能發生意料之外的故事。這個項目的核心是讓人重新感受到「原來我也可以這樣玩」。"], ["設計取捨", "我刻意不把連續簽到、等級排名或強制社交設為核心獎勵。參與者可以只做一個小任務、不分享結果，也不需要維持每日習慣。這能維持體驗的自願性，並減少把好奇心再次轉換成任務負擔的風險。初期我傾向先測試低門檻的線上任務，再探索實體窗口放置紙筆、任務卡或謎題的形式。"], ["專案分析", "當生活被效率與既定目標佔據，許多有趣的行動缺少自然發生的入口。Afterhours 從「如果把現實世界設計成一款自由探索的遊戲？」出發，以城市支線任務、手作創作與輕量互動為核心。參與者自行決定是否接受、完成、收藏或分享任務，避免連續打卡與成長 KPI 造成負擔。這是一個自發的體驗概念，仍需透過原型與真實參與驗證。"], ["實作拆解", "體驗命題：定義「重新發現生活的樂趣」，描繪自願參與、不強制社交的使用規則。\n互動機制：設計線上任務發布、日常創作指令，以及自由收藏與回饋的可能流程。\n實體接觸點：構想在城市窗口放置任務、紙筆或謎語，讓行人可以偶然參與。\n最小原型：優先以簡單線上互動或每日任務測試可理解性與參與意願；此項屬後續驗證計畫。"], ["項目價值", "作為 Self-Initiated Series 的開端，此案呈現自主定義問題、體驗規則設計與線上／線下接觸點整合的潛力。現階段為概念與原型方向，尚無已驗證的活躍用戶、留存或商業成效。"]]}, "en": {"t": "Afterhours · Earth Online", "s": "Afterhours", "role": "Initiator / concept and experience design (self-initiated)", "ty": "Self-initiated series / experience concept / city quests / participation", "b": "Rediscovering the joy of everyday life: the city as optional side quests, with online quests, free making and sharing, and paper and pens at street windows; online prototypes first.", "sec": [["Concept", "Everyday life translated into side quests you can freely take on, so adults rediscover the joy of exploring and making."], ["Original thinking", "I want to bring play back into adult life. Much of every day is taken by efficiency, targets and to-do lists, and pure curiosity has no stage. Seen as a world with hidden side quests, a hot-dog stand's window can leave a riddle, a sheet of paper can start something, an ordinary walk can turn into a story. The heart of it is the feeling: oh, I can play like this too."], ["Design decisions", "I deliberately left out streaks, rankings and forced sharing as rewards. People can do one small quest, share nothing, and keep no daily habit, so it stays voluntary and curiosity doesn't become another chore. I lean towards testing low-barrier online quests first, then paper, pens, quest cards or riddles at real windows."], ["Analysis", "When life is taken up by efficiency and set goals, many fun things have no natural way to happen. Afterhours asks: what if the real world were an open game? City side quests, making by hand and light interaction are the core; participants choose to accept, finish, keep or share, with no streaks or growth KPIs. It is a self-initiated concept, still to be tested with prototypes and real players."], ["Execution", "Premise: 'rediscover the joy of life', with voluntary, non-compulsory social rules.\nMechanics: posting quests online, daily making prompts, free keeping and feedback.\nPhysical touchpoints: quests, paper and pens or riddles at city windows, for chance play.\nSmallest prototype: simple online quests first, to test understanding and willingness (planned)."], ["Value", "The start of a self-initiated series: defining a question, designing rules for an experience and joining online and offline touchpoints. For now a concept and prototype direction."]]}},
 ];
-const COURSE_PROJECT = { 3: 4, 4: 36, 5: 35, 6: 6 };   // which project each course on the table stands for (1 and 2 keep their own words)
+const COURSE_PROJECT = { 3: 4, 5: 35, 6: 6 };   // which project each course on the table stands for (1 and 2 keep their own words)
 // the polaroid wall: every other project; the featured ones first, the unbuilt Kunbao Pill system last
 const WALL_PROJECTS = [34, 1, 31, 10, ...PROJECTS.map((_, i) => i).filter((i) => ![34, 1, 31, 10, 0, ...Object.values(COURSE_PROJECT)].includes(i)), 0];
 const SMALL_WORKS = WALL_PROJECTS.map((k) => [PROJECTS[k].zh.s, PROJECTS[k].en.s, PROJECTS[k].en.s.toUpperCase()]);
