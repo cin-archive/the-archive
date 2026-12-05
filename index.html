@@ -5466,7 +5466,7 @@ const Inspect = (() => {
   // the dish sits at the middle of the page (a little left on a wide screen, leaving room for the notes); its words around it
   // the dish takes about half the view: on a wide screen it sits right of centre with the words at the left middle;
   // on a tall one it fills the middle, the name and notes above it, what is on it in one paragraph below
-  const LAYOUT = () => (cur?.site ? (wide() ? { cw: 1.2, ch: 1.2, cy: 0, dx: -0.5, dy: -0.02, dishK: 0.52 } : { cw: 1.2, ch: 1.2, cy: 0, dx: 0, dy: 0.56, dishK: 0.25 })
+  const LAYOUT = () => (cur?.site ? (wide() ? { cw: 1.2, ch: 1.2, cy: 0, dx: -0.5, dy: -0.02, dishK: 0.78 } : { cw: 1.2, ch: 1.2, cy: 0, dx: 0, dy: 0.56, dishK: 0.34 })
     : wide() ? { cw: 1.2, ch: 1.2, cy: 0, dx: camera.aspect < 1.5 ? 0.12 : 0.16, dy: -0.02, dishK: camera.aspect < 1.5 ? 0.8 : 0.85 }
                                : { cw: 1.2, ch: 1.2, cy: 0, dx: 0.06, dy: -0.26, dishK: 0.62 });   // (big: about half the page, its edge may run off the side)
   const dist = () => cur.R / (half() * LAYOUT().dishK);
@@ -5524,7 +5524,13 @@ const Inspect = (() => {
     const f = document.createElement('iframe'); f.title = $('ds-name').textContent; f.src = cur.site.url;
     let shown = false;
     const show = () => { if (shown || !f.isConnected) return; shown = true; frameBox.classList.add('ready');
-      try { f.contentWindow.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); }); } catch (e) {} };
+      try { const w = f.contentWindow;
+        w.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+        // reading on eats the dish: how far down the site is read, that much of the dish is gone (and back, reading up)
+        const onScroll = () => { if (!cur?.bites || f.contentWindow !== w) return; const de = w.document.documentElement;
+          cur.eatP = THREE.MathUtils.clamp(w.scrollY / Math.max(1, de.scrollHeight - w.innerHeight), 0, 1); cur.rest = false; touch(); };
+        w.addEventListener('scroll', onScroll, { passive: true });
+      } catch (e) {} };
     f.addEventListener('load', show);
     const poll = setInterval(() => { if (!f.isConnected || shown) { clearInterval(poll); return; }
       try { const doc = f.contentDocument; if (doc && doc.URL !== 'about:blank' && doc.readyState !== 'loading' && doc.body) { clearInterval(poll); setTimeout(show, 120); } } catch (e) { clearInterval(poll); } }, 80);
@@ -5541,6 +5547,7 @@ const Inspect = (() => {
     cur = { d, home: { p: g.position.clone(), q: g.quaternion.clone() }, center: sph.center.clone().applyMatrix4(inv), R: sph.radius,
       t: 0, dir: 1, yaw: 0, pitch: 0.42, drag: null, spin: 0.22, time: 0, Dc: 1, site: WORKS[d.no - 1]?.url ? WORKS[d.no - 1] : null, loaded: false, rest: false };
     clearTimeout(dropT); dropSite(); panel.classList.toggle('screen', !!cur.site);
+    if (cur.site) { cur.bites = ediblesOf(g); cur.eatP = 0; }
     meshesOf(g).forEach((m) => { m.userData.cast = m.castShadow; m.castShadow = false;
       m.userData.ro = m.renderOrder; m.renderOrder = 20 + m.renderOrder;
       for (const mt of [].concat(m.material)) { if (mt.userData.tr === undefined) mt.userData.tr = mt.transparent; mt.transparent = true; } });
@@ -5554,10 +5561,34 @@ const Inspect = (() => {
     layoutCard(); card.visible = true;
     Sound.pickup(); touch();
   }
+  function ediblesOf(g) {
+    g.updateMatrixWorld(true);
+    const all = new THREE.Box3().setFromObject(g), S = all.getSize(new THREE.Vector3()), big = Math.max(S.x, S.y, S.z), b = new THREE.Box3(), c = new THREE.Vector3();
+    const mid = all.getCenter(new THREE.Vector3());
+    return g.children.filter((o) => o.visible && !o.isLight && !o.isCamera).map((o) => {
+      b.setFromObject(o); if (b.isEmpty()) return null; const sz = b.getSize(new THREE.Vector3()), d = Math.max(sz.x, sz.y, sz.z); b.getCenter(c);
+      return d > 0.003 && d < big * 0.42 ? { o, s0: o.scale.clone(), k: 1, goal: 1, y: c.y, r: Math.hypot(c.x - mid.x, c.z - mid.z) } : null;
+    }).filter(Boolean).sort((p, q) => (q.y - p.y) || (q.r - p.r));
+  }
+  function eat(dt) {                                   // true while a piece is still going (or coming back)
+    const B = cur.bites; if (!B?.length) return false;
+    const n = B.length, gone = Math.round(THREE.MathUtils.clamp(((cur.eatP || 0) - 0.04) / 0.86, 0, 1) * n);
+    let busy = false, bit = false;
+    B.forEach((p, i) => {
+      const goal = i < gone ? 0 : 1; if (goal === 0 && p.goal === 1) bit = true; p.goal = goal;
+      if (Math.abs(p.k - goal) < 0.002) return;
+      busy = true; p.k += (goal - p.k) * Math.min(1, dt * (goal ? 7 : 9)); if (Math.abs(p.k - goal) < 0.01) p.k = goal;
+      const k = p.k * p.k * (3 - 2 * p.k); p.o.scale.copy(p.s0).multiplyScalar(Math.max(0.0001, goal ? k : k * (1 + 0.25 * Math.sin(Math.PI * (1 - p.k)))));   // (a small swell, then gone)
+      p.o.visible = p.k > 0.01;
+    });
+    if (bit) try { Sound.crack(); } catch (e) {}
+    return busy;
+  }
+  function refill() { (cur?.bites || []).forEach((p) => { p.k = p.goal = 1; p.o.scale.copy(p.s0); p.o.visible = true; }); }
   let dropT = 0;
   function close() {
     if (!cur || cur.dir < 0) return;
-    cur.dir = -1; cur.rest = false; panel.classList.remove('on'); panel.setAttribute('aria-hidden', 'true');
+    cur.dir = -1; cur.rest = false; panel.classList.remove('on'); panel.setAttribute('aria-hidden', 'true'); refill();   // (back on the table it is whole again)
     if (cur.site) { if (document.activeElement?.tagName === 'IFRAME') document.activeElement.blur(); dropT = setTimeout(dropSite, 600); }
   }
   const ease = (k) => k * k * (3 - 2 * k);
@@ -5569,7 +5600,8 @@ const Inspect = (() => {
     cur.time += dt;
     if (cur.site && cur.dir > 0 && cur.t >= 1) {                 // the screen is up: the dish turns to a stop, then the room rests
       loadSite(); cur.coast = Math.max(0, (cur.coast ?? 1) - dt / 1.6);
-      if (!cur.drag) { if (cur.coast > 0) cur.yaw += cur.spin * dt * cur.coast * cur.coast; else if (cur.rest) return false; else cur.rest = true; }
+      const eating = eat(dt);
+      if (!cur.drag) { if (cur.coast > 0) cur.yaw += cur.spin * dt * cur.coast * cur.coast; else if (eating) cur.rest = false; else if (cur.rest) return false; else cur.rest = true; }
     } else if (!cur.drag) cur.yaw += cur.spin * dt * ease(cur.t);
     target(_tp, _tq);
     const e = ease(cur.t);
