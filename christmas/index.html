@@ -1810,29 +1810,34 @@ const MUSIC = (() => {
     c.connect(g); p.connect(pg); pg.connect(g); out(g, 1, 0.35);
     [c, m, p].forEach(o => { o.start(t); o.stop(t + len + 0.05); });
   };
-  // background track: decoded once, looped seamlessly, faded in from silence
-  let bgBuf = null, bgSrc = null, bgGain = null, bgLoading = null, firstPlay = true;
-  const loadTrack = () => bgLoading || (bgLoading = fetch('music.mp3').then(r => r.arrayBuffer()).then(a => new Promise((ok, no) => ctx.decodeAudioData(a, ok, no))).then(b => { bgBuf = b; return b; }));
-  const playTrack = () => loadTrack().then(() => {
-    if (!on || bgSrc) return;
-    bgGain = bgGain || (() => { const g = ctx.createGain(); g.connect(bus); return g; })();
-    const t = ctx.currentTime + 0.05, src = ctx.createBufferSource(); src.buffer = bgBuf; src.loop = true; src.connect(bgGain);
-    bgGain.gain.cancelScheduledValues(t); bgGain.gain.setValueAtTime(0.0001, t); bgGain.gain.exponentialRampToValueAtTime(0.7, t + (firstPlay ? 7 : 1.5)); firstPlay = false;
-    src.start(t); bgSrc = src;
-  }).catch(() => {});
+  // background track: an <audio> element, not Web Audio. The browser's own media player streams and decodes it on its own,
+  // so a busy frame (the 3D scene, a card being painted) can no longer starve the sound into crackles. The file already
+  // begins and ends in silence, so the plain loop is seamless enough. iOS ignores .volume: there it simply starts.
+  let el = null, fadeT = 0;
+  const track = () => el || (el = Object.assign(new Audio('music.mp3'), { loop: true, preload: 'auto', playsInline: true }));
+  const fadeTo = (v, ms, done) => { clearInterval(fadeT); const a = track(), v0 = a.volume, t0 = performance.now();
+    fadeT = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / ms); try { a.volume = v0 + (v - v0) * k; } catch (e) {} if (k >= 1) { clearInterval(fadeT); if (done) done(); } }, 50); };
+  let firstPlay = true;
+  const playTrack = () => { const a = track(); if (!on) return;
+    if (!a.paused) { if (fading0) { fading0 = false; fadeTo(0.62, 800); } return; } // turned back on while fading out
+    try { a.volume = 0; } catch (e) {} const p = a.play(); if (p && p.then) p.then(() => { firstPlay = false; }, () => {});
+    fadeTo(0.62, firstPlay ? 7000 : 1500); };
+  let fading0 = false;
   const init = () => {
-    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const AC = window.AudioContext || window.webkitAudioContext; try { ctx = new AC({ latencyHint: 'balanced' }); } catch (e) { ctx = new AC(); } // a roomier buffer: chimes stay clean while the GPU is busy
     // everything meets on one bus with a soft limiter, so music + chimes together never clip a phone speaker
     bus = ctx.createGain(); bus.gain.value = 0.9; const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -2; lim.knee.value = 4; lim.ratio.value = 6; lim.attack.value = 0.002; lim.release.value = 0.15; bus.connect(lim); lim.connect(ctx.destination);
     master = ctx.createGain(); master.gain.value = 0.17;
     const comp = ctx.createDynamicsCompressor(); master.connect(comp); comp.connect(bus);
-    const rev = ctx.createConvolver(), len = ctx.sampleRate * 2.2, ir = ctx.createBuffer(2, len, ctx.sampleRate);
+    const rev = ctx.createConvolver(), len = Math.round(ctx.sampleRate * 1.4), ir = ctx.createBuffer(2, len, ctx.sampleRate);
     for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
     rev.buffer = ir; wet = ctx.createGain(); wet.gain.value = 0.5; wet.connect(rev); rev.connect(master);
   };
   return {
-    start() { try { if (!ctx) init(); ctx.resume(); if (on) return; on = true; playTrack(); } catch (e) {} },
-    stop() { on = false; if (bgSrc && bgGain) { const t = ctx.currentTime, s0 = bgSrc; bgGain.gain.cancelScheduledValues(t); bgGain.gain.setValueAtTime(Math.max(0.0001, bgGain.gain.value), t); bgGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.6); setTimeout(() => { try { s0.stop(); } catch (e) {} }, 700); bgSrc = null; } },
+    start() { try { if (!ctx) init(); ctx.resume(); on = true; playTrack(); } catch (e) {} },
+    stop() { on = false; if (el && !el.paused) { fading0 = true; fadeTo(0, 600, () => { fading0 = false; if (!on) el.pause(); }); } },
+    // leaving the page (another app, the phone locked) pauses the music; coming back picks it up again
+    hide() { if (el) { clearInterval(fadeT); el.pause(); } },
     sfx(kind, alt = 0) { try { if (!ctx) init(); ctx.resume(); const t = ctx.currentTime + 0.01, D2 = bus;
       const nz = (len, f0, f1, q, vol, att = 0.05) => { const src = ctx.createBufferSource(), b = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * len), ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
         src.buffer = b; const bp = ctx.createBiquadFilter(), g = ctx.createGain(); bp.type = 'bandpass'; bp.Q.value = q; bp.frequency.setValueAtTime(f0, t); bp.frequency.exponentialRampToValueAtTime(f1, t + len);
@@ -1865,6 +1870,7 @@ $('music').addEventListener('click', () => { musicOn = !musicOn; store.set('gem-
 ['pointerdown', 'touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, () => { if (musicOn) MUSIC.start(); }, { capture: true }));
 if (musicOn) MUSIC.start();
 syncMusic();
+document.addEventListener('visibilitychange', () => { if (document.hidden) MUSIC.hide(); else if (musicOn) MUSIC.start(); });
 
 /* ---------- thumbnails rendered from the very same 3D stones and chains ---------- */
 const topThumbs = {};
