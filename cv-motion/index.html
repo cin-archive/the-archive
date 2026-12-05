@@ -109,6 +109,15 @@
   .award span{display:flex;align-items:center;width:244px;height:29px;padding-left:11px;background:var(--ink);color:var(--paper);font-size:14.5px;letter-spacing:.04em}
   .void{background:var(--ink);transform-origin:top center;overflow:hidden}
   .void canvas{position:absolute;inset:0;width:100%;height:100%}
+  /* the void carries a way out: a QR code to Dine with Cin, the whole square a link ("more info") */
+  .void .more{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+              gap:16px;color:var(--paper);text-decoration:none}
+  .void .qr{display:block;width:126px;height:126px;shape-rendering:crispEdges}
+  .void .more-t{font-family:var(--display);font-size:14px;letter-spacing:.24em;white-space:nowrap;padding-left:.24em}
+  .void .more-t i{display:inline-block;font-style:normal;transition:transform .3s ease}
+  .void .more:hover .more-t i,.void .more:focus-visible .more-t i{transform:translateX(4px)}
+  .void .more:focus-visible{outline:1px solid var(--paper);outline-offset:-6px}
+  html.embedded .void .more{display:none}   /* already inside Dine with Cin */
 
   /* ---------- P4 · capabilities ---------- */
   .cap-title{font-family:var(--display);font-weight:300;font-size:186px;line-height:1;white-space:nowrap;letter-spacing:-.005em}
@@ -185,7 +194,10 @@
     .proj .prole,.proj .en{font-size:15px}
     .proj .desc{font-size:15px;line-height:1.75;margin-top:8px}
     .award{margin-top:14px;gap:12px;flex-wrap:wrap}
-    #void{flex:0 0 auto!important;width:64px!important;height:77px!important;margin:48px 0 0 auto}
+    #void{flex:0 0 auto!important;width:136px!important;height:165px!important;margin:48px 0 0 auto}
+    .void .more{gap:10px}
+    .void .qr{width:88px;height:88px}
+    .void .more-t{font-size:11px}
 
     /* P4 */
     #band{position:relative!important;background:none;margin-top:4px}
@@ -342,7 +354,8 @@
       <div class="abs award" style="left:27px;top:405px"><img src="assets/tiger.png" alt="Tiger Roar"><span>2024年荣获虎啸奖 IP 打造银奖。</span></div>
     </div>
 
-    <div class="abs void" id="void" style="left:890px;top:1310px;width:190px;height:230px"><canvas></canvas></div>
+    <div class="abs void" id="void" style="left:890px;top:1310px;width:190px;height:230px"><canvas></canvas>
+      <a class="more" href="https://cin-archive.github.io/the-archive/" target="_top" aria-label="More info: Dine with Cin"><svg class="qr" viewBox="-4 -4 37 37" aria-hidden="true"><rect x="-4" y="-4" width="37" height="37" fill="#e6ddd0"/><path fill="#1d1b19" d="M0 0h7v1h-7zM8 0h3v1h-3zM12 0h3v1h-3zM17 0h1v1h-1zM22 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM11 1h2v1h-2zM14 1h1v1h-1zM19 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h1v1h-1zM13 2h2v1h-2zM16 2h1v1h-1zM18 2h2v1h-2zM22 2h1v1h-1zM24 2h3v1h-3zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM12 3h2v1h-2zM17 3h1v1h-1zM19 3h2v1h-2zM22 3h1v1h-1zM24 3h3v1h-3zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM11 4h1v1h-1zM13 4h2v1h-2zM16 4h1v1h-1zM18 4h2v1h-2zM22 4h1v1h-1zM24 4h3v1h-3zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h2v1h-2zM17 5h2v1h-2zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h7v1h-7zM9 7h3v1h-3zM13 7h2v1h-2zM18 7h1v1h-1zM0 8h1v1h-1zM3 8h10v1h-10zM14 8h4v1h-4zM19 8h1v1h-1zM21 8h1v1h-1zM24 8h1v1h-1zM26 8h3v1h-3zM0 9h1v1h-1zM2 9h4v1h-4zM8 9h1v1h-1zM11 9h5v1h-5zM19 9h1v1h-1zM23 9h2v1h-2zM26 9h2v1h-2zM0 10h2v1h-2zM3 10h4v1h-4zM8 10h1v1h-1zM11 10h1v1h-1zM14 10h4v1h-4zM20 10h2v1h-2zM24 10h1v1h-1zM26 10h1v1h-1zM0 11h1v1h-1zM3 11h1v1h-1zM5 11h1v1h-1zM8 11h2v1h-2zM11 11h2v1h-2zM14 11h1v1h-1zM17 11h1v1h-1zM19 11h4v1h-4zM25 11h1v1h-1zM28 11h1v1h-1zM0 12h2v1h-2zM6 12h3v1h-3zM10 12h1v1h-1zM12 12h1v1h-1zM16 12h1v1h-1zM20 12h1v1h-1zM22 12h2v1h-2zM28 12h1v1h-1zM0 13h1v1h-1zM4 13h1v1h-1zM8 13h1v1h-1zM12 13h2v1h-2zM15 13h1v1h-1zM18 13h1v1h-1zM20 13h3v1h-3zM24 13h5v1h-5zM2 14h2v1h-2zM6 14h1v1h-1zM9 14h1v1h-1zM12 14h1v1h-1zM14 14h2v1h-2zM17 14h6v1h-6zM26 14h1v1h-1zM28 14h1v1h-1zM0 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM14 15h1v1h-1zM18 15h1v1h-1zM23 15h1v1h-1zM26 15h1v1h-1zM28 15h1v1h-1zM1 16h2v1h-2zM6 16h1v1h-1zM9 16h3v1h-3zM13 16h1v1h-1zM15 16h1v1h-1zM18 16h1v1h-1zM20 16h1v1h-1zM23 16h1v1h-1zM25 16h1v1h-1zM0 17h1v1h-1zM2 17h1v1h-1zM4 17h2v1h-2zM7 17h5v1h-5zM15 17h1v1h-1zM18 17h3v1h-3zM24 17h1v1h-1zM26 17h2v1h-2zM0 18h2v1h-2zM3 18h1v1h-1zM5 18h3v1h-3zM13 18h1v1h-1zM15 18h2v1h-2zM19 18h4v1h-4zM24 18h2v1h-2zM28 18h1v1h-1zM0 19h3v1h-3zM4 19h2v1h-2zM8 19h3v1h-3zM13 19h1v1h-1zM18 19h1v1h-1zM21 19h2v1h-2zM25 19h2v1h-2zM0 20h4v1h-4zM5 20h4v1h-4zM10 20h3v1h-3zM16 20h2v1h-2zM19 20h9v1h-9zM8 21h3v1h-3zM13 21h3v1h-3zM17 21h4v1h-4zM24 21h2v1h-2zM0 22h7v1h-7zM8 22h2v1h-2zM12 22h2v1h-2zM15 22h1v1h-1zM17 22h4v1h-4zM22 22h1v1h-1zM24 22h2v1h-2zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM11 23h1v1h-1zM14 23h1v1h-1zM17 23h1v1h-1zM19 23h2v1h-2zM24 23h1v1h-1zM0 24h1v1h-1zM2 24h3v1h-3zM6 24h1v1h-1zM8 24h4v1h-4zM13 24h3v1h-3zM19 24h7v1h-7zM27 24h1v1h-1zM0 25h1v1h-1zM2 25h3v1h-3zM6 25h1v1h-1zM8 25h3v1h-3zM14 25h5v1h-5zM20 25h2v1h-2zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h3v1h-3zM6 26h1v1h-1zM9 26h1v1h-1zM15 26h1v1h-1zM17 26h1v1h-1zM19 26h3v1h-3zM23 26h2v1h-2zM26 26h3v1h-3zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h3v1h-3zM15 27h1v1h-1zM23 27h1v1h-1zM25 27h2v1h-2zM28 27h1v1h-1zM0 28h7v1h-7zM8 28h5v1h-5zM14 28h1v1h-1zM18 28h4v1h-4zM23 28h2v1h-2z"/></svg><span class="more-t">MORE INFO <i>›</i></span></a></div>
   </div>
 </section>
 
@@ -414,6 +427,7 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script>
 gsap.registerPlugin(ScrollTrigger);
+try { if (window.top !== window.self) document.documentElement.classList.add('embedded'); } catch (e) { document.documentElement.classList.add('embedded'); }
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MQ = '(max-width:600px)', M = matchMedia(MQ).matches;   // phone: fluid single column
 const stage = document.getElementById('stage');
@@ -1059,6 +1073,7 @@ function buildP3(){
     .from(st3([[1080,1310]]), { scale:0, rotate:-90, duration:.2, ease:'back.out(2)' }, 0)
     .to(voidLine, { strokeDashoffset:0, duration:.5, ease:'none' }, 0)
     .from('#void', { scaleY:0, duration:.6, ease:'power2.inOut' }, .3)
+    .from('#void .more', { opacity:0, y:10, duration:.3, ease:'power2.out' }, .7)
     .from(st3([[698,1540],[890,1540],[1080,1540]]), { scale:0, rotate:-90, duration:.2, ease:'back.out(2)', stagger:.06 }, .75);
 }
 
