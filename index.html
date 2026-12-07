@@ -5167,7 +5167,8 @@ const WORKS = [                      // fill in titles, notes and links as the w
   { title: '藥店改造', en: 'Pharmacy Renewal', note: '同仁堂前門藥店中央區改造。', noteEn: 'The central hall of Tong Ren Tang’s Qianmen pharmacy.', url: 'works/qianmen/',
     site: ['同仁堂｜前門藥店中央區改造', 'Tong Ren Tang: Qianmen pharmacy, central hall renewal'] },
   { title: 'The Tube', en: 'The Tube', note: '倫敦地鐵主題酒吧的一盤小點，附一枚幸運餅。', noteEn: 'Small bites for an Underground-themed bar, with a fortune cookie.', url: '', off: true },
-  { title: 'Rebrand', en: 'Rebrand', note: '中醫藥內容平台：可信，也可親。', noteEn: 'A platform for Chinese medicine: trusted, and approachable.', url: '' },
+  { title: 'Rebrand', en: 'Rebrand', note: '為物理 AI 公司建立品牌識別。', noteEn: 'A brand identity for a physical-AI company.', url: 'works/ud/',
+    site: ['Uncharted Dynamics｜物理 AI 品牌識別', 'Uncharted Dynamics: brand identity for physical AI'] },
 ];
 const courseOff = (d) => !!WORKS[d.no - 1]?.off;                                   // a course set aside for now
 const courseNo = (no) => WORKS.slice(0, no - 1).filter((w) => !w.off).length + 1;   // its number as served (01–04)
