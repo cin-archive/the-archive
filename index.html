@@ -2028,6 +2028,37 @@ const FORTUNE = { cookies: [], active: false };
     fc.userData.noLM = true;   // (the cookie breaks open: lit live, not baked)
     FORTUNE.cookies.push(c);
   });
+  // a little tent card beside the cookies: LUCKY DRAW / 幸運籤 (so it reads on a phone too, where nothing hovers).
+  // Clicking it draws from one of the cookies still on the tray.
+  {
+    const CWc = 0.056, CHc = 0.034, LEAN = 0.2, cv = document.createElement('canvas'); cv.width = 1024; cv.height = Math.round(1024 * CHc / CWc);
+    const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+    const paintCard = () => {
+      const g = cv.getContext('2d'), W = cv.width, H = cv.height, zh = LANG === 'zh';
+      g.fillStyle = '#fbf8f0'; g.fillRect(0, 0, W, H);
+      g.strokeStyle = 'rgba(179,38,30,0.55)'; g.lineWidth = 5; g.strokeRect(26, 26, W - 52, H - 52);
+      g.fillStyle = '#b3261e'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      const big = zh ? '幸運籤' : 'LUCKY DRAW', small = zh ? 'LUCKY DRAW' : 'pick a cookie';
+      g.font = zh ? `600 168px "Noto Serif TC", "Songti TC", serif` : `500 150px "Bodoni Moda", Didot, serif`;
+      if (!zh) g.letterSpacing = '10px';
+      g.fillText(big, W / 2, H * 0.44, W - 120);
+      g.letterSpacing = zh ? '14px' : '2px';
+      g.fillStyle = '#7a6a5a'; g.font = zh ? `400 58px "Bodoni Moda", Didot, serif` : `italic 400 64px "Noto Serif TC", serif`;
+      g.fillText(small, W / 2, H * 0.76, W - 120); g.letterSpacing = '0px';
+      tex.needsUpdate = true;
+    };
+    paintCard(); document.fonts.ready.then(() => { paintCard(); touch(); }); langListeners.push(paintCard);
+    const paper = new THREE.MeshStandardMaterial({ color: 0xfbf8f0, roughness: 0.85 });
+    const face = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85 });
+    const tent = new THREE.Group(); tent.position.set(-0.118, 0, 0.012); tent.rotation.y = 0.35 + 0.25; dish.add(tent);   // (on the cloth past the tray's end, turned to the guest)
+    const leaf = (sgn) => { const m = new THREE.Mesh(new THREE.BoxGeometry(CWc, CHc, 0.0005).translate(0, CHc / 2, 0), [paper, paper, paper, paper, sgn > 0 ? face : paper, paper]);
+      m.rotation.x = -sgn * LEAN; m.position.z = sgn * Math.sin(LEAN) * CHc; /* (the two leaves meet at the top: a ^) */ m.castShadow = true; m.receiveShadow = true; m.userData.live = true; tent.add(m); return m; };
+    const front = leaf(1); leaf(-1);
+    tent.position.y = 0.0002;
+    const hit = new THREE.Mesh(new THREE.BoxGeometry(CWc, CHc, 0.02).translate(0, CHc / 2, 0), new THREE.MeshBasicMaterial({ visible: false }));
+    hit.userData.hitOnly = true; hit.userData.luckyCard = true; tent.add(hit);
+    FORTUNE.card = { tent, hit, front };
+  }
   // steel pick through a blackberry and a meringue kiss, lying across the tray
   const pick = new THREE.Group(); pick.position.set(0.034, T0 + 0.006, 0.026); pick.rotation.set(0, -0.9, Math.PI / 2); dish.add(pick);
   put(new THREE.CylinderGeometry(0.0007, 0.0007, 0.062, 8).translate(0, 0.0, 0), STEEL, 0, 0, 0, pick);
@@ -5376,9 +5407,11 @@ const Fortune = (() => {
     if (FORTUNE.active) { e.stopImmediatePropagation(); e.preventDefault(); close(); return; }
     if (held || Book.reading || (!Inspect.active && !atTable())) return;
     aim(e); ray.setFromCamera(pNdc, camera);
-    const h = ray.intersectObjects(hits.filter((m) => m.parent.visible), false)[0];
+    const left = FORTUNE.cookies.filter((k) => k.group.visible);
+    const h = ray.intersectObjects([...hits.filter((m) => m.parent.visible), ...(FORTUNE.card && left.length ? [FORTUNE.card.hit] : [])], false)[0];
     if (!h) return;
-    e.stopImmediatePropagation(); e.preventDefault(); begin(h.object.userData.cookie);
+    e.stopImmediatePropagation(); e.preventDefault();
+    begin(h.object.userData.luckyCard ? left[Math.floor(Math.random() * left.length)] : h.object.userData.cookie);
   }, { capture: true });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && FORTUNE.active) close(); });
   const _hp = new THREE.Vector3(), _hq = new THREE.Quaternion(), _tp = new THREE.Vector3(), _tq = new THREE.Quaternion(), _q = new THREE.Quaternion(), _v = new THREE.Vector3(), _rq = new THREE.Quaternion();
