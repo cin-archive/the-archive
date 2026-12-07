@@ -1585,7 +1585,7 @@ const DISH_LABELS = [];               // { lines, group, anchor } — a handwrit
     .map(([a, b, c]) => new THREE.Vector3(a, b, c));
   at(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(peel), 120, 0.0009, 5), new THREE.MeshStandardMaterial({ color: 0xe0741c, roughness: 0.45, emissive: 0x5a2006, emissiveIntensity: 0.3 }), 0, 0, 0);
 
-  DISH_LABELS.push({ no: 1, lines: ['古意與', '新感之間'], linesEn: ['Old Grace,', 'New Pulse'], titleEnLayout: ['OLD GRACE', 'new pulse'],
+  DISH_LABELS.push({ no: 1, lines: ['承古'], linesEn: ['Heritage'], titleEnLayout: ['HERITAGE', 'old grace, new pulse'],
     card: '#5e1622', group: dish, anchor: new THREE.Vector3(x + 0.03, TOP + 0.156 + 0.14, z),
     textEn: [
       'Between the ancient and the new, we look for where the next pulse will lead.',
@@ -1642,7 +1642,7 @@ const DISH_LABELS = [];               // { lines, group, anchor } — a handwrit
   put(new THREE.CylinderGeometry(0.0016, 0.0016, 0.006, 12).translate(0, 0.088, 0), pickGold, 0, 0, 0, pick);   // the finial
   CRYSTALS.push({ parent: pick, pos: [0, 0.046, 0], rot: [0.3, 0.2, 0.5], seed: 23, radii: [0.0085, 0.0075, 0.008], flat: 0.0065, tint: [0.4, 0.4, 0.5], milk: 0.0 });
 
-  DISH_LABELS.push({ no: 2, lines: ['SOAK'], linesEn: ['SOAK'], titleEnLayout: ['SOAK', 'into the stillness'], accent: '#7a4652',
+  DISH_LABELS.push({ no: 2, lines: ['沉靜'], linesEn: ['Stillness'], titleEnLayout: ['STILLNESS', 'soak'], accent: '#7a4652',
     group: dish, anchor: new THREE.Vector3(x - 0.02, TOP + 0.22, z),
     text: ['SOAK 是一個關於水晶冥想的體驗網站。'],
     textEn: ['SOAK is a website for an experience of crystal meditation.'] });
@@ -1735,7 +1735,7 @@ let incenseTip = null, dish3 = null;
   incenseTip = new THREE.Object3D(); incenseTip.position.set(0, 0.131, 0); stick.add(incenseTip);
   dish.updateMatrixWorld(true); liveRoot.attach(stone); liveRoot.attach(stick);   // the incense stays on the table when the course is lifted
 
-  DISH_LABELS.push({ no: 3, lines: ['津楚', '香舖'], linesEn: ['Jinchu', 'Incense House'], titleEnLayout: ['JINCHU', 'the scent of waiting'], accent: '#4f5b34',
+  DISH_LABELS.push({ no: 3, lines: ['候香'], linesEn: ['Waiting'], titleEnLayout: ['WAITING', 'the scent of waiting'], accent: '#4f5b34',
     group: dish, anchor: new THREE.Vector3(x - 0.02, TOP + BH + 0.1, z),
     text: [
       '我關注的是「等待」這個行為本身。人已經在空間裡，但被動停留通常缺少值得投入注意力的內容。',
@@ -1906,7 +1906,7 @@ const leafTex = (base, vein) => canvasTex(256, (ctx, s) => { ctx.fillStyle = bas
   put(new THREE.CylinderGeometry(0.0022, 0.0013, 0.1, 12).rotateZ(Math.PI / 2).scale(1, 0.55, 1.4).translate(0.05, 0.001, 0), silver, 0, 0, 0, spoon);   // a flattened, tapering handle
   const bowlS = new THREE.SphereGeometry(0.012, 32, 16, 0, TAU, Math.PI / 2, Math.PI / 2); const sp = put(bowlS, silver, -0.012, 0, 0.0045, spoon); sp.scale.set(1.25, 0.32, 0.85);
 
-  DISH_LABELS.push({ no: 4, lines: ['藥店', '改造'], linesEn: ['Pharmacy', 'Renewal'], titleEnLayout: ['PHARMACY RENEWAL', 'reimagining the familiar'], accent: '#93461f',
+  DISH_LABELS.push({ no: 4, lines: ['煥新'], linesEn: ['Renewal'], titleEnLayout: ['RENEWAL', 'reimagining the familiar'], accent: '#93461f',
     group: dish, anchor: new THREE.Vector3(x, TOP + 0.13, z),
     text: [
       '同仁堂前門藥店的中央區改造：從實際銷售場景出發，重新審視人、商品、空間與品牌之間的關係。',
@@ -2069,7 +2069,7 @@ const FORTUNE = { cookies: [], active: false };
     (p, r, y, th) => { const rr2 = r * (1 + 0.16 * Math.cos(8 * th + y * 260)); return [rr2 * Math.cos(th), y, rr2 * Math.sin(th)]; });
   put(kiss, new THREE.MeshStandardMaterial({ color: 0xfbf8f2, roughness: 0.7 }), 0, 0, -0.016, pick);
 
-  DISH_LABELS.push({ no: 5, lines: ['The Tube'], linesEn: ['The Tube'], titleEnLayout: ['THE TUBE', 'mind the gap'], accent: '#b3261e',
+  DISH_LABELS.push({ no: 5, lines: ['間隙'], linesEn: ['Gap'], titleEnLayout: ['GAP', 'mind the gap'], accent: '#b3261e',
     group: dish, anchor: new THREE.Vector3(x, TOP + 0.08, z),
     text: [
       'The Tube 以倫敦地鐵作為核心概念，具有直接可辨識的符號與路線文化。',
@@ -2126,19 +2126,17 @@ const FORTUNE = { cookies: [], active: false };
   const op = put(oval, STEEL, -0.002, 0.094, 0, dish); op.scale.set(1.15, 1, 0.68);
   cherryJelly(-0.033, 0.0024, 0.09, 0.9); cherryJelly(0.031, 0.0024, 0.1, 2.7);
 
-  DISH_LABELS.push({ no: 6, lines: ['Rebrand'], linesEn: ['Rebrand'], titleEnLayout: ['REBRAND', 'remedy, retold'], accent: '#7a1424',
+  DISH_LABELS.push({ no: 6, lines: ['觸知'], linesEn: ['Touch'], titleEnLayout: ['TOUCH', 'giving form to physical intelligence'], accent: '#7a1424',
     group: dish, anchor: new THREE.Vector3(x, TOP + 0.13, z),
     text: [
-      '中醫藥題材兼具專業門檻與生活需求，平台既要建立可信感，也需要降低內容接近門檻。',
-      '可信，也可親',
-      '專案以內容平台定位、IP 設計及跨平台版面為切入點，把人物化敘事、知識資訊和品牌識別放入同一套架構。',
-      '面向健康議題時，視覺親和力仍須服從資訊準確性、適用範圍與必要提醒。',
+      '觸摸對人類而言是一種直覺，對機器而言，卻涉及力、摩擦、形變與運動之間極其複雜的物理關係。',
+      '賦予物理智能可被理解的形態',
+      '從陌生的技術領域出發，透過研究、語義解構與視覺實驗，為 Uncharted Dynamics 建立品牌識別，把晦澀的技術轉化為可被感知的視覺語言。',
     ],
     textEn: [
-      'Traditional Chinese medicine carries both a professional threshold and everyday needs: the platform has to earn trust while making its content easier to approach.',
-      'Trusted, and approachable',
-      'The project enters through content-platform positioning, IP character design and cross-platform layouts, bringing character-led storytelling, knowledge and brand identity into one system.',
-      'On health topics, visual warmth still answers to accuracy, scope of use and the necessary cautions.',
+      'To us, touch is intuition; to a machine it is a tangle of force, friction, deformation and motion.',
+      'Giving form to physical intelligence',
+      'Starting in an unfamiliar field, through research, semantic deconstruction and visual experiments, a brand identity for Uncharted Dynamics that turns obscure technology into a visual language you can sense.',
     ] });
   const tx = Math.cos(rot), tz = -Math.sin(rot), ix = Math.sin(rot), iz = Math.cos(rot);   // along the block, and toward the table's centre
   TABLE_ITEMS.push([x + tx * 0.05, z + tz * 0.05, 0.055], [x - tx * 0.05, z - tz * 0.05, 0.055], [x + ix * 0.09, z + iz * 0.09, 0.045]);
@@ -5159,16 +5157,16 @@ function captureRoom() {
    anywhere off the book to look up again. A turning page is a strip bent around the spine: each column's angle
    lags a little behind the spine's, so the free edge trails and the page curls as it travels. */
 const WORKS = [                      // fill in titles, notes and links as the works are ready; a url opens that work's own site (works/…) in the folio
-  { title: '古意與新感之間', en: 'Old Grace, New Pulse', note: '青花高足杯盛陳皮梨凍，山楂與茶凍。', noteEn: 'Pear jelly with tangerine peel in a blue-and-white stem cup; hawthorns, tea jelly.', url: 'works/yuyao/',
+  { title: '承古', en: 'Heritage', note: '青花高足杯盛陳皮梨凍，山楂與茶凍。', noteEn: 'Pear jelly with tangerine peel in a blue-and-white stem cup; hawthorns, tea jelly.', url: 'works/yuyao/',
     site: ['同仁堂｜御藥傳奇－故宮特展', 'Tong Ren Tang: Imperial Legend, the Palace Museum exhibition'] },
-  { title: 'SOAK', en: 'SOAK', note: '水晶冥想的體驗網站。', noteEn: 'An experience of crystal meditation.', url: '', off: true },   // (off: not on the menu, its dish not touchable, for now)
-  { title: '津楚香舖', en: 'Jinchu Incense House', note: '讓等待成為一段可被設計的體驗。', noteEn: 'Waiting, made into an experience worth attention.', url: 'works/jinchu/',
+  { title: '沉靜', en: 'Stillness', note: '水晶冥想的體驗網站。', noteEn: 'An experience of crystal meditation.', url: '', off: true },   // (off: not on the menu, its dish not touchable, for now)
+  { title: '候香', en: 'Waiting', note: '讓等待成為一段可被設計的體驗。', noteEn: 'Waiting, made into an experience worth attention.', url: 'works/jinchu/',
     site: ['津楚香舖', 'Jinchu Incense House'] },
-  { title: '藥店改造', en: 'Pharmacy Renewal', note: '同仁堂前門藥店中央區改造。', noteEn: 'The central hall of Tong Ren Tang’s Qianmen pharmacy.', url: 'works/qianmen/',
-    site: ['同仁堂｜前門藥店中央區改造', 'Tong Ren Tang: Qianmen pharmacy, central hall renewal'] },
-  { title: 'The Tube', en: 'The Tube', note: '倫敦地鐵主題酒吧的一盤小點，附一枚幸運餅。', noteEn: 'Small bites for an Underground-themed bar, with a fortune cookie.', url: '', off: true },
-  { title: 'Rebrand', en: 'Rebrand', note: '為物理 AI 公司建立品牌識別。', noteEn: 'A brand identity for a physical-AI company.', url: 'works/ud/',
-    site: ['Uncharted Dynamics｜物理 AI 品牌識別', 'Uncharted Dynamics: brand identity for physical AI'] },
+  { title: '煥新', en: 'Renewal', note: '同仁堂前門藥店中央區改造。', noteEn: 'The central hall of Tong Ren Tang’s Qianmen pharmacy.', url: 'works/qianmen/',
+    site: ['同仁堂｜前門藥店改造', 'Tong Ren Tang: Qianmen pharmacy renewal'] },
+  { title: '間隙', en: 'Gap', note: '倫敦地鐵主題酒吧的一盤小點，附一枚幸運餅。', noteEn: 'Small bites for an Underground-themed bar, with a fortune cookie.', url: '', off: true },
+  { title: '觸知', en: 'Touch', note: '為物理 AI 公司建立品牌識別。', noteEn: 'A brand identity for a physical-AI company.', url: 'works/ud/',
+    site: ['Uncharted Dynamics', 'Uncharted Dynamics'] },
 ];
 const courseOff = (d) => !!WORKS[d.no - 1]?.off;                                   // a course set aside for now
 const courseNo = (no) => WORKS.slice(0, no - 1).filter((w) => !w.off).length + 1;   // its number as served (01–04)
