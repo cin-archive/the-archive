@@ -410,8 +410,10 @@ const TOPZ = {};
 
 /* ---------- renderer & scene ---------- */
 const stage = $('stage');
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-const PR = Math.min(devicePixelRatio, 2);
+// phones (above all iPhones) get a lighter budget: a smaller drawing buffer and fewer light bounces in the stones, so Safari keeps enough memory
+const LITE = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform)) || (navigator.deviceMemory || 8) <= 4;
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: LITE ? 'low-power' : 'default' }); 
+const PR = Math.min(devicePixelRatio, LITE ? 1.5 : 2);
 renderer.setPixelRatio(PR);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
@@ -438,7 +440,7 @@ const target = V(0, 2.3, 0.2);
 scene.add(new THREE.HemisphereLight(0xfff6e8, 0x40503a, 0.6));
 const sun = new THREE.DirectionalLight(0xfff1dc, 1.5);
 sun.position.set(3, 8, 5); sun.castShadow = true;
-sun.shadow.mapSize.set(1024, 1024);
+sun.shadow.mapSize.set(LITE ? 512 : 1024, LITE ? 512 : 1024);
 Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 5, bottom: -3 });
 scene.add(sun);
 
@@ -1020,7 +1022,7 @@ void main() {
   vec3 col = envAt(reflect(d, n)) * F;
   vec3 dir = refract(d, n, 1.0 / ior), p = vObj, acc = vec3(0.0), sig = absorb * (1.0 - tint);
   float len = 0.0, thr = 1.0 - F, spread = disp * 0.5 * amp;
-  for (int b = 0; b < 6; b++) {
+  for (int b = 0; b < BOUNCES; b++) {
     vec3 ne; float t = exitT(p, dir, ne); p += dir * t; len += t;
     vec3 o = refract(dir, -ne, ior);
     if (dot(o, o) < 1e-6) { dir = reflect(dir, -ne); p += dir * 1e-4; continue; }   // total internal reflection
@@ -1043,7 +1045,7 @@ const makeRay = (key, planes, g) => {
   const pl = planes.slice(); while (pl.length < NP) pl.push(new THREE.Vector4(0, 0, 0, 1e3));
   const clear = g.c === 0xffffff || g.c === 0xf2f4ff;
   return (rayCache[key] = new THREE.ShaderMaterial({
-    defines: { NP }, vertexShader: rayVS, fragmentShader: rayFS,
+    defines: { NP, BOUNCES: LITE ? 4 : 6 }, vertexShader: rayVS, fragmentShader: rayFS,
     uniforms: { planes: { value: pl }, count: { value: planes.length }, env: RAY.env, envRot: RAY.envRot, amp: RAY.amp, gain: RAY.gain, body: RAY.body,
       tint: { value: new THREE.Color(clear ? 0xe8eef8 : g.c) }, absorb: { value: clear ? 0 : (g.absorb ?? 2.1) }, ior: { value: g.ior }, disp: { value: g.d } },
   }));
@@ -1065,7 +1067,7 @@ const makeStudio = (white) => {
     for (let i = 0; i < 34; i++) { const a = rnd(Math.PI * 2), e = rnd(-0.5, 1.2); card(1.2, 1.2, V(Math.cos(a) * Math.cos(e) * 12, Math.sin(e) * 12, Math.sin(a) * Math.cos(e) * 12), hot(10)); }
     card(18, 6, V(0, -9, 0), hot(1.4));
   }
-  const rt = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType });
+  const rt = new THREE.WebGLCubeRenderTarget(LITE ? 128 : 256, { type: THREE.HalfFloatType });
   new THREE.CubeCamera(0.1, 50, rt).update(renderer, st);
   return rt.texture;
 };
@@ -2398,7 +2400,7 @@ const PVIEW = (() => {
   const cv = document.createElement('canvas'); cv.id = 'pendView'; document.body.appendChild(cv); const g = cv.getContext('2d');
   const SZ = { oval: [156, 60], bar: [176, 34], cushion: [156, 56] }, rad = (s, h) => s === 'bar' ? h * 0.22 : h * 0.34;
   let W = 0, H = 0, DPR = 1, M = null, shape = 'oval', pave = true, txt = '', state = 'idle', y = 0, vy = 0, ang = 0, av = 0, drag = null, last = 0, raf = 0;
-  const size = () => { DPR = Math.min(2.5, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); };
+  const size = () => { DPR = Math.min(LITE ? 2 : 2.5, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); };
   const path = (s, w, h) => { g.beginPath(); if (s === 'oval') g.ellipse(0, 0, w / 2, h / 2, 0, 0, 7); else g.roundRect(-w / 2, -h / 2, w, h, rad(s, h)); };
   const halfAt = (s, w, h, yy) => { const a = w / 2, b = h / 2; if (Math.abs(yy) >= b) return 0; if (s === 'oval') return a * Math.sqrt(1 - (yy / b) ** 2); const r = rad(s, h), q = Math.abs(yy) - (b - r); return q > 0 ? a - r + Math.sqrt(Math.max(0, r * r - q * q)) : a; };
   const link = (x, yy, a, face) => { g.save(); g.translate(x, yy); g.rotate(a); if (face) { g.strokeStyle = M[4]; g.lineWidth = 0.75; g.beginPath(); g.ellipse(0, 0, 1.5, 0.92, 0, 0, 7); g.stroke(); g.strokeStyle = M[2]; g.lineWidth = 0.32; g.beginPath(); g.ellipse(0, -0.15, 1.25, 0.66, 0, 3.4, 6); g.stroke(); } else { g.strokeStyle = M[3]; g.lineWidth = 0.7; g.beginPath(); g.moveTo(-1.45, 0); g.lineTo(1.45, 0); g.stroke(); } g.restore(); };
@@ -3054,7 +3056,7 @@ const loadQR = () => qrLib || (qrLib = new Promise((ok) => {
 const loadImg = (src) => new Promise((ok) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
 // the globe alone, on a transparent ground, seen a little from above
 const globeCut = () => {
-  const N = 900, rt = new THREE.WebGLRenderTarget(N, N, { samples: 4 }), cam = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
+  const N = LITE ? 720 : 900, rt = new THREE.WebGLRenderTarget(N, N, { samples: LITE ? 0 : 4 }), cam = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
   const c = V(0, 2.0, 0); card.localToWorld(c);
   const dir = camera.position.clone().sub(c); dir.y = 0; if (dir.lengthSq() < 1e-6) dir.set(0, 0, 1); dir.normalize();
   const dist = 3.75 / Math.tan(THREE.MathUtils.degToRad(14)); cam.position.copy(c).addScaledVector(dir, dist * Math.cos(0.22)); cam.position.y += dist * Math.sin(0.22); cam.lookAt(c);
