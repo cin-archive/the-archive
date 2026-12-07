@@ -364,7 +364,7 @@ body.intro-on .topbar .acts,body.intro-on .topbar .count{opacity:0;pointer-event
 </section>
 <script>(()=>{const show=m=>{if(window.__ok)return;const e=document.getElementById('err');e.hidden=false;if(m)e.dataset.msg=m};
 setTimeout(()=>show(),25000);addEventListener('error',ev=>show(ev.message||'script'),true);addEventListener('unhandledrejection',ev=>show(String(ev.reason&&ev.reason.message||ev.reason)));})()</script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"./lib/three/three.module.min.js","three/addons/":"./lib/three/addons/"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
