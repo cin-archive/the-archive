@@ -2257,8 +2257,18 @@ const setMode = (m) => {
   drawGreet(); fit(); if (dialReady) renderDial();
 };
 $('shake').addEventListener('click', () => { yawVel += 7; });
+// if the phone takes the 3D context away, say so and offer a reload instead of leaving a black screen
+let glLeaving = false;
+renderer.domElement.addEventListener('webglcontextlost', (e) => {
+  e.preventDefault(); if (glLeaving || document.getElementById('glLost')) return;
+  const d = document.createElement('div'); d.id = 'glLost';
+  d.style.cssText = 'position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#f6f1e7;color:#5f574e;font:400 16px/1.6 var(--df),serif;text-align:center;padding:24px';
+  d.innerHTML = `<p style="margin:0">${tr('手機暫時累了，畫面需要重新載入', 'Your phone needs a moment: reload to continue')}</p><button type="button" style="height:40px;padding:0 22px;border:0;border-radius:999px;background:#8a6818;color:#fff8e6;font:inherit">${tr('重新載入', 'Reload')}</button>`;
+  d.querySelector('button').onclick = () => location.reload(); document.body.appendChild(d);
+}, false);
 $('done').addEventListener('click', () => {
-  if (VIEW) { location.href = location.pathname; return; }
+  // leaving the shared tree: give its GPU memory back first and replace the history entry, so iOS does not keep the old scene alive beside the new one
+  if (VIEW) { glLeaving = true; try { renderer.setAnimationLoop(null); renderer.dispose(); renderer.forceContextLoss(); } catch (e) {} location.replace(location.pathname); return; }
   if (GLOBE.on) { GLOBE.stop(); return; }
   if (!gems.length) { say(tr('先掛幾顆寶石吧', 'Hang a few stones first')); return; }
   $('geTo').value = store.get('gem-to', ''); $('geFrom').value = store.get('gem-from', '');
