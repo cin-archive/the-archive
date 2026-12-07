@@ -2014,7 +2014,8 @@ const FORTUNE = { cookies: [], active: false };
       const m = put(halfGeo, black, 0, 0, 0, h); m.scale.x = sgn; put(capGeo, crumb, 0.0002 * sgn, 0, 0, h).scale.x = sgn; return h; });
     body.updateMatrixWorld(true);
     const bb = new THREE.Box3(); halves.forEach((h) => h.children.forEach((m) => { m.geometry.computeBoundingBox(); const b2 = m.geometry.boundingBox.clone().applyMatrix4(new THREE.Matrix4().makeRotationFromEuler(REST).multiply(new THREE.Matrix4().makeScale(m.scale.x, 1, 1))); bb.union(b2); }));
-    fc.position.set(px, T0 - bb.min.y + 0.0003, pz);
+    const CK = 1.4; fc.scale.setScalar(CK);                       // (held a size up: they are the lucky draw now, and should be found)
+    fc.position.set(px, T0 - bb.min.y * CK + 0.0003, pz);
     // an invisible, slightly larger box makes the small cookie easy to click
     const hit = new THREE.Mesh(new THREE.BoxGeometry(0.042, 0.022, 0.03), new THREE.MeshBasicMaterial({ visible: false }));
     hit.position.y = (bb.max.y + bb.min.y) / 2; hit.userData.hitOnly = true; fc.add(hit);
@@ -5243,6 +5244,11 @@ const Book = (() => {
 const DishHover = (() => {
   const el = document.getElementById('dish-label'), ray = new THREE.Raycaster(), v = new THREE.Vector3();
   const targets = DISH_LABELS.filter((d) => !courseOff(d)).map((d) => { const ms = []; d.group.traverse((o) => { if (o.isMesh) { ms.push(o); o.userData.dish = d; } }); return ms; }).flat();
+  // the fortune cookies answer too, with one name for the three of them
+  const LUCKY = { lines: ['幸運籤'], linesEn: ['Lucky\u00a0draw'], anchor: new THREE.Vector3() };
+  const cookieHits = FORTUNE.cookies.map((c) => c.hit);
+  const luckyAt = () => { const vis = FORTUNE.cookies.filter((c) => c.group.visible); if (!vis.length) return false;
+    LUCKY.anchor.set(0, 0, 0); vis.forEach((c) => LUCKY.anchor.add(c.group.getWorldPosition(v))); LUCKY.anchor.divideScalar(vis.length).y += 0.045; return true; };
   let current = null, hideT = null;
   function show(d) {
     if (current === d) return;
@@ -5269,8 +5275,9 @@ const DishHover = (() => {
   addEventListener('pointermove', (e) => {
     if (e.target !== canvas || e.buttons !== 0 || held || Book.reading || Inspect.active || !atTable()) { if (e.target !== el) hide(); return; }
     aim(e); ray.setFromCamera(pNdc, camera);
-    const h = ray.intersectObjects(targets, false)[0];
-    if (h) show(h.object.userData.dish); else hide();
+    const h = ray.intersectObjects([...targets, ...cookieHits.filter((m) => m.parent.visible)], false)[0];
+    if (h?.object.userData.hitOnly && h.object.userData.cookie) { if (current !== LUCKY && luckyAt()) show(LUCKY); }
+    else if (h) show(h.object.userData.dish); else hide();
   });
   canvas.addEventListener('pointerleave', hide);
   return { place, hide };
