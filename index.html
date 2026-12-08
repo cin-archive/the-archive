@@ -423,7 +423,7 @@ body.intro .lang.ico { opacity: 0; pointer-events: none; }
   .fo-text { grid-template-columns: 1fr; padding: 6px 8vw calc(20px + env(safe-area-inset-bottom, 0px)); }
 }
 /* ---- the polaroid wall, opened out: prints pinned all over a wall that you drag to look around; an index runs along the foot ---- */
-.wall { --tick: 168px; background: #f4f0e8; }
+.wall { --tick: 112px; background: #f4f0e8; }
 .wa-stage { position: absolute; left: 0; right: 0; top: 0; bottom: var(--tick); overflow: hidden; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
 .wa-stage.drag { cursor: grabbing; }
 .wa-head { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; pointer-events: none; width: min(720px, 86vw); z-index: 0; text-shadow: 0 0 18px #f4f0e8, 0 0 6px #f4f0e8; }   /* (under the prints; it fades once the wall is moved) */
@@ -475,7 +475,7 @@ body.intro .lang.ico { opacity: 0; pointer-events: none; }
 .wa-br:hover img { opacity: 1; }
 .wa-ticker:hover .wa-run { animation-play-state: paused; }
 @keyframes waRun { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-@media (max-width: 700px) { .wall { --tick: 122px; } .wa-ticker { --lh: 24px; } .wa-head p { font-size: 16px; } .wp p { font-size: 12.5px; } .wp p small { display: none; } }
+@media (max-width: 700px) { .wall { --tick: 84px; } .wa-ticker { --lh: 24px; } .wa-head p { font-size: 16px; } .wp p { font-size: 12.5px; } .wp p small { display: none; } }
 /* ---- a case on the polaroid wall that has a page of its own (THE TUBE): the page fills the screen, a way back at the foot ---- */
 .case { position: fixed; inset: 0; z-index: 11; background: #faf9f5; opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s; }
 .case.on { opacity: 1; visibility: visible; transition: opacity .5s; }
@@ -6048,10 +6048,10 @@ const Wall = (() => {
       c.innerHTML = `<img alt="" draggable="false" src="${cover(i)}"><p><span></span><small>FIG. ${String(i + 1).padStart(2, '0')}</small></p>`;
       stage.appendChild(c); const card = { c, fx, fy, rot, sz: WALL_PROJECTS[i] === TUBE_PROJECT || groupOf(i) ? 1.35 : sz }; cards.push(card);   // (THE TUBE, a whole case, and the brand groups are pinned a little larger)
       if (groupOf(i)) buildGroup(i, card); }
-    // the foot of the wall: the brands, two rows running right, each from a different place in the list at its own pace
+    // the foot of the wall: the brands, one row running right
     // (each row written twice over, so it loops without a seam); a mark's height evens out how much ink it carries
     const list = BRANDS.map(([f, n, w, h]) => `<span class="wa-br" title="${n}"><img alt="${n}" draggable="false" src="brands/${f}.png" style="--k:${Math.min(1.25, Math.sqrt(2.3 / (w / h))).toFixed(3)}"></span>`);
-    run.innerHTML = [0, Math.round(BRANDS.length / 2)].map((o, k) => { const row = [...list.slice(o), ...list.slice(0, o)].join('');
+    run.innerHTML = [0].map((o, k) => { const row = [...list.slice(o), ...list.slice(0, o)].join('');   // (one row: two rows showed the same marks twice)
       return `<div class="wa-run" style="animation-duration:${[96, 118][k]}s">${row + row}</div>`; }).join('');
     built = true;
   }
