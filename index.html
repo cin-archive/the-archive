@@ -455,7 +455,7 @@ body.intro .lang.ico { opacity: 0; pointer-events: none; }
 .wx.words p { margin: calc(var(--u) * 0.05) auto 0; max-width: 92%; font: 400 calc(var(--u) * 0.056)/1.6 "Noto Serif TC", serif; color: #5e5246; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .wx.words em { display: inline-block; margin-top: calc(var(--u) * 0.04); font: 400 calc(var(--u) * 0.068)/1 "Archive Hand", "Caveat", cursive; font-style: normal; color: #b5452f; }
 .wx.words:hover em { text-decoration: underline; text-underline-offset: 4px; }
-.wx.thread { pointer-events: none; overflow: visible; z-index: 2; }
+.wx.thread { pointer-events: none; overflow: visible; z-index: 2; filter: drop-shadow(1.5px 4px 2.5px rgba(40, 25, 15, 0.32)); }
 .wx.thread path { fill: none; stroke: #b33a2a; stroke-width: 1.2px; vector-effect: non-scaling-stroke; opacity: 0.85; }
 .wx.thread .pin { fill: #c2412c; stroke: rgba(80, 20, 10, 0.35); stroke-width: 0.6px; vector-effect: non-scaling-stroke; }
 .wx.thread .glint { fill: rgba(255, 255, 255, 0.7); }
@@ -6112,7 +6112,7 @@ const Wall = (() => {
       if (Math.abs(x) < 0.82 && Math.abs(y) < 0.46) return false; } return true; };
     const segs = [], n = pins.length;
     for (let a = 0; a < n - 1; a++) { const [x1, y1] = pins[a], [x2, y2] = pins[(a + 1) % n], mx = (x1 + x2) / 2, my = (y1 + y2) / 2, L = Math.hypot(mx, my) || 1;
-      const cands = [0, 0.25, 0.5, 0.8, 1.1, 1.5].map((f) => [mx + mx / L * f, my + my / L * f + 0.06]).concat([[mx, -1.1], [mx, -1.4], [mx, 1.2], [mx, 1.5], [x2, y1 - 0.4], [x1, y2 - 0.4]]);
+      const cands = [[mx, my]].concat([0.25, 0.5, 0.8, 1.1, 1.5].map((f) => [mx + mx / L * f, my + my / L * f]))   // (straight where it can be; bowed out only round the words).concat([[mx, -1.1], [mx, -1.4], [mx, 1.2], [mx, 1.5], [x2, y1 - 0.4], [x1, y2 - 0.4]]);
       const c = cands.find(([cx, cy]) => clear(x1, y1, cx, cy, x2, y2)); if (c) segs.push(`<path d="M${x1.toFixed(3)},${y1.toFixed(3)} Q${c[0].toFixed(3)},${c[1].toFixed(3)} ${x2.toFixed(3)},${y2.toFixed(3)}"/>`); }
     k.th.innerHTML = segs.join('') + pins.map(([x, y]) => `<circle class="pin" cx="${x.toFixed(3)}" cy="${y.toFixed(3)}" r="0.034"/><circle class="glint" cx="${(x - 0.01).toFixed(3)}" cy="${(y - 0.012).toFixed(3)}" r="0.01"/>`).join('');
   }
