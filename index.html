@@ -6127,7 +6127,7 @@ const Wall = (() => {
     for (const { e, g, parent: k } of extras) {
       if (g.w && !e.style.width) { e.style.width = `${Math.round(g.w * k.w)}px`; if (g.t === 'thread') e.style.height = e.style.width; e.style.setProperty('--u', `${k.w}px`); }
       if (g.t === 'note' && !e.style.getPropertyValue('--u')) e.style.setProperty('--u', `${k.w}px`);
-      e.style.transform = `translate3d(${(k.x + g.x * k.w).toFixed(1)}px, ${(k.y + g.y * k.w).toFixed(1)}px, 0) translate(${g.a === 'l' ? '0' : g.a === 'r' ? '-100%' : '-50%'}, -50%) rotate(${g.r || 0}deg)`;
+      e.style.transform = `translate3d(${(k.x + g.x * k.w).toFixed(1)}px, ${(k.y + g.y * k.w).toFixed(1)}px, 0) translate(${g.a === 'l' ? '0' : g.a === 'r' ? '-100%' : '-50%'}, -50%) rotate(${g.r || 0}deg)${g.s ? ` scale(${g.s})` : ''}`;
     }
     if (rethread) { rethread = false; cards.forEach((k) => { if (k.ring) threads(k); }); }
   }
@@ -6152,7 +6152,7 @@ const Wall = (() => {
   zoomEl.addEventListener('click', () => zoomEl.classList.remove('on'));
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && zoomEl.classList.contains('on')) { e.stopImmediatePropagation(); zoomEl.classList.remove('on'); } }, { capture: true });
   const EDIT = new URLSearchParams(location.search).has('edit');
-  let sel = null;
+  let sel = null, scaleSel = () => {};
   function select(pc) { stage.querySelectorAll('.is-sel').forEach((x) => x.classList.remove('is-sel')); sel = pc && pc.kind === 'piece' && pc.x ? pc : pc && pc.kind === 'cover' ? pc : null;
     if (sel) (sel.kind === 'cover' ? sel.k.c : sel.x.e).classList.add('is-sel'); el.classList.toggle('has-sel', !!(sel && sel.kind === 'piece')); }
   let pdrag = null;
@@ -6162,11 +6162,16 @@ const Wall = (() => {
   if (EDIT) {
     el.classList.add('editing');
     const bar = document.createElement('div'); bar.className = 'wa-edit';
-    bar.innerHTML = '<b>編輯模式</b><span>拖動任何一張 · 按住 Shift 拖動可旋轉 · 點一下選取</span>'
-      + '<span class="sel-tools"><button type="button" data-a="dup">複製這張 ⌘D</button><button type="button" data-a="up">往前一層 ]</button><button type="button" data-a="down">往後一層 [</button><button type="button" data-a="top">最前</button><button type="button" data-a="bottom">最後</button><button type="button" data-a="del">刪除 ⌫</button></span>'
+    bar.innerHTML = '<b>編輯模式</b><span>拖動任何一張 · Shift＋拖動旋轉 · Option／Alt＋拖動縮放 · 點一下選取</span>'
+      + '<span class="sel-tools"><button type="button" data-a="big">放大 +</button><button type="button" data-a="small">縮小 −</button><button type="button" data-a="dup">複製這張 ⌘D</button><button type="button" data-a="up">往前一層 ]</button><button type="button" data-a="down">往後一層 [</button><button type="button" data-a="top">最前</button><button type="button" data-a="bottom">最後</button><button type="button" data-a="del">刪除 ⌫</button></span>'
       + '<button type="button" data-a="copy">複製位置</button><button type="button" data-a="reset">還原</button><textarea readonly hidden></textarea>';
     el.appendChild(bar);
-    const act = (a) => { if (!sel || sel.kind !== 'piece') return; const g = sel.x.g, k = sel.x.parent, G = groupOf(cards.indexOf(k)), L = G.items, at = L.indexOf(g); if (at < 0) return;
+    scaleSel = (f) => { if (!sel) return;
+      if (sel.kind === 'cover') { const k = sel.k, G = groupOf(cards.indexOf(k)); G.cw = Math.max(0.2, (G.cw || 1) * f); k.cw = G.cw; k.c.style.width = `${Math.round(k.w * k.cw)}px`; }
+      else { const g = sel.x.g; if (g.t === 'note' || g.t === 'words') g.s = Math.max(0.3, (g.s || 1) * f); else { g.w = Math.max(0.08, g.w * f); sel.x.e.style.width = ''; } }
+      rethread = true; };
+    const act = (a) => { if (a === 'big') return scaleSel(1.08); if (a === 'small') return scaleSel(1 / 1.08);
+      if (!sel || sel.kind !== 'piece') return; const g = sel.x.g, k = sel.x.parent, G = groupOf(cards.indexOf(k)), L = G.items, at = L.indexOf(g); if (at < 0) return;
       let keep = g;
       if (a === 'dup') { keep = JSON.parse(JSON.stringify(g)); keep.x += 0.12; keep.y += 0.04; L.splice(at + 1, 0, keep); }
       else if (a === 'up' && at < L.length - 1) { L.splice(at, 1); L.splice(at + 1, 0, g); }
@@ -6180,8 +6185,9 @@ const Wall = (() => {
     addEventListener('keydown', (e) => { if (!on || !sel) return;
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'd') { e.preventDefault(); act('dup'); }
       else if (e.key === ']') act('up'); else if (e.key === '[') act('down');
+      else if (e.key === '=' || e.key === '+') act('big'); else if (e.key === '-' || e.key === '_') act('small');
       else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); act('del'); } });
-    const dump = () => JSON.stringify(Object.fromEntries(Object.entries(WALL_GROUPS).map(([k, G]) => [k, { cover: G.cover.map((v) => +v.toFixed(3)), crot: +(cards.find((c) => groupOf(cards.indexOf(c)) === G) || { rot: 0 }).rot.toFixed(1),
+    const dump = () => JSON.stringify(Object.fromEntries(Object.entries(WALL_GROUPS).map(([k, G]) => [k, { cover: G.cover.map((v) => +v.toFixed(3)), cw: +(G.cw || 1).toFixed(3), crot: +(cards.find((c) => groupOf(cards.indexOf(c)) === G) || { rot: 0 }).rot.toFixed(1),
       words: G.words || [0, 0], items: G.items.map((g) => ({ ...g, x: +g.x.toFixed(3), y: +g.y.toFixed(3), r: +(g.r || 0).toFixed(1) })) }])));
     bar.addEventListener('pointerdown', (e) => e.stopPropagation());
     bar.addEventListener('click', async (e) => { const a = e.target.dataset.a; if (a !== 'copy' && a !== 'reset') return;
@@ -6190,11 +6196,12 @@ const Wall = (() => {
       try { await navigator.clipboard.writeText(t); e.target.textContent = '已複製，貼給 Claude'; } catch (err) { ta.hidden = false; ta.select(); e.target.textContent = '請全選複製下面的文字'; } });
   }
   stage.addEventListener('pointerdown', (e) => { if (e.button) return;
-    if (EDIT) { const pc = pieceAt(e.target); select(pc); if (pc) { pdrag = { pc, x: e.clientX, y: e.clientY, rot: e.shiftKey }; stage.setPointerCapture(e.pointerId); headEl.classList.add('gone'); return; } }
+    if (EDIT) { const pc = pieceAt(e.target); select(pc); if (pc) { pdrag = { pc, x: e.clientX, y: e.clientY, rot: e.shiftKey, zoom: e.altKey }; stage.setPointerCapture(e.pointerId); headEl.classList.add('gone'); return; } }
     drag = { x: e.clientX, y: e.clientY, t: performance.now(), moved: 0, card: e.target.closest('[data-zoom], .wp, .wx[data-i]') };
     vx = vy = 0; glide = null; stage.classList.add('drag'); stage.setPointerCapture(e.pointerId); });
   stage.addEventListener('pointermove', (e) => {
     if (pdrag) { const dx = e.clientX - pdrag.x, dy = e.clientY - pdrag.y; pdrag.x = e.clientX; pdrag.y = e.clientY; const { pc } = pdrag;
+      if (pdrag.zoom) { scaleSel(Math.exp((dx - dy) * 0.004)); return; }
       if (pc.kind === 'cover') { const k = pc.k; const G = groupOf(cards.indexOf(k)); if (pdrag.rot) { k.rot += dx * 0.3; G.crot = k.rot; } else { G.cover[0] += dx / k.w; G.cover[1] += dy / k.w; } }
       else { const g = pc.x.g, k = pc.x.parent; if (pdrag.rot) g.r = (g.r || 0) + dx * 0.3; else { g.x += dx / k.w; g.y += dy / k.w; } }
       rethread = true; return; }
