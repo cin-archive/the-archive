@@ -7,8 +7,86 @@
 <meta name="description" content="挑選寶石、掛上枝頭，把一棵會下雪的聖誕樹送給重要的人。">
 <meta property="og:title" content="Glamorous Gem · 寶石聖誕樹">
 <meta property="og:description" content="有人送你一棵聖誕樹，打開看看。">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Caveat:wght@600&family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Cormorant+Garamond:ital,wght@1,500&family=Cactus+Classical+Serif&family=Playfair+Display:ital,wght@0,500;1,400&family=Zilla+Slab:wght@500;600&family=Noto+Serif+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- fonts are served from this site (subset, split by character range): Google Fonts is unreachable in some regions, which left glyphs half-loaded -->
+<link rel="preload" href="fonts/cactus.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/notosans-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Cactus Classical Serif';src:url(fonts/cactus-1.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+3041-5233}
+@font-face{font-family:'Cactus Classical Serif';src:url(fonts/cactus-2.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+5236-56F9}
+@font-face{font-family:'Cactus Classical Serif';src:url(fonts/cactus-3.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+56FA-5D0E}
+@font-face{font-family:'Cactus Classical Serif';src:url(fonts/cactus-4.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+5D11-62AB}
+@font-face{font-family:'Cactus Classical Serif';src:url(fonts/cactus-5.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+62AC-681D}
+@font-face{font-family:'Cactus Classical Serif';src:url(fonts/cactus-6.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+6821-6E23}
+@font-face{font-family:'Cactus Classical Serif';src:url(fonts/cactus-7.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+6E24-74D6}
+@font-face{font-family:'Cactus Classical Serif';src:url(fonts/cactus-8.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+74DA-7AAC}
+@font-face{font-family:'Cactus Classical Serif';src:url(fonts/cactus-9.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+7AAD-804B}
+@font-face{font-family:'Cactus Classical Serif';src:url(fonts/cactus-10.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+804C-8594}
+@font-face{font-family:'Cactus Classical Serif';src:url(fonts/cactus-11.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+859B-8BF2}
+@font-face{font-family:'Cactus Classical Serif';src:url(fonts/cactus-12.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+8BF3-9097}
+@font-face{font-family:'Cactus Classical Serif';src:url(fonts/cactus-13.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+9099-9640}
+@font-face{font-family:'Cactus Classical Serif';src:url(fonts/cactus-14.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+9642-9CCD}
+@font-face{font-family:'Cactus Classical Serif';src:url(fonts/cactus-15.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+9CCE-9FA0}
+@font-face{font-family:'Noto Serif TC';src:url(fonts/notoserif-700-1.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+3041-530D}
+@font-face{font-family:'Noto Serif TC';src:url(fonts/notoserif-700-2.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+530F-58F3}
+@font-face{font-family:'Noto Serif TC';src:url(fonts/notoserif-700-3.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+58F9-5FF5}
+@font-face{font-family:'Noto Serif TC';src:url(fonts/notoserif-700-4.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+5FF8-6641}
+@font-face{font-family:'Noto Serif TC';src:url(fonts/notoserif-700-5.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+6643-6D66}
+@font-face{font-family:'Noto Serif TC';src:url(fonts/notoserif-700-6.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+6D69-74E0}
+@font-face{font-family:'Noto Serif TC';src:url(fonts/notoserif-700-7.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+74E2-7BA0}
+@font-face{font-family:'Noto Serif TC';src:url(fonts/notoserif-700-8.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+7BA1-82AE}
+@font-face{font-family:'Noto Serif TC';src:url(fonts/notoserif-700-9.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+82AF-8A31}
+@font-face{font-family:'Noto Serif TC';src:url(fonts/notoserif-700-10.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+8A34-919A}
+@font-face{font-family:'Noto Serif TC';src:url(fonts/notoserif-700-11.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+919B-9CE9}
+@font-face{font-family:'Noto Serif TC';src:url(fonts/notoserif-700-12.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+9CF3-9FA0}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-400-1.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+3041-530D}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-400-2.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+530F-58F3}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-400-3.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+58F9-5FF5}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-400-4.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+5FF8-6641}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-400-5.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+6643-6D66}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-400-6.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+6D69-74E0}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-400-7.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+74E2-7BA0}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-400-8.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+7BA1-82AE}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-400-9.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+82AF-8A31}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-400-10.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+8A34-919A}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-400-11.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+919B-9CE9}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-400-12.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+9CF3-9FA0}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-500-1.woff2) format('woff2');font-weight:500 600;font-style:normal;font-display:swap;unicode-range:U+3041-530D}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-500-2.woff2) format('woff2');font-weight:500 600;font-style:normal;font-display:swap;unicode-range:U+530F-58F3}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-500-3.woff2) format('woff2');font-weight:500 600;font-style:normal;font-display:swap;unicode-range:U+58F9-5FF5}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-500-4.woff2) format('woff2');font-weight:500 600;font-style:normal;font-display:swap;unicode-range:U+5FF8-6641}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-500-5.woff2) format('woff2');font-weight:500 600;font-style:normal;font-display:swap;unicode-range:U+6643-6D66}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-500-6.woff2) format('woff2');font-weight:500 600;font-style:normal;font-display:swap;unicode-range:U+6D69-74E0}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-500-7.woff2) format('woff2');font-weight:500 600;font-style:normal;font-display:swap;unicode-range:U+74E2-7BA0}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-500-8.woff2) format('woff2');font-weight:500 600;font-style:normal;font-display:swap;unicode-range:U+7BA1-82AE}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-500-9.woff2) format('woff2');font-weight:500 600;font-style:normal;font-display:swap;unicode-range:U+82AF-8A31}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-500-10.woff2) format('woff2');font-weight:500 600;font-style:normal;font-display:swap;unicode-range:U+8A34-919A}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-500-11.woff2) format('woff2');font-weight:500 600;font-style:normal;font-display:swap;unicode-range:U+919B-9CE9}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-500-12.woff2) format('woff2');font-weight:500 600;font-style:normal;font-display:swap;unicode-range:U+9CF3-9FA0}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-700-1.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+3041-530D}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-700-2.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+530F-58F3}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-700-3.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+58F9-5FF5}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-700-4.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+5FF8-6641}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-700-5.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+6643-6D66}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-700-6.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+6D69-74E0}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-700-7.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+74E2-7BA0}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-700-8.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+7BA1-82AE}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-700-9.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+82AF-8A31}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-700-10.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+8A34-919A}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-700-11.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+919B-9CE9}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-700-12.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+9CF3-9FA0}
+@font-face{font-family:'Pinyon Script';src:url(fonts/pinyon.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Caveat';src:url(fonts/caveat-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url(fonts/cormorant-500i.woff2) format('woff2');font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url(fonts/playfair-500.woff2) format('woff2');font-weight:400 600;font-style:normal;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url(fonts/playfair-400i.woff2) format('woff2');font-weight:400 500;font-style:italic;font-display:swap}
+@font-face{font-family:'Zilla Slab';src:url(fonts/zilla-500.woff2) format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Zilla Slab';src:url(fonts/zilla-600.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Cactus Classical Serif';src:url(fonts/cactus.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+20-7E,U+A0-FF,U+2013-2014,U+2018-2019,U+201C-201D,U+2022,U+2026,U+2192,U+2500,U+3001-301F,U+30FB,U+4E00,U+4E09-4E0B,U+4E0D,U+4E2D,U+4E3B,U+4E5F,U+4E86,U+4E8C,U+4EAB,U+4EAE,U+4EBA,U+4F0A,U+4F38,U+4F4D,U+4F4F,U+4F5C,U+4F60,U+4F86,U+4FEE,U+500B,U+505A,U+5099,U+50CF,U+5132,U+5148-5149,U+5165,U+5169,U+516C,U+5177-5178,U+518D,U+51AC,U+51B0,U+5206-5207,U+5225,U+5230,U+523B,U+52D5,U+5305,U+5348,U+5361,U+539F,U+53BB,U+53D6,U+53E4,U+540A,U+5427,U+5462,U+548C,U+555F,U+5668,U+56DE,U+5708,U+5713,U+5728,U+5766,U+5834,U+5916,U+591A,U+591C,U+5920,U+5927,U+5929,U+5957,U+597D,U+59CB,U+5B50,U+5B57-5B58,U+5B83,U+5B8C,U+5BB6,U+5BC6,U+5BEB,U+5BF6,U+5BF8,U+5C0D,U+5C0F,U+5C31,U+5C3A,U+5DE5,U+5DF2,U+5DF4,U+5E15,U+5E1D,U+5E36,U+5E74,U+5E7E,U+5EF6,U+5EFA,U+5F17,U+5F35,U+5F48,U+5F62,U+5F69,U+5F80,U+5FA9,U+5FC3,U+5FEB,U+6210-6211,U+6216,U+6240,U+6253,U+6258,U+628A,U+62C9,U+62D6,U+62FF,U+6309,U+6311,U+6383,U+6389,U+639B,U+63CF,U+63DB,U+63F4,U+6416,U+6469,U+652F,U+6539,U+6563,U+6574,U+6587,U+65AF-65B0,U+65B9,U+65E5,U+661F,U+6642,U+666F,U+6676,U+66AB,U+66FF,U+6703,U+6709,U+6795,U+6797,U+679C-679D,U+6839,U+683C,U+6846,U+6851,U+689D,U+68EE,U+68F5,U+69B4,U+6A02,U+6A23,U+6A39,U+6A44,U+6A5F,U+6A62,U+6AB3,U+6B16,U+6B21,U+6BB5,U+6BCD,U+6BDB,U+6C34,U+6C92,U+6C99,U+6D0B,U+6D41,U+6D77,U+6D88,U+6E05,U+6E96,U+6EF4,U+6EFF,U+700F,U+71B1,U+7247,U+724C,U+7269,U+738B,U+73AB,U+73C0,U+73CD,U+73E0,U+7403,U+7425,U+7470,U+7480,U+74A8,U+751C,U+751F,U+7522,U+7528,U+767C-767D,U+7684,U+7687,U+76D2,U+76E4,U+76FE,U+770B,U+773C,U+77F3,U+78BC,U+7956,U+795D,U+798F,U+79AE,U+79CB,U+7A7A,U+7B2C,U+7BC0,U+7C89,U+7CD6,U+7CFB,U+7D05,U+7D0B,U+7D14,U+7D19,U+7D2B,U+7D50,U+7D66,U+7D93,U+7DA0,U+7DAD,U+7DDE,U+7E5E,U+7E7C,U+7E8C,U+7F6E,U+7F85,U+8000,U+804A,U+8056,U+8072,U+80CC,U+80FD,U+81EA,U+8272,U+8292,U+82B1,U+82F1,U+8393,U+840A,U+843D,U+8525,U+85CD,U+85DD,U+862D,U+8679,U+8774,U+8776,U+8853,U+88DD,U+88E1,U+88FD,U+8907,U+8981,U+89BD,U+89D2,U+89F8,U+8A2D,U+8A66,U+8A95,U+8A9E,U+8ACB,U+8B70,U+8B93,U+8CBC,U+8D77,U+8F09,U+8F15,U+8F49,U+8FD1,U+9001,U+9019,U+9023,U+9078,U+9084,U+90FD,U+91CD,U+91D1,U+9280,U+93C8,U+9472,U+947D,U+9577,U+9583,U+9589,U+958B,U+95DC,U+963F,U+9644,U+96A8,U+96EA,U+9762,U+97F3,U+9802,U+982D,U+9846,U+984C,U+9858,U+98A8,U+98FE,U+9999,U+99AC,U+9EC3,U+9ED1,U+9EDE,U+FF01-FF5E}
+@font-face{font-family:'Noto Serif TC';src:url(fonts/notoserif-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+20-7E,U+A0-FF,U+2013-2014,U+2018-2019,U+201C-201D,U+2022,U+2026,U+2192,U+2500,U+3000-301F,U+30FB,U+4E00,U+4E09-4E0B,U+4E0D,U+4E2D,U+4E3B,U+4E5F,U+4E86,U+4E8C,U+4EAB,U+4EAE,U+4EBA,U+4F0A,U+4F38,U+4F4D,U+4F4F,U+4F5C,U+4F60,U+4F86,U+4FEE,U+500B,U+505A,U+5099,U+50CF,U+5132,U+5148-5149,U+5165,U+5169,U+516C,U+5177-5178,U+518D,U+51AC,U+51B0,U+5206-5207,U+5225,U+5230,U+523B,U+52D5,U+5305,U+5348,U+5361,U+539F,U+53BB,U+53D6,U+53E4,U+540A,U+5427,U+5462,U+548C,U+555F,U+5668,U+56DE,U+5708,U+5713,U+5728,U+5766,U+5834,U+5916,U+591A,U+591C,U+5920,U+5927,U+5929,U+5957,U+597D,U+59CB,U+5B50,U+5B57-5B58,U+5B83,U+5B8C,U+5BB6,U+5BC6,U+5BEB,U+5BF6,U+5BF8,U+5C0D,U+5C0F,U+5C31,U+5C3A,U+5DE5,U+5DF2,U+5DF4,U+5E15,U+5E1D,U+5E36,U+5E74,U+5E7E,U+5EF6,U+5EFA,U+5F17,U+5F35,U+5F48,U+5F62,U+5F69,U+5F80,U+5FA9,U+5FC3,U+5FEB,U+6210-6211,U+6216,U+6240,U+6253,U+6258,U+628A,U+62C9,U+62D6,U+62FF,U+6309,U+6311,U+6383,U+6389,U+639B,U+63CF,U+63DB,U+63F4,U+6416,U+6469,U+652F,U+6539,U+6563,U+6574,U+6587,U+65AF-65B0,U+65B9,U+65E5,U+661F,U+6642,U+666F,U+6676,U+66AB,U+66FF,U+6703,U+6709,U+6795,U+6797,U+679C-679D,U+6839,U+683C,U+6846,U+6851,U+689D,U+68EE,U+68F5,U+69B4,U+6A02,U+6A23,U+6A39,U+6A44,U+6A5F,U+6A62,U+6AB3,U+6B16,U+6B21,U+6BB5,U+6BCD,U+6BDB,U+6C34,U+6C92,U+6C99,U+6D0B,U+6D41,U+6D77,U+6D88,U+6E05,U+6E96,U+6EF4,U+6EFF,U+700F,U+71B1,U+7247,U+724C,U+7269,U+738B,U+73AB,U+73C0,U+73CD,U+73E0,U+7403,U+7425,U+7470,U+7480,U+74A8,U+751C,U+751F,U+7522,U+7528,U+767C-767D,U+7684,U+7687,U+76D2,U+76E4,U+76FE,U+770B,U+773C,U+77F3,U+78BC,U+7956,U+795D,U+798F,U+79AE,U+79CB,U+7A7A,U+7B2C,U+7BC0,U+7C89,U+7CD6,U+7CFB,U+7D05,U+7D0B,U+7D14,U+7D19,U+7D2B,U+7D50,U+7D66,U+7D93,U+7DA0,U+7DAD,U+7DDE,U+7E5E,U+7E7C,U+7E8C,U+7F6E,U+7F85,U+8000,U+804A,U+8056,U+8072,U+80CC,U+80FD,U+81EA,U+8272,U+8292,U+82B1,U+82F1,U+8393,U+840A,U+843D,U+8525,U+85CD,U+85DD,U+862D,U+8679,U+8774,U+8776,U+8853,U+88DD,U+88E1,U+88FD,U+8907,U+8981,U+89BD,U+89D2,U+89F8,U+8A2D,U+8A66,U+8A95,U+8A9E,U+8ACB,U+8B70,U+8B93,U+8CBC,U+8D77,U+8F09,U+8F15,U+8F49,U+8FD1,U+9001,U+9019,U+9023,U+9078,U+9084,U+90FD,U+91CD,U+91D1,U+9280,U+93C8,U+9472,U+947D,U+9577,U+9583,U+9589,U+958B,U+95DC,U+963F,U+9644,U+96A8,U+96EA,U+9762,U+97F3,U+9802,U+982D,U+9846,U+984C,U+9858,U+98A8,U+98FE,U+9999,U+99AC,U+9EC3,U+9ED1,U+9EDE,U+FF01-FF5E}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-400.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+20-7E,U+A0-FF,U+2013-2014,U+2018-2019,U+201C-201D,U+2022,U+2026,U+2192,U+2500,U+3000-301F,U+30FB,U+4E00,U+4E09-4E0B,U+4E0D,U+4E2D,U+4E3B,U+4E5F,U+4E86,U+4E8C,U+4EAB,U+4EAE,U+4EBA,U+4F0A,U+4F38,U+4F4D,U+4F4F,U+4F5C,U+4F60,U+4F86,U+4FEE,U+500B,U+505A,U+5099,U+50CF,U+5132,U+5148-5149,U+5165,U+5169,U+516C,U+5177-5178,U+518D,U+51AC,U+51B0,U+5206-5207,U+5225,U+5230,U+523B,U+52D5,U+5305,U+5348,U+5361,U+539F,U+53BB,U+53D6,U+53E4,U+540A,U+5427,U+5462,U+548C,U+555F,U+5668,U+56DE,U+5708,U+5713,U+5728,U+5766,U+5834,U+5916,U+591A,U+591C,U+5920,U+5927,U+5929,U+5957,U+597D,U+59CB,U+5B50,U+5B57-5B58,U+5B83,U+5B8C,U+5BB6,U+5BC6,U+5BEB,U+5BF6,U+5BF8,U+5C0D,U+5C0F,U+5C31,U+5C3A,U+5DE5,U+5DF2,U+5DF4,U+5E15,U+5E1D,U+5E36,U+5E74,U+5E7E,U+5EF6,U+5EFA,U+5F17,U+5F35,U+5F48,U+5F62,U+5F69,U+5F80,U+5FA9,U+5FC3,U+5FEB,U+6210-6211,U+6216,U+6240,U+6253,U+6258,U+628A,U+62C9,U+62D6,U+62FF,U+6309,U+6311,U+6383,U+6389,U+639B,U+63CF,U+63DB,U+63F4,U+6416,U+6469,U+652F,U+6539,U+6563,U+6574,U+6587,U+65AF-65B0,U+65B9,U+65E5,U+661F,U+6642,U+666F,U+6676,U+66AB,U+66FF,U+6703,U+6709,U+6795,U+6797,U+679C-679D,U+6839,U+683C,U+6846,U+6851,U+689D,U+68EE,U+68F5,U+69B4,U+6A02,U+6A23,U+6A39,U+6A44,U+6A5F,U+6A62,U+6AB3,U+6B16,U+6B21,U+6BB5,U+6BCD,U+6BDB,U+6C34,U+6C92,U+6C99,U+6D0B,U+6D41,U+6D77,U+6D88,U+6E05,U+6E96,U+6EF4,U+6EFF,U+700F,U+71B1,U+7247,U+724C,U+7269,U+738B,U+73AB,U+73C0,U+73CD,U+73E0,U+7403,U+7425,U+7470,U+7480,U+74A8,U+751C,U+751F,U+7522,U+7528,U+767C-767D,U+7684,U+7687,U+76D2,U+76E4,U+76FE,U+770B,U+773C,U+77F3,U+78BC,U+7956,U+795D,U+798F,U+79AE,U+79CB,U+7A7A,U+7B2C,U+7BC0,U+7C89,U+7CD6,U+7CFB,U+7D05,U+7D0B,U+7D14,U+7D19,U+7D2B,U+7D50,U+7D66,U+7D93,U+7DA0,U+7DAD,U+7DDE,U+7E5E,U+7E7C,U+7E8C,U+7F6E,U+7F85,U+8000,U+804A,U+8056,U+8072,U+80CC,U+80FD,U+81EA,U+8272,U+8292,U+82B1,U+82F1,U+8393,U+840A,U+843D,U+8525,U+85CD,U+85DD,U+862D,U+8679,U+8774,U+8776,U+8853,U+88DD,U+88E1,U+88FD,U+8907,U+8981,U+89BD,U+89D2,U+89F8,U+8A2D,U+8A66,U+8A95,U+8A9E,U+8ACB,U+8B70,U+8B93,U+8CBC,U+8D77,U+8F09,U+8F15,U+8F49,U+8FD1,U+9001,U+9019,U+9023,U+9078,U+9084,U+90FD,U+91CD,U+91D1,U+9280,U+93C8,U+9472,U+947D,U+9577,U+9583,U+9589,U+958B,U+95DC,U+963F,U+9644,U+96A8,U+96EA,U+9762,U+97F3,U+9802,U+982D,U+9846,U+984C,U+9858,U+98A8,U+98FE,U+9999,U+99AC,U+9EC3,U+9ED1,U+9EDE,U+FF01-FF5E}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-500.woff2) format('woff2');font-weight:500 600;font-style:normal;font-display:swap;unicode-range:U+20-7E,U+A0-FF,U+2013-2014,U+2018-2019,U+201C-201D,U+2022,U+2026,U+2192,U+2500,U+3000-301F,U+30FB,U+4E00,U+4E09-4E0B,U+4E0D,U+4E2D,U+4E3B,U+4E5F,U+4E86,U+4E8C,U+4EAB,U+4EAE,U+4EBA,U+4F0A,U+4F38,U+4F4D,U+4F4F,U+4F5C,U+4F60,U+4F86,U+4FEE,U+500B,U+505A,U+5099,U+50CF,U+5132,U+5148-5149,U+5165,U+5169,U+516C,U+5177-5178,U+518D,U+51AC,U+51B0,U+5206-5207,U+5225,U+5230,U+523B,U+52D5,U+5305,U+5348,U+5361,U+539F,U+53BB,U+53D6,U+53E4,U+540A,U+5427,U+5462,U+548C,U+555F,U+5668,U+56DE,U+5708,U+5713,U+5728,U+5766,U+5834,U+5916,U+591A,U+591C,U+5920,U+5927,U+5929,U+5957,U+597D,U+59CB,U+5B50,U+5B57-5B58,U+5B83,U+5B8C,U+5BB6,U+5BC6,U+5BEB,U+5BF6,U+5BF8,U+5C0D,U+5C0F,U+5C31,U+5C3A,U+5DE5,U+5DF2,U+5DF4,U+5E15,U+5E1D,U+5E36,U+5E74,U+5E7E,U+5EF6,U+5EFA,U+5F17,U+5F35,U+5F48,U+5F62,U+5F69,U+5F80,U+5FA9,U+5FC3,U+5FEB,U+6210-6211,U+6216,U+6240,U+6253,U+6258,U+628A,U+62C9,U+62D6,U+62FF,U+6309,U+6311,U+6383,U+6389,U+639B,U+63CF,U+63DB,U+63F4,U+6416,U+6469,U+652F,U+6539,U+6563,U+6574,U+6587,U+65AF-65B0,U+65B9,U+65E5,U+661F,U+6642,U+666F,U+6676,U+66AB,U+66FF,U+6703,U+6709,U+6795,U+6797,U+679C-679D,U+6839,U+683C,U+6846,U+6851,U+689D,U+68EE,U+68F5,U+69B4,U+6A02,U+6A23,U+6A39,U+6A44,U+6A5F,U+6A62,U+6AB3,U+6B16,U+6B21,U+6BB5,U+6BCD,U+6BDB,U+6C34,U+6C92,U+6C99,U+6D0B,U+6D41,U+6D77,U+6D88,U+6E05,U+6E96,U+6EF4,U+6EFF,U+700F,U+71B1,U+7247,U+724C,U+7269,U+738B,U+73AB,U+73C0,U+73CD,U+73E0,U+7403,U+7425,U+7470,U+7480,U+74A8,U+751C,U+751F,U+7522,U+7528,U+767C-767D,U+7684,U+7687,U+76D2,U+76E4,U+76FE,U+770B,U+773C,U+77F3,U+78BC,U+7956,U+795D,U+798F,U+79AE,U+79CB,U+7A7A,U+7B2C,U+7BC0,U+7C89,U+7CD6,U+7CFB,U+7D05,U+7D0B,U+7D14,U+7D19,U+7D2B,U+7D50,U+7D66,U+7D93,U+7DA0,U+7DAD,U+7DDE,U+7E5E,U+7E7C,U+7E8C,U+7F6E,U+7F85,U+8000,U+804A,U+8056,U+8072,U+80CC,U+80FD,U+81EA,U+8272,U+8292,U+82B1,U+82F1,U+8393,U+840A,U+843D,U+8525,U+85CD,U+85DD,U+862D,U+8679,U+8774,U+8776,U+8853,U+88DD,U+88E1,U+88FD,U+8907,U+8981,U+89BD,U+89D2,U+89F8,U+8A2D,U+8A66,U+8A95,U+8A9E,U+8ACB,U+8B70,U+8B93,U+8CBC,U+8D77,U+8F09,U+8F15,U+8F49,U+8FD1,U+9001,U+9019,U+9023,U+9078,U+9084,U+90FD,U+91CD,U+91D1,U+9280,U+93C8,U+9472,U+947D,U+9577,U+9583,U+9589,U+958B,U+95DC,U+963F,U+9644,U+96A8,U+96EA,U+9762,U+97F3,U+9802,U+982D,U+9846,U+984C,U+9858,U+98A8,U+98FE,U+9999,U+99AC,U+9EC3,U+9ED1,U+9EDE,U+FF01-FF5E}
+@font-face{font-family:'Noto Sans TC';src:url(fonts/notosans-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+20-7E,U+A0-FF,U+2013-2014,U+2018-2019,U+201C-201D,U+2022,U+2026,U+2192,U+2500,U+3000-301F,U+30FB,U+4E00,U+4E09-4E0B,U+4E0D,U+4E2D,U+4E3B,U+4E5F,U+4E86,U+4E8C,U+4EAB,U+4EAE,U+4EBA,U+4F0A,U+4F38,U+4F4D,U+4F4F,U+4F5C,U+4F60,U+4F86,U+4FEE,U+500B,U+505A,U+5099,U+50CF,U+5132,U+5148-5149,U+5165,U+5169,U+516C,U+5177-5178,U+518D,U+51AC,U+51B0,U+5206-5207,U+5225,U+5230,U+523B,U+52D5,U+5305,U+5348,U+5361,U+539F,U+53BB,U+53D6,U+53E4,U+540A,U+5427,U+5462,U+548C,U+555F,U+5668,U+56DE,U+5708,U+5713,U+5728,U+5766,U+5834,U+5916,U+591A,U+591C,U+5920,U+5927,U+5929,U+5957,U+597D,U+59CB,U+5B50,U+5B57-5B58,U+5B83,U+5B8C,U+5BB6,U+5BC6,U+5BEB,U+5BF6,U+5BF8,U+5C0D,U+5C0F,U+5C31,U+5C3A,U+5DE5,U+5DF2,U+5DF4,U+5E15,U+5E1D,U+5E36,U+5E74,U+5E7E,U+5EF6,U+5EFA,U+5F17,U+5F35,U+5F48,U+5F62,U+5F69,U+5F80,U+5FA9,U+5FC3,U+5FEB,U+6210-6211,U+6216,U+6240,U+6253,U+6258,U+628A,U+62C9,U+62D6,U+62FF,U+6309,U+6311,U+6383,U+6389,U+639B,U+63CF,U+63DB,U+63F4,U+6416,U+6469,U+652F,U+6539,U+6563,U+6574,U+6587,U+65AF-65B0,U+65B9,U+65E5,U+661F,U+6642,U+666F,U+6676,U+66AB,U+66FF,U+6703,U+6709,U+6795,U+6797,U+679C-679D,U+6839,U+683C,U+6846,U+6851,U+689D,U+68EE,U+68F5,U+69B4,U+6A02,U+6A23,U+6A39,U+6A44,U+6A5F,U+6A62,U+6AB3,U+6B16,U+6B21,U+6BB5,U+6BCD,U+6BDB,U+6C34,U+6C92,U+6C99,U+6D0B,U+6D41,U+6D77,U+6D88,U+6E05,U+6E96,U+6EF4,U+6EFF,U+700F,U+71B1,U+7247,U+724C,U+7269,U+738B,U+73AB,U+73C0,U+73CD,U+73E0,U+7403,U+7425,U+7470,U+7480,U+74A8,U+751C,U+751F,U+7522,U+7528,U+767C-767D,U+7684,U+7687,U+76D2,U+76E4,U+76FE,U+770B,U+773C,U+77F3,U+78BC,U+7956,U+795D,U+798F,U+79AE,U+79CB,U+7A7A,U+7B2C,U+7BC0,U+7C89,U+7CD6,U+7CFB,U+7D05,U+7D0B,U+7D14,U+7D19,U+7D2B,U+7D50,U+7D66,U+7D93,U+7DA0,U+7DAD,U+7DDE,U+7E5E,U+7E7C,U+7E8C,U+7F6E,U+7F85,U+8000,U+804A,U+8056,U+8072,U+80CC,U+80FD,U+81EA,U+8272,U+8292,U+82B1,U+82F1,U+8393,U+840A,U+843D,U+8525,U+85CD,U+85DD,U+862D,U+8679,U+8774,U+8776,U+8853,U+88DD,U+88E1,U+88FD,U+8907,U+8981,U+89BD,U+89D2,U+89F8,U+8A2D,U+8A66,U+8A95,U+8A9E,U+8ACB,U+8B70,U+8B93,U+8CBC,U+8D77,U+8F09,U+8F15,U+8F49,U+8FD1,U+9001,U+9019,U+9023,U+9078,U+9084,U+90FD,U+91CD,U+91D1,U+9280,U+93C8,U+9472,U+947D,U+9577,U+9583,U+9589,U+958B,U+95DC,U+963F,U+9644,U+96A8,U+96EA,U+9762,U+97F3,U+9802,U+982D,U+9846,U+984C,U+9858,U+98A8,U+98FE,U+9999,U+99AC,U+9EC3,U+9ED1,U+9EDE,U+FF01-FF5E}
+</style>
 <style>
 /* VOICE: quiet jeweller's window — the tree and its stones are the only loud thing
    IDEA: a greeting card on a counter; tools are a thin top strip and one sheet at the bottom edge
@@ -22,6 +100,7 @@
 :root[data-bg=red] .count,:root[data-bg=black] .count{color:#f4e3c2}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
+html{font-synthesis:none;-webkit-font-smoothing:antialiased}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans TC",system-ui,sans-serif;overflow:hidden}
 #stage{position:fixed;inset:0;overflow:hidden}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
@@ -65,11 +144,15 @@ body.closed .acts,body.closed .count{opacity:0;pointer-events:none}
 #shareBar{position:fixed;left:50%;bottom:max(26px,calc(env(safe-area-inset-bottom) + 12px));transform:translate(-50%,24px);display:flex;gap:10px;z-index:6;opacity:0;pointer-events:none;transition:opacity .4s,transform .4s}
 body.globe:not(.view) #shareBar{opacity:1;transform:translate(-50%,0);pointer-events:auto;transition:opacity .6s 2s,transform .6s 2s}
 #shareBar button{height:44px;min-height:0;padding:0 20px;border-radius:999px;border:1px solid rgba(60,45,30,.16);background:var(--paper),#fbf9f4;font:400 15px/1 var(--df);letter-spacing:.08em;color:#5f574e;box-shadow:0 2px 0 #e3dccf,0 10px 24px rgba(0,0,0,.2)}
+#shareBar button{white-space:nowrap}
+#enterBtn{position:fixed;left:50%;bottom:max(26px,calc(env(safe-area-inset-bottom) + 12px));transform:translate(-50%,24px);z-index:6;opacity:0;pointer-events:none;height:44px;min-height:0;padding:0 24px;border-radius:999px;border:1px solid rgba(255,250,240,.55);background:rgba(255,250,240,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fffaf0;font:400 15px/1 var(--df);letter-spacing:.12em;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.18);transition:opacity .5s,transform .5s}
+body.globe.view #enterBtn{opacity:1;transform:translate(-50%,0);pointer-events:auto;transition:opacity .6s 2.4s,transform .6s 2.4s}
+:root[data-bg=white] #enterBtn{color:#2a2420;border-color:rgba(60,45,30,.25);background:rgba(255,255,255,.5)}
 #shareBar button.pri{background:#8a6818;color:#fff8e6;border-color:#8a6818;box-shadow:0 2px 0 #6a4f10,0 10px 24px rgba(0,0,0,.25)}
 .cardview{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:16px;background:rgba(20,14,10,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .cardview[hidden]{display:none}
 .cv-inner{width:min(420px,100%);display:grid;gap:12px;justify-items:center}
-.cv-frame{width:min(100%,calc((100dvh - 230px) * 2 / 3));aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:#2a1a10 var(--paper);box-shadow:0 20px 50px rgba(0,0,0,.45);position:relative}
+.cv-frame{width:min(100%,calc((100dvh - 300px) * 2 / 3));aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:#2a1a10 var(--paper);box-shadow:0 20px 50px rgba(0,0,0,.45);position:relative}
 .cv-frame img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .3s}
 .cardview.busy .cv-frame img{opacity:.35}
 .cardview.busy .cv-frame::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;border:2px solid rgba(255,240,210,.3);border-top-color:#f3dc9a;animation:cvspin 1s linear infinite}
@@ -82,6 +165,9 @@ body.globe:not(.view) #shareBar{opacity:1;transform:translate(-50%,0);pointer-ev
 .sw-stripe i{background:repeating-linear-gradient(-45deg,#c42032 0 5px,#f6eee1 5px 10px)}
 .sw-paper i{background:linear-gradient(135deg,#b02a38,#7c1220)}
 .sw-tartan i{background:linear-gradient(90deg,transparent 40%,rgba(140,26,36,.7) 40% 70%,transparent 70%),linear-gradient(0deg,#1d4a32 40%,rgba(140,26,36,.7) 40% 70%,#1d4a32 70%)}
+.cv-msg{display:block;width:100%;min-height:0;height:58px;resize:none;border:1px solid rgba(255,240,210,.25);border-radius:14px;background:rgba(255,250,240,.08);color:#f6ead2;font:400 15px/1.45 var(--df);padding:8px 14px;outline:none}
+.cv-msg::placeholder{color:rgba(246,234,210,.5)}
+.cv-msg:focus{border-color:#e6c26a}
 .cv-note{margin:0;font:400 12.5px/1.5 var(--df);color:rgba(246,234,210,.85);text-align:center;min-height:1.5em}
 .cv-row{display:flex;gap:10px}
 .cv-row button{height:44px;min-height:0;padding:0 22px;border-radius:999px;border:1px solid rgba(255,240,210,.3);background:transparent;color:#f6ead2;font:400 15px/1 var(--df);letter-spacing:.08em}
@@ -177,17 +263,22 @@ body.view #dock,body.view #undo,body.view #clear{display:none}
 @keyframes tw{0%,70%,100%{opacity:0;transform:scale(.3) rotate(0)}82%{opacity:1;transform:scale(1) rotate(20deg)}}
 .intro.go .itw{opacity:0}
 .itext{position:absolute;left:50%;top:50%;width:min(92vw,560px);transform:translate(-50%,-52%);text-align:center;transition:opacity .5s}
-.caps{margin:0;display:flex;flex-direction:column;align-items:center;font:400 clamp(44px,14.5vw,104px)/.9 "Bodoni Moda",serif;letter-spacing:.02em}
-.caps span,.script{background:linear-gradient(105deg,#fff 0%,#f4e6ff 14%,#d9f2ff 28%,#fffbe0 42%,#ffe2ee 56%,#e2fff2 70%,#fff 84%,#f4e6ff 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:holo 9s linear infinite;filter:drop-shadow(0 2px 10px rgba(20,30,25,.18))}
+/* the title is always English, so it ships as pictures (alpha masks) rather than text: it can never fall back to another typeface */
+.caps{margin:0;display:flex;flex-direction:column;align-items:center;font-size:clamp(44px,14.5vw,104px);line-height:1;filter:drop-shadow(0 2px 10px rgba(20,30,25,.18))}
+.caps span{display:block;height:1em;margin:-.05em 0;width:calc(var(--w) * 1em)}
+.caps span,.script{-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
+.caps span,.script{background:linear-gradient(105deg,#fff 0%,#f4e6ff 14%,#d9f2ff 28%,#fffbe0 42%,#ffe2ee 56%,#e2fff2 70%,#fff 84%,#f4e6ff 100%);background-size:260% 100%;animation:holo 9s linear infinite}
 
 @keyframes holo{to{background-position:-260% 0}}
-.script::after{content:attr(data-t);position:absolute;inset:0;padding:inherit;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='1' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .86 0 0 0 0 .64 0 0 0 0 .22 0 0 0 16 -9.0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='1' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62 0 0 0 0 .66 0 0 0 0 .95 0 0 0 16 -9.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");background-size:120px 120px,90px 90px;-webkit-background-clip:text;background-clip:text;color:transparent;animation:glit 1.4s steps(1) infinite;pointer-events:none}
+.script::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='1' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .86 0 0 0 0 .64 0 0 0 0 .22 0 0 0 16 -9.0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='1' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62 0 0 0 0 .66 0 0 0 0 .95 0 0 0 16 -9.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");background-size:120px 120px,90px 90px;animation:glit 1.4s steps(1) infinite;pointer-events:none}
 @keyframes glit{0%{background-position:0 0,0 0}25%{background-position:37px 61px,-23px 41px}50%{background-position:-52px 19px,47px -33px}75%{background-position:13px -44px,-61px 7px}}
-.script{position:relative;margin:-.42em auto 0;width:max-content;max-width:100%;white-space:nowrap;font:400 clamp(38px,12vw,92px)/1.15 "Pinyon Script",cursive;padding:0 .15em}
+.script{position:relative;margin:-.48em auto -.12em;font-size:clamp(38px,12vw,92px);width:5.845em;height:1.39em;max-width:100%}
+.itx{filter:drop-shadow(0 2px 10px rgba(20,30,25,.18))}
 .isub{margin:14px 0 0;font:500 13px/1.6 "Noto Sans TC",sans-serif;letter-spacing:.32em;color:rgba(255,255,255,.92)}
 .isub+.isub{margin-top:4px;font-weight:400;font-size:12.5px;letter-spacing:.22em}
 .istart{margin:42px auto 0;width:min(78%,380px);height:46px;display:flex;align-items:center;justify-content:center;padding:0 6px;border:0;border-bottom:1px solid rgba(255,255,255,.75);border-radius:0;background:transparent;color:#fff;cursor:pointer;min-height:0}
 .istart span{margin-left:auto;margin-right:auto;font:italic 500 20px/1 "Cormorant Garamond",serif;letter-spacing:.06em}
+.istart span.zh{font:400 20px/1 var(--df);font-style:normal;letter-spacing:.32em}
 .istart i{font-style:normal;font-size:22px;transition:transform .3s}
 .istart:hover i{transform:translateX(6px)}
 .icap{margin:12px 0 0;font:400 11.5px/1 "Noto Sans TC",sans-serif;letter-spacing:.34em;color:rgba(255,255,255,.72)}
@@ -222,8 +313,8 @@ body.intro-on .topbar .acts,body.intro-on .topbar .count{opacity:0;pointer-event
   <div class="ibr l d2" id="ibrL2"></div><div class="ibr r d2" id="ibrR2"></div><div class="ibr l d1" id="ibrL1"></div><div class="ibr r d1" id="ibrR1"></div><div class="ibr l d0" id="ibrL0"></div><div class="ibr r d0" id="ibrR0"></div>
   <div class="ivel"></div><div class="itw" id="itw"></div>
   <div class="itext">
-    <h1 class="caps"><span>MAKING</span><span>CHRISTMAS</span><span class="last">TREE</span></h1>
-    <p class="script" data-t="Glamorous Gem">Glamorous Gem</p>
+    <h1 class="caps" aria-label="Making Christmas Tree"><span style="--w:4.35;--m:url(img/title-0.png)"></span><span style="--w:6.133;--m:url(img/title-1.png)"></span><span class="last" style="--w:2.75;--m:url(img/title-2.png)"></span></h1>
+    <div class="itx"><p class="script" role="img" aria-label="Glamorous Gem" style="--m:url(img/title-3.png)"></p></div>
     <p class="isub" id="isub1"></p>
     <p class="isub" id="isub2"></p>
     <button class="istart" id="istart" type="button"><span>Let's start</span></button>
@@ -253,8 +344,9 @@ body.intro-on .topbar .acts,body.intro-on .topbar .count{opacity:0;pointer-event
   <div class="weRow"><span></span><button class="weBtn" id="geCancel" type="button">取消</button><button class="weBtn pri" id="geOk" type="button">包起來</button></div>
 </div>
 <div id="toast" role="status"></div>
+<button id="enterBtn" type="button"></button>
 <div id="shareBar"><button id="shareImg" class="pri" type="button">分享卡片</button><button id="shareLink" type="button">複製連結</button></div>
-<div id="cardView" class="cardview" hidden><div class="cv-inner"><div class="cv-frame"><img id="cvImg" alt=""></div><div class="cv-bgs" id="cvBgs"></div><p class="cv-note" id="cvNote"></p><div class="cv-row"><button id="cvClose" type="button">關閉</button><button id="cvSave" class="pri" type="button">儲存卡片</button></div></div></div>
+<div id="cardView" class="cardview" hidden><div class="cv-inner"><div class="cv-frame"><img id="cvImg" alt=""></div><div class="cv-bgs" id="cvBgs"></div><textarea class="cv-msg" id="cvMsg" rows="2" maxlength="80" aria-label="卡片上的話"></textarea><p class="cv-note" id="cvNote"></p><div class="cv-row"><button id="cvClose" type="button">關閉</button><button id="cvSave" class="pri" type="button">儲存卡片</button></div></div></div>
 <section class="dial" id="dock" aria-label="工具羅盤">
   <div class="ghostp l" id="ghostL" aria-hidden="true"></div><div class="ghostp r" id="ghostR" aria-hidden="true"></div>
   <div class="deck" id="deck">
@@ -272,7 +364,7 @@ body.intro-on .topbar .acts,body.intro-on .topbar .count{opacity:0;pointer-event
 </section>
 <script>(()=>{const show=m=>{if(window.__ok)return;const e=document.getElementById('err');e.hidden=false;if(m)e.dataset.msg=m};
 setTimeout(()=>show(),25000);addEventListener('error',ev=>show(ev.message||'script'),true);addEventListener('unhandledrejection',ev=>show(String(ev.reason&&ev.reason.message||ev.reason)));})()</script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<script type="importmap">{"imports":{"three":"./lib/three/three.module.min.js","three/addons/":"./lib/three/addons/"}}</script>
 <script type="module">
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -318,8 +410,10 @@ const TOPZ = {};
 
 /* ---------- renderer & scene ---------- */
 const stage = $('stage');
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-const PR = Math.min(devicePixelRatio, 2);
+// phones (above all iPhones) get a lighter budget: a smaller drawing buffer and fewer light bounces in the stones, so Safari keeps enough memory
+const LITE = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform)) || (navigator.deviceMemory || 8) <= 4;
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: LITE ? 'low-power' : 'default' }); 
+const PR = Math.min(devicePixelRatio, LITE ? 1.5 : 2);
 renderer.setPixelRatio(PR);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
@@ -346,7 +440,7 @@ const target = V(0, 2.3, 0.2);
 scene.add(new THREE.HemisphereLight(0xfff6e8, 0x40503a, 0.6));
 const sun = new THREE.DirectionalLight(0xfff1dc, 1.5);
 sun.position.set(3, 8, 5); sun.castShadow = true;
-sun.shadow.mapSize.set(1024, 1024);
+sun.shadow.mapSize.set(LITE ? 512 : 1024, LITE ? 512 : 1024);
 Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 5, bottom: -3 });
 scene.add(sun);
 
@@ -698,7 +792,7 @@ const WORLD = (() => {
     L.tex = new THREE.CanvasTexture(L.cv); L.tex.colorSpace = THREE.SRGBColorSpace;
     L.mcv = document.createElement('canvas'); L.mcv.width = L.w >> 1; L.mcv.height = L.cv.height >> 1; L.mtx = new THREE.CanvasTexture(L.mcv);
     const m = new THREE.Mesh(new THREE.CylinderGeometry(L.R, L.R, Y1 - y0, 96, 1, true, Math.PI - a / 2, a), flatMat(L.tex, L.mtx, L.k === 'main' ? 1 : L.k === 'far2' ? 0.25 : 0.6, L.k === 'far2' ? 0.4 : 1));
-    m.position.y = (Y1 + y0) / 2; m.renderOrder = L.o; grp.add(m); L.m = m; });
+    m.position.y = (Y1 + y0) / 2; m.renderOrder = L.o; grp.add(m); L.m = m; L.cy = m.position.y; });
   // drifting bands of mist between the flats
   const fogCv = document.createElement('canvas'); fogCv.width = 1024; fogCv.height = 128; const fogTex = new THREE.CanvasTexture(fogCv); fogTex.wrapS = THREE.RepeatWrapping; fogTex.colorSpace = THREE.SRGBColorSpace;
   const FOG = [{ R: 34, y: -8.5, h: 5, o: -7, rep: 2, sp: 0.004 }, { R: 21, y: -6, h: 4, o: -5, rep: 3, sp: -0.006 }, { R: 14, y: -3.8, h: 3, o: -3.5, rep: 3, sp: 0.008 }].map(F => {
@@ -725,7 +819,7 @@ const WORLD = (() => {
     const disc = new THREE.Mesh(new THREE.PlaneGeometry(SPAN * unit, SPAN * unit), dm); disc.renderOrder = -6.6; holder.add(disc);
     const cm = flatMat(ct, blankMask, 0.6, 1); cm.side = THREE.FrontSide;
     const cabs = Array.from({ length: 14 }, () => { const m = new THREE.Mesh(new THREE.PlaneGeometry(CSPAN * unit, CSPAN * unit), cm); m.renderOrder = -6.5; holder.add(m); return m; });
-    return { rt, ct, SPAN, CSPAN, paint(e) { CITY.wheelArt(e, rc, rt, cc, ct, SPAN, CSPAN); },
+    return { rt, ct, SPAN, CSPAN, holder, hy: y, gy: L.gy, paint(e) { CITY.wheelArt(e, rc, rt, cc, ct, SPAN, CSPAN); },
       tick(t) { const a0 = t * 0.045; disc.rotation.z = -a0;
         cabs.forEach((m, i) => { const a = i / 14 * Math.PI * 2 - a0; m.position.set(Math.cos(a) * rad, Math.sin(a) * rad - 2.2 * unit, 0.02); }); } };
   })();
@@ -780,6 +874,10 @@ const WORLD = (() => {
   let artOn = false;
   return { grp, sky, LAY, WH, flatMat, Y1, ensure(e) { if (e !== env) paint(e); }, sync(on, e) { grp.visible = on; if (on && e !== env) paint(e); },
     // the art style keeps the town but drops the far haze, drifting mist and fireworks so the print reads cleanly
+    // pop-up book: each flat stands up from its ground line, the back ones first (r: 0 folded flat, 1 standing)
+    rise(r) { const bk = (x) => 1 + 2.4 * Math.pow(x - 1, 3) + 1.4 * Math.pow(x - 1, 2);
+      LAY.forEach((L, i) => { const p = THREE.MathUtils.clamp((r - i * 0.13) / 0.48, 0, 1), s = Math.max(0.001, p > 0 ? bk(p) : 0); L.m.scale.y = s; L.m.position.y = L.gy + (L.cy - L.gy) * s; L.m.visible = p > 0 && !(artOn && i === 0);
+        if (L.k === 'main') { WH.holder.scale.y = s; WH.holder.position.y = WH.gy + (WH.hy - WH.gy) * s; WH.holder.visible = p > 0; } }); },
     focus(k) { uBlur.value = 3.2 * k; uDim.value = 0.28 * k; grp.position.y = -0.975 * k; plaza.scale.setScalar(1 + 3 * k); },
     art(on) { artOn = on; uArt.value = on ? 1 : 0; const sn = on ? [0.74, 0.77, 0.83] : [1, 1, 1]; plaza.material.color.setRGB(...sn); drum.material.color.setRGB(...sn); FOG.forEach(F => { F.m.visible = !on; }); LAY[0].m.visible = !on; },
     tick(t, dt) { uTime.value = t; WH.tick(t); BIRDS.tick(t, dt); FOG.forEach(F => { F.t.offset.x += F.sp * dt; });
@@ -924,7 +1022,7 @@ void main() {
   vec3 col = envAt(reflect(d, n)) * F;
   vec3 dir = refract(d, n, 1.0 / ior), p = vObj, acc = vec3(0.0), sig = absorb * (1.0 - tint);
   float len = 0.0, thr = 1.0 - F, spread = disp * 0.5 * amp;
-  for (int b = 0; b < 6; b++) {
+  for (int b = 0; b < BOUNCES; b++) {
     vec3 ne; float t = exitT(p, dir, ne); p += dir * t; len += t;
     vec3 o = refract(dir, -ne, ior);
     if (dot(o, o) < 1e-6) { dir = reflect(dir, -ne); p += dir * 1e-4; continue; }   // total internal reflection
@@ -947,7 +1045,7 @@ const makeRay = (key, planes, g) => {
   const pl = planes.slice(); while (pl.length < NP) pl.push(new THREE.Vector4(0, 0, 0, 1e3));
   const clear = g.c === 0xffffff || g.c === 0xf2f4ff;
   return (rayCache[key] = new THREE.ShaderMaterial({
-    defines: { NP }, vertexShader: rayVS, fragmentShader: rayFS,
+    defines: { NP, BOUNCES: LITE ? 4 : 6 }, vertexShader: rayVS, fragmentShader: rayFS,
     uniforms: { planes: { value: pl }, count: { value: planes.length }, env: RAY.env, envRot: RAY.envRot, amp: RAY.amp, gain: RAY.gain, body: RAY.body,
       tint: { value: new THREE.Color(clear ? 0xe8eef8 : g.c) }, absorb: { value: clear ? 0 : (g.absorb ?? 2.1) }, ior: { value: g.ior }, disp: { value: g.d } },
   }));
@@ -969,7 +1067,7 @@ const makeStudio = (white) => {
     for (let i = 0; i < 34; i++) { const a = rnd(Math.PI * 2), e = rnd(-0.5, 1.2); card(1.2, 1.2, V(Math.cos(a) * Math.cos(e) * 12, Math.sin(e) * 12, Math.sin(a) * Math.cos(e) * 12), hot(10)); }
     card(18, 6, V(0, -9, 0), hot(1.4));
   }
-  const rt = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType });
+  const rt = new THREE.WebGLCubeRenderTarget(LITE ? 128 : 256, { type: THREE.HalfFloatType });
   new THREE.CubeCamera(0.1, 50, rt).update(renderer, st);
   return rt.texture;
 };
@@ -1433,7 +1531,9 @@ const saveChains = () => { if (VIEW) return; try { localStorage.setItem('gem-cha
 const loadChains = () => { try { const d = JSON.parse(localStorage.getItem('gem-chains2') || '[]'); if (Array.isArray(d)) d.slice(0, 15).forEach(o => { if (!BEAD[o.k] || !Number.isFinite(o.seed) || !Array.isArray(o.anchors)) return; const anchors = o.anchors.slice(0, 12).filter(a => Number.isFinite(a.y) && Number.isFinite(a.a)).map(a => ({ y: THREE.MathUtils.clamp(a.y, YMIN, YMAX), a: a.a })); if (anchors.length < 2) return; const c = { k: o.k, seed: o.seed, anchors, born: anchors.map(() => ++bornSeq), auto: !!o.auto }; chainList.push(c); buildChain(c); }); } catch (e) {} };
 
 /* ---------- greeting text lives on the pendant plate (PEND below) ---------- */
-const drawGreet = () => { if (window.__pend) window.__pend.paintFace(); };
+const drawGreet = () => { const paint = () => { if (window.__pend) window.__pend.paintFace(); }; paint();
+  // the engraving is drawn on a canvas, so wait for the glyphs of the actual words (each character range is its own font file)
+  const t = gIn.value; if (document.fonts && /[^\x00-\x7f]/.test(t)) Promise.all(['700 86px "Noto Serif TC"', '86px "Cactus Classical Serif"'].map(f => document.fonts.load(f, t))).then(paint).catch(() => {}); };
 const playGreet = () => { if (window.__pend) window.__pend.nudge(); };
 
 /* ---------- hanging gems + pendulum physics ---------- */
@@ -1712,29 +1812,34 @@ const MUSIC = (() => {
     c.connect(g); p.connect(pg); pg.connect(g); out(g, 1, 0.35);
     [c, m, p].forEach(o => { o.start(t); o.stop(t + len + 0.05); });
   };
-  // background track: decoded once, looped seamlessly, faded in from silence
-  let bgBuf = null, bgSrc = null, bgGain = null, bgLoading = null, firstPlay = true;
-  const loadTrack = () => bgLoading || (bgLoading = fetch('music.mp3').then(r => r.arrayBuffer()).then(a => new Promise((ok, no) => ctx.decodeAudioData(a, ok, no))).then(b => { bgBuf = b; return b; }));
-  const playTrack = () => loadTrack().then(() => {
-    if (!on || bgSrc) return;
-    bgGain = bgGain || (() => { const g = ctx.createGain(); g.connect(bus); return g; })();
-    const t = ctx.currentTime + 0.05, src = ctx.createBufferSource(); src.buffer = bgBuf; src.loop = true; src.connect(bgGain);
-    bgGain.gain.cancelScheduledValues(t); bgGain.gain.setValueAtTime(0.0001, t); bgGain.gain.exponentialRampToValueAtTime(0.7, t + (firstPlay ? 7 : 1.5)); firstPlay = false;
-    src.start(t); bgSrc = src;
-  }).catch(() => {});
+  // background track: an <audio> element, not Web Audio. The browser's own media player streams and decodes it on its own,
+  // so a busy frame (the 3D scene, a card being painted) can no longer starve the sound into crackles. The file already
+  // begins and ends in silence, so the plain loop is seamless enough. iOS ignores .volume: there it simply starts.
+  let el = null, fadeT = 0;
+  const track = () => el || (el = Object.assign(new Audio('music.mp3'), { loop: true, preload: 'auto', playsInline: true }));
+  const fadeTo = (v, ms, done) => { clearInterval(fadeT); const a = track(), v0 = a.volume, t0 = performance.now();
+    fadeT = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / ms); try { a.volume = v0 + (v - v0) * k; } catch (e) {} if (k >= 1) { clearInterval(fadeT); if (done) done(); } }, 50); };
+  let firstPlay = true;
+  const playTrack = () => { const a = track(); if (!on) return;
+    if (!a.paused) { if (fading0) { fading0 = false; fadeTo(0.62, 800); } return; } // turned back on while fading out
+    try { a.volume = 0; } catch (e) {} const p = a.play(); if (p && p.then) p.then(() => { firstPlay = false; }, () => {});
+    fadeTo(0.62, firstPlay ? 7000 : 1500); };
+  let fading0 = false;
   const init = () => {
-    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const AC = window.AudioContext || window.webkitAudioContext; try { ctx = new AC({ latencyHint: 'balanced' }); } catch (e) { ctx = new AC(); } // a roomier buffer: chimes stay clean while the GPU is busy
     // everything meets on one bus with a soft limiter, so music + chimes together never clip a phone speaker
     bus = ctx.createGain(); bus.gain.value = 0.9; const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -2; lim.knee.value = 4; lim.ratio.value = 6; lim.attack.value = 0.002; lim.release.value = 0.15; bus.connect(lim); lim.connect(ctx.destination);
     master = ctx.createGain(); master.gain.value = 0.17;
     const comp = ctx.createDynamicsCompressor(); master.connect(comp); comp.connect(bus);
-    const rev = ctx.createConvolver(), len = ctx.sampleRate * 2.2, ir = ctx.createBuffer(2, len, ctx.sampleRate);
+    const rev = ctx.createConvolver(), len = Math.round(ctx.sampleRate * 1.4), ir = ctx.createBuffer(2, len, ctx.sampleRate);
     for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
     rev.buffer = ir; wet = ctx.createGain(); wet.gain.value = 0.5; wet.connect(rev); rev.connect(master);
   };
   return {
-    start() { try { if (!ctx) init(); ctx.resume(); if (on) return; on = true; playTrack(); } catch (e) {} },
-    stop() { on = false; if (bgSrc && bgGain) { const t = ctx.currentTime, s0 = bgSrc; bgGain.gain.cancelScheduledValues(t); bgGain.gain.setValueAtTime(Math.max(0.0001, bgGain.gain.value), t); bgGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.6); setTimeout(() => { try { s0.stop(); } catch (e) {} }, 700); bgSrc = null; } },
+    start() { try { if (!ctx) init(); ctx.resume(); on = true; playTrack(); } catch (e) {} },
+    stop() { on = false; if (el && !el.paused) { fading0 = true; fadeTo(0, 600, () => { fading0 = false; if (!on) el.pause(); }); } },
+    // leaving the page (another app, the phone locked) pauses the music; coming back picks it up again
+    hide() { if (el) { clearInterval(fadeT); el.pause(); } },
     sfx(kind, alt = 0) { try { if (!ctx) init(); ctx.resume(); const t = ctx.currentTime + 0.01, D2 = bus;
       const nz = (len, f0, f1, q, vol, att = 0.05) => { const src = ctx.createBufferSource(), b = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * len), ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
         src.buffer = b; const bp = ctx.createBiquadFilter(), g = ctx.createGain(); bp.type = 'bandpass'; bp.Q.value = q; bp.frequency.setValueAtTime(f0, t); bp.frequency.exponentialRampToValueAtTime(f1, t + len);
@@ -1767,6 +1872,7 @@ $('music').addEventListener('click', () => { musicOn = !musicOn; store.set('gem-
 ['pointerdown', 'touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, () => { if (musicOn) MUSIC.start(); }, { capture: true }));
 if (musicOn) MUSIC.start();
 syncMusic();
+document.addEventListener('visibilitychange', () => { if (document.hidden) MUSIC.hide(); else if (musicOn) MUSIC.start(); });
 
 /* ---------- thumbnails rendered from the very same 3D stones and chains ---------- */
 const topThumbs = {};
@@ -2151,8 +2257,18 @@ const setMode = (m) => {
   drawGreet(); fit(); if (dialReady) renderDial();
 };
 $('shake').addEventListener('click', () => { yawVel += 7; });
+// if the phone takes the 3D context away, say so and offer a reload instead of leaving a black screen
+let glLeaving = false;
+renderer.domElement.addEventListener('webglcontextlost', (e) => {
+  e.preventDefault(); if (glLeaving || document.getElementById('glLost')) return;
+  const d = document.createElement('div'); d.id = 'glLost';
+  d.style.cssText = 'position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#f6f1e7;color:#5f574e;font:400 16px/1.6 var(--df),serif;text-align:center;padding:24px';
+  d.innerHTML = `<p style="margin:0">${tr('手機暫時累了，畫面需要重新載入', 'Your phone needs a moment: reload to continue')}</p><button type="button" style="height:40px;padding:0 22px;border:0;border-radius:999px;background:#8a6818;color:#fff8e6;font:inherit">${tr('重新載入', 'Reload')}</button>`;
+  d.querySelector('button').onclick = () => location.reload(); document.body.appendChild(d);
+}, false);
 $('done').addEventListener('click', () => {
-  if (VIEW) { location.href = location.pathname; return; }
+  // leaving the shared tree: give its GPU memory back first and replace the history entry, so iOS does not keep the old scene alive beside the new one
+  if (VIEW) { glLeaving = true; try { renderer.setAnimationLoop(null); renderer.dispose(); renderer.forceContextLoss(); } catch (e) {} location.replace(location.pathname); return; }
   if (GLOBE.on) { GLOBE.stop(); return; }
   if (!gems.length) { say(tr('先掛幾顆寶石吧', 'Hang a few stones first')); return; }
   $('geTo').value = store.get('gem-to', ''); $('geFrom').value = store.get('gem-from', '');
@@ -2294,7 +2410,7 @@ const PVIEW = (() => {
   const cv = document.createElement('canvas'); cv.id = 'pendView'; document.body.appendChild(cv); const g = cv.getContext('2d');
   const SZ = { oval: [156, 60], bar: [176, 34], cushion: [156, 56] }, rad = (s, h) => s === 'bar' ? h * 0.22 : h * 0.34;
   let W = 0, H = 0, DPR = 1, M = null, shape = 'oval', pave = true, txt = '', state = 'idle', y = 0, vy = 0, ang = 0, av = 0, drag = null, last = 0, raf = 0;
-  const size = () => { DPR = Math.min(2.5, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); };
+  const size = () => { DPR = Math.min(LITE ? 2 : 2.5, devicePixelRatio || 1); W = innerWidth; H = innerHeight; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); };
   const path = (s, w, h) => { g.beginPath(); if (s === 'oval') g.ellipse(0, 0, w / 2, h / 2, 0, 0, 7); else g.roundRect(-w / 2, -h / 2, w, h, rad(s, h)); };
   const halfAt = (s, w, h, yy) => { const a = w / 2, b = h / 2; if (Math.abs(yy) >= b) return 0; if (s === 'oval') return a * Math.sqrt(1 - (yy / b) ** 2); const r = rad(s, h), q = Math.abs(yy) - (b - r); return q > 0 ? a - r + Math.sqrt(Math.max(0, r * r - q * q)) : a; };
   const link = (x, yy, a, face) => { g.save(); g.translate(x, yy); g.rotate(a); if (face) { g.strokeStyle = M[4]; g.lineWidth = 0.75; g.beginPath(); g.ellipse(0, 0, 1.5, 0.92, 0, 0, 7); g.stroke(); g.strokeStyle = M[2]; g.lineWidth = 0.32; g.beginPath(); g.ellipse(0, -0.15, 1.25, 0.66, 0, 3.4, 6); g.stroke(); } else { g.strokeStyle = M[3]; g.lineWidth = 0.7; g.beginPath(); g.moveTo(-1.45, 0); g.lineTo(1.45, 0); g.stroke(); } g.restore(); };
@@ -2506,7 +2622,7 @@ const GLOBE = (() => {
   const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
   const flakes = new THREE.Points(sg, new THREE.PointsMaterial({ map: flakeTex, size: 0.075, transparent: true, depthWrite: false, toneMapped: false }));
   flakes.renderOrder = 7; flakes.frustumCulled = false; grp.add(flakes);
-  let on = false, k = 0, goalK = 0, wob = 0, wobV = 0, stir = 0;
+  let on = false, k = 0, goalK = 0, wob = 0, wobV = 0, stir = 0, e = 0, eGoal = 0, rise = 1;
   const shake = (power = 1) => {
     for (let i = 0; i < N; i++) { const o = i * 3, x = sp[o], z = sp[o + 2], r = Math.hypot(x, z) || 1;
       sv[o] += (-z / r * 2.2 + (Math.random() - 0.5) * 1.6) * power; sv[o + 1] += (1.4 + Math.random() * 3.4) * power; sv[o + 2] += (x / r * 2.2 + (Math.random() - 0.5) * 1.6) * power; }
@@ -2526,12 +2642,17 @@ const GLOBE = (() => {
   const io = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, back = (x) => 1 + 2.4 * Math.pow(x - 1, 3) + 1.4 * Math.pow(x - 1, 2);
   return {
     get on() { return on; }, get raw() { return k; }, get k() { return io(k); }, get wob() { return wob; }, shake,
-    start(to, from) { drawPlaque(); drawFrost(to, from); Promise.resolve(document.fonts.load('600 80px Caveat')).then(() => drawFrost(to, from)).catch(() => {}); townEnv = ''; on = true; goalK = 1; grp.visible = true; document.body.classList.add('globe'); $('done').textContent = tr('繼續裝飾', 'Keep decorating'); },
-    stop() { goalK = 0; document.body.classList.remove('globe'); $('done').textContent = tr('完成', 'Done'); },
+    start(to, from) { drawPlaque(); drawFrost(to, from);
+      { const words = (gIn.value || '') + (to || '') + (from || '') + 'To from MERRY CHRISTMAS';
+        Promise.all(['600 80px Caveat', '600 80px "Noto Sans TC"', '116px "Cactus Classical Serif"', '500 116px "Playfair Display"'].map(f => document.fonts.load(f, words))).then(() => { drawPlaque(); drawFrost(to, from); }).catch(() => {}); } townEnv = ''; on = true; goalK = 1; grp.visible = true; document.body.classList.add('globe'); $('done').textContent = tr('繼續裝飾', 'Keep decorating'); },
+    stop() { goalK = 0; eGoal = 0; e = 0; rise = 1; WORLD.rise(1); document.body.classList.remove('globe', 'inside'); $('done').textContent = tr('完成', 'Done'); },
+    // the receiver can step into the globe: the camera dives in, the glass swells past, the plinth sinks, and the town behind stands up layer by layer
+    get e() { return e; }, get inside() { return eGoal === 1; },
+    enter(on = true) { if (!on === !eGoal) return; eGoal = on ? 1 : 0; document.body.classList.toggle('inside', on); if (musicOn) MUSIC.sfx(on ? 'shine' : 'swish'); syncEnter(); },
     tick(t, dt) {
       const was = k; k = THREE.MathUtils.clamp(k + Math.sign(goalK - k) * dt / 1.8, 0, 1);
       if (goalK && was < 0.45 && k >= 0.45) { flash.classList.remove('on'); void flash.offsetWidth; flash.classList.add('on'); if (musicOn) MUSIC.sfx('shine'); }
-      if (goalK && was < 1 && k >= 1) { shake(1.1); if (musicOn) MUSIC.sfx('bell'); setTimeout(() => say(tr('做好了 · 輕點雪景球搖一搖', 'Sealed · tap the globe to shake it')), 700); }
+      if (goalK && was < 1 && k >= 1) { shake(1.1); if (musicOn) MUSIC.sfx('bell'); setTimeout(() => say(VIEW ? tr('輕點搖一搖 · 點兩下走進雪景球', 'Tap to shake · double-tap to step inside') : tr('做好了 · 輕點雪景球搖一搖', 'Sealed · tap the globe to shake it')), 700); }
       if (!goalK && k === 0 && on) { on = false; grp.visible = false; }
       if (!on) return;
       const bk = THREE.MathUtils.clamp(k / 0.5, 0, 1), gk = THREE.MathUtils.clamp((k - 0.4) / 0.45, 0, 1);
@@ -2540,15 +2661,25 @@ const GLOBE = (() => {
       { const a0 = t * 0.35; spin.rotation.z = -a0; cabins.forEach((c, i) => { const a = i / NC * Math.PI * 2 - a0; c.position.set(Math.cos(a) * WR, WY + Math.sin(a) * WR, 0); });
         bulbs.forEach((b, i) => { b.color.setHSL([0.01, 0.37, 0.12, 0.1][i], i === 3 ? 0.6 : 0.85, (i === 3 ? 0.9 : 0.62) * (0.8 + 0.2 * Math.sin(t * 3 + i * 1.7))); }); }
       { const f = 0.85 + 0.15 * Math.sin(t * 1.7); winA.color.setRGB(1 * f, 0.77 * f, 0.42 * f); winB.color.setRGB(1, 0.85 * (0.92 + 0.08 * Math.sin(t * 2.3 + 1)), 0.55); }
-      village.visible = gk > 0.05; village.scale.set(1, Math.max(0.001, back(THREE.MathUtils.clamp((k - 0.45) / 0.4, 0, 1))), 1);
-      WORLD.focus(io(THREE.MathUtils.clamp((k - 0.2) / 0.6, 0, 1)));
-      baseG.position.y = -1.4 * (1 - io(bk)); baseG.visible = bk > 0.01;
-      glassMat.uniforms.k.value = gk; frostMat.opacity = THREE.MathUtils.clamp((k - 0.7) / 0.3, 0, 1); glass.scale.setScalar(Math.max(0.001, 0.55 + 0.45 * back(gk))); glass.visible = gk > 0.001; flakes.visible = gk > 0.6;
-      glassMat.uniforms.art.value = innerMat.uniforms.art.value = mode === 'flat' ? 1 : 0; innerMat.uniforms.k.value = gk; innerMat.uniforms.rim.value.copy(glassMat.uniforms.rim.value);
+      e = THREE.MathUtils.clamp(e + Math.sign(eGoal - e) * dt / 2.4, 0, 1); const ei = io(e);
+      // the town behind: for the receiver it folds down while the globe forms, and stands up again, back row first, once they step inside
+      if (VIEW) { rise = THREE.MathUtils.clamp(rise + (eGoal ? (e > 0.45 ? dt / 2.8 : 0) : -dt / 1.4), 0, 1); WORLD.rise(rise); }
+      // the little houses in the globe go up one after another rather than all at once
+      village.visible = gk > 0.05; village.scale.set(1, 1, 1);
+      village.children.forEach((o, i) => { o.scale.y = Math.max(0.001, back(THREE.MathUtils.clamp((k - 0.45 - i * 0.035) / 0.3, 0, 1))); });
+      WORLD.focus(io(THREE.MathUtils.clamp((k - 0.2) / 0.6, 0, 1)) * (1 - ei));
+      baseG.position.y = -1.4 * (1 - io(bk)) - 2.2 * ei; baseG.visible = bk > 0.01 && e < 0.98;
+      glassMat.uniforms.k.value = gk * (1 - THREE.MathUtils.clamp(e * 1.6, 0, 1)); frostMat.opacity = THREE.MathUtils.clamp((k - 0.7) / 0.3, 0, 1) * (1 - THREE.MathUtils.clamp(e * 3, 0, 1));
+      glass.scale.setScalar(Math.max(0.001, 0.55 + 0.45 * back(gk)) * (1 + 3.2 * e * e)); glass.visible = gk > 0.001 && e < 0.7; flakes.visible = gk > 0.6 && e < 0.4;
+      glassMat.uniforms.art.value = innerMat.uniforms.art.value = mode === 'flat' ? 1 : 0; innerMat.uniforms.k.value = glassMat.uniforms.k.value; innerMat.uniforms.rim.value.copy(glassMat.uniforms.rim.value);
       glassMat.uniforms.rim.value.setRGB(...(document.documentElement.dataset.bg === 'white' ? [0.5, 0.58, 0.68] : [0.9, 0.95, 1]));
       wobV += (-wob * 38 - wobV * 3.5) * dt; wob += wobV * dt;
       stepFlakes(dt); } };
 })();
+
+function syncEnter() { $('enterBtn').textContent = GLOBE.inside ? tr('回到雪景球', 'Back to the globe') : tr('走進雪景球', 'Step inside'); }
+$('enterBtn').addEventListener('click', () => { if (GLOBE.on && GLOBE.raw >= 1) GLOBE.enter(!GLOBE.inside); });
+syncEnter(); $('lang').addEventListener('click', () => setTimeout(syncEnter, 0));
 
 /* ---------- pointer: drag turns the tree, tap hangs a gem ---------- */
 const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
@@ -2602,7 +2733,7 @@ cv.addEventListener('pointermove', e => {
   if (drag.moved) { yaw += dx * 0.011; yawVel = dx * 0.011 / (Math.max(8, now - drag.t) / 1000); elev = THREE.MathUtils.clamp(elev + dy * 0.004, 0.12, 1.1); }
   drag.x = e.clientX; drag.y = e.clientY; drag.t = now;
 });
-let pullHint = store.get('gem-pullhint', false);
+let pullHint = store.get('gem-pullhint', false), lastGlobeTap = 0;
 cv.addEventListener('pointerup', e => {
   if (drag && drag.gem) drag.gem.userData.held = false;
   if (drag && drag.strand) drag.strand.p.held = false;
@@ -2611,7 +2742,9 @@ cv.addEventListener('pointerup', e => {
   const r = cv.getBoundingClientRect();
   ptr.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
   ray.setFromCamera(ptr, camera);
-  if (GLOBE.on) { GLOBE.shake(0.85); yawVel += 2.5; if (musicOn) MUSIC.sfx('swish'); return; }
+  if (GLOBE.on) { const now = performance.now(), dbl = now - lastGlobeTap < 340; lastGlobeTap = now;
+    if (VIEW && dbl && GLOBE.raw >= 1) { lastGlobeTap = 0; GLOBE.enter(!GLOBE.inside); return; }
+    if (GLOBE.e < 0.05) { GLOBE.shake(0.85); if (musicOn) MUSIC.sfx('swish'); } yawVel += 2.5; return; }
   if (prog < 0.95) { if (!goal) setOpen(true); return; }
   if (PEND.hit(ray)) { PEND.nudge(); PVIEW.open(PEND.info()); return; }
   const hit = ray.intersectObjects([...gems, proxy], false)[0];
@@ -2771,8 +2904,8 @@ renderer.setAnimationLoop(() => {
 
 
   PEND.tick(t, dt); GLOBE.tick(t, dt);
-  const gK = GLOBE.on ? GLOBE.k : 0, tY = target.y - 0.75 * gK;
-  const el = elev + (1 - e) * 0.55 + 0.12 * camPush, dist = baseDist * zoom * (1 - 0.15 * (1 - e)) * (1 - 0.14 * camPush) * (1 + 0.5 * gK);
+  const gE = GLOBE.on ? GLOBE.e : 0, gK = GLOBE.on ? GLOBE.k * (1 - ease(gE)) : 0, tY = target.y - 0.75 * gK, dive = 1 - 0.42 * Math.sin(Math.PI * gE) * (GLOBE.inside ? 1 : 0.5);
+  const el = elev + (1 - e) * 0.55 + 0.12 * camPush, dist = baseDist * zoom * (1 - 0.15 * (1 - e)) * (1 - 0.14 * camPush) * (1 + 0.5 * gK) * dive;
   camera.position.set(target.x + 0.35 * camPush, tY + Math.sin(el) * dist, target.z + Math.cos(el) * dist);
   camera.lookAt(target.x + 0.35 * camPush, tY - (1 - e) * 2.1, target.z); camera.rotateZ(-0.035 * camPush);
   if (flow || celebrate > 0) { scene.environmentRotation.y += dt * (celebrate > 0 ? 1.2 : 0.35); RAY.envRot.value.setFromMatrix4(new THREE.Matrix4().makeRotationY(-scene.environmentRotation.y)); }
@@ -2845,10 +2978,10 @@ renderer.setAnimationLoop(() => {
   renderFrame();
 });
 
-Promise.race([
-  Promise.all([document.fonts.load('120px "Pinyon Script"'), document.fonts.load('600 92px "Zilla Slab"'), document.fonts.load('700 86px "Noto Serif TC"', gIn.value), document.fonts.load('400 14px "Cactus Classical Serif"', '寶石鏈飾主題祝福風格黃水晶橄欖石摩根石璀璨藝術綠樹純白'), document.fonts.load('italic 400 14px "Playfair Display"', 'Gems'), document.fonts.load('500 34px "Noto Sans TC"', '點一下打開願你的節日閃閃發亮')]),
-  new Promise(r => setTimeout(r, 2500)),
-]).catch(() => {}).then(() => { dressCard(); drawGreet(); });
+const fontsIn = Promise.all([document.fonts.load('120px "Pinyon Script"'), document.fonts.load('600 92px "Zilla Slab"'), document.fonts.load('700 86px "Noto Serif TC"', gIn.value), document.fonts.load('400 14px "Cactus Classical Serif"', '寶石鏈飾主題祝福風格黃水晶橄欖石摩根石璀璨藝術綠樹純白'), document.fonts.load('italic 400 14px "Playfair Display"', 'Gems'), document.fonts.load('500 34px "Noto Sans TC"', '點一下打開願你的節日閃閃發亮')]);
+// draw with whatever has arrived after 2.5 s, and again once every face is in, so a slow connection never leaves fallback glyphs behind
+Promise.race([fontsIn, new Promise(r => setTimeout(r, 2500))]).catch(() => {}).then(() => { dressCard(); drawGreet(); });
+fontsIn.then(() => { dressCard(); drawGreet(); if (dialReady) renderDial(); }).catch(() => {});
 if (!VIEW) { load(); loadChains(); }
 const drawRings = () => { deckGX = THREE.MathUtils.clamp(dial.clientWidth / 2 + 60, 230, 300); dial.style.setProperty('--gx', deckGX + 'px'); const w = dial.clientWidth, h = dial.clientHeight, cy = h - CY_OFF; $('rings').innerHTML = [R_HUB + 14, (R_IN + R_LBL) / 2].map(r => `<circle cx="50%" cy="${cy}" r="${r}"/>`).join(''); };
 const dialRO = new ResizeObserver(drawRings); dialRO.observe(dial);
@@ -2927,13 +3060,13 @@ let cardBg = store.get('gem-cardbg', 'boughs'), cardFile = null, cardJob = 0, qr
 if (!CARD_BGS.some(b => b[0] === cardBg)) cardBg = 'boughs';
 const loadQR = () => qrLib || (qrLib = new Promise((ok) => {
   if (window.qrcode) { ok(window.qrcode); return; }
-  const urls = ['https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js', 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js'];
+  const urls = ['lib/qrcode.js', 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js', 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js'];
   const next = (i) => { if (i >= urls.length) { ok(null); return; } const sc = document.createElement('script'); sc.src = urls[i]; sc.onload = () => (window.qrcode ? ok(window.qrcode) : next(i + 1)); sc.onerror = () => next(i + 1); document.head.appendChild(sc); };
   next(0); }));
 const loadImg = (src) => new Promise((ok) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => ok(null); im.src = src; });
 // the globe alone, on a transparent ground, seen a little from above
 const globeCut = () => {
-  const N = 900, rt = new THREE.WebGLRenderTarget(N, N, { samples: 4 }), cam = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
+  const N = LITE ? 720 : 900, rt = new THREE.WebGLRenderTarget(N, N, { samples: LITE ? 0 : 4 }), cam = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
   const c = V(0, 2.0, 0); card.localToWorld(c);
   const dir = camera.position.clone().sub(c); dir.y = 0; if (dir.lengthSq() < 1e-6) dir.set(0, 0, 1); dir.normalize();
   const dist = 3.75 / Math.tan(THREE.MathUtils.degToRad(14)); cam.position.copy(c).addScaledVector(dir, dist * Math.cos(0.22)); cam.position.y += dist * Math.sin(0.22); cam.lookAt(c);
@@ -2974,9 +3107,20 @@ const paintBg = async (g, W, H, key) => {
   // boughs & gems: warm wood, the cover's paper-cut boughs round the edges, loose stones catching the light
   const gr = g.createRadialGradient(W * 0.55, H * 0.45, 60, W * 0.5, H * 0.5, H * 0.8); gr.addColorStop(0, '#8a5a32'); gr.addColorStop(0.6, '#4e3019'); gr.addColorStop(1, '#24150b'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
   grain(g, W, H, 18, 3);
-  const ims = (await Promise.all(BOUGH_SRC.map(loadImg))).filter(Boolean), r = seeded(77);
-  const spots = [[-0.05, 0.08, 40], [0.45, -0.04, 170], [1.02, 0.12, 150], [1.05, 0.42, 200], [-0.08, 0.45, 10], [-0.06, 0.82, -20], [0.5, 1.03, -10], [1.05, 0.9, 210], [0.22, 0.97, 20]];
-  if (ims.length) spots.forEach(([fx, fy, rot], i) => { const im = ims[i % ims.length], s = W * (0.85 + r() * 0.25); g.save(); g.translate(fx * W, fy * H); g.rotate(rot * Math.PI / 180); g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 24; g.shadowOffsetY = 12; g.drawImage(im, -s / 2, -s / 2, s, s); g.restore(); });
+  const ims = (await Promise.all((BOUGH_RAW.length ? BOUGH_RAW : BOUGH_SRC).map(loadImg))).filter(Boolean), r = seeded(77);
+  // boughs fill the whole card in three depths: dark and soft at the back, then a middle layer, then crisp sprigs in front
+  const LAYERS = [
+    { res: 160, dim: 0.5, sz: [1.0, 1.25], sh: 0, spots: [[0.1, 0.05, 30], [0.62, 0.02, 160], [0.95, 0.3, 190], [0.05, 0.4, 5], [0.5, 0.42, 120], [0.96, 0.66, 205], [0.08, 0.76, -15], [0.55, 0.78, 40], [0.3, 1.0, -5], [0.85, 1.0, 200], [0.35, 0.22, 70], [0.7, 0.58, 230], [0.45, 0.12, 100], [0.25, 0.62, 60], [0.75, 0.2, 150]] },
+    { res: 360, dim: 0.28, sz: [0.8, 1.0], sh: 16, spots: [[-0.05, 0.15, 35], [0.4, -0.03, 175], [1.04, 0.16, 150], [1.06, 0.5, 200], [-0.07, 0.56, 12], [-0.05, 0.92, -25], [0.45, 1.04, -10], [1.05, 0.88, 215], [0.2, 0.3, 80], [0.78, 0.38, 250], [0.6, 0.1, 140], [0.3, 0.7, 30]] },
+    { res: 0, dim: 0, sz: [0.7, 0.9], sh: 22, spots: [[-0.06, 0.06, 40], [0.48, -0.05, 170], [1.03, 0.1, 150], [1.07, 0.42, 200], [-0.09, 0.44, 10], [-0.07, 0.8, -20], [0.5, 1.04, -10], [1.06, 0.92, 210], [0.24, 0.98, 20], [0.8, -0.02, 160]] }];
+  // depth without ctx.filter (older Safari ignores it): back layers are drawn from smaller copies, which softens them, and each layer is
+  // followed by a wash of shadow that darkens everything behind the next one
+  const soft = (im, n) => { if (!n) return im; const c = document.createElement('canvas'); c.width = c.height = n; c.getContext('2d').drawImage(im, 0, 0, n, n); return c; };
+  if (ims.length) LAYERS.forEach((L, li) => { const pics = ims.map(im => soft(im, L.res));
+    L.spots.forEach(([fx, fy, rot], i) => { const im = pics[(i + li * 2) % pics.length], s = W * (L.sz[0] + r() * (L.sz[1] - L.sz[0]));
+      g.save(); g.translate(fx * W, fy * H); g.rotate((rot + (r() - 0.5) * 16) * Math.PI / 180); if (r() < 0.5) g.scale(-1, 1);
+      if (L.sh) { g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = L.sh; g.shadowOffsetY = L.sh * 0.5; } g.drawImage(im, -s / 2, -s / 2, s, s); g.restore(); });
+    if (L.dim) { g.fillStyle = `rgba(22,14,8,${L.dim})`; g.fillRect(0, 0, W, H); } });
   const stones = [[0.3, 0.07, 5], [0.62, 0.11, 7], [0.86, 0.12, 0], [0.06, 0.55, 12], [0.14, 0.88, 14], [0.7, 0.83, 8], [0.92, 0.96, 5], [0.5, 0.95, 9]];
   for (const [fx, fy, t] of stones) { const im = await loadImg(gemThumb(t, pick(['oval', 'round', 'emerald', 'cushion', 'pear']))); if (!im) continue; const s = 150 + r() * 60; g.save(); g.translate(fx * W, fy * H); g.rotate((r() - 0.5) * 1.2); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 18; g.shadowOffsetY = 10; g.drawImage(im, -s / 2, -s / 2, s, s); g.restore(); }
   const beam = g.createLinearGradient(0, 0, W, H); beam.addColorStop(0.2, 'rgba(255,214,150,0)'); beam.addColorStop(0.5, 'rgba(255,214,150,.12)'); beam.addColorStop(0.8, 'rgba(255,214,150,0)'); g.fillStyle = beam; g.fillRect(0, 0, W, H);
@@ -2984,10 +3128,13 @@ const paintBg = async (g, W, H, key) => {
 const deckle = (g, x, y, w, h, seed) => { const r = seeded(seed), pts = [], edge = (x0, y0, x1, y1, nx, ny) => { const L = Math.hypot(x1 - x0, y1 - y0), n = Math.round(L / 9); for (let i = 0; i < n; i++) { const u = i / n, b = Math.sin(u * L / 14) * 2.6 + (r() - 0.5) * 3.2; pts.push([x0 + (x1 - x0) * u + nx * b, y0 + (y1 - y0) * u + ny * b]); } };
   edge(x, y, x + w, y, 0, -1); edge(x + w, y, x + w, y + h, 1, 0); edge(x + w, y + h, x, y + h, 0, 1); edge(x, y + h, x, y, -1, 0);
   g.beginPath(); pts.forEach(([px, py], i) => (i ? g.lineTo(px, py) : g.moveTo(px, py))); g.closePath(); };
-const stamp = (g, x, y, w, h) => { // a red postage stamp with a gem tree drawn in fine line
-  g.save(); g.translate(x, y); g.rotate(-0.13); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 14; g.shadowOffsetY = 6;
-  g.fillStyle = '#fbf6ec'; g.beginPath(); g.rect(-w / 2, -h / 2, w, h); g.fill(); g.shadowColor = 'transparent';
-  g.globalCompositeOperation = 'destination-out'; const p = 9; for (let k = -w / 2; k <= w / 2; k += p * 2) { g.beginPath(); g.arc(k, -h / 2, p * 0.55, 0, 7); g.arc(k, h / 2, p * 0.55, 0, 7); g.fill(); } for (let k = -h / 2; k <= h / 2; k += p * 2) { g.beginPath(); g.arc(-w / 2, k, p * 0.55, 0, 7); g.arc(w / 2, k, p * 0.55, 0, 7); g.fill(); }
+const stamp = (dst, x, y, w, h, rot = -0.13) => { // a red postage stamp with a gem tree drawn in fine line
+  // drawn on its own sheet first: the perforations are holes in the stamp only, then the stamp is laid on the card with its shadow
+  const sc = document.createElement('canvas'); sc.width = w + 40; sc.height = h + 40; const g = sc.getContext('2d'); g.translate(sc.width / 2, sc.height / 2);
+  g.fillStyle = '#fbf6ec'; g.fillRect(-w / 2, -h / 2, w, h);
+  g.globalCompositeOperation = 'destination-out'; const p = 9, n = (L) => Math.max(2, Math.round(L / (p * 2))); { const nx = n(w), ny = n(h);
+    for (let i = 0; i <= nx; i++) { const k = -w / 2 + i * w / nx; g.beginPath(); g.arc(k, -h / 2, p * 0.55, 0, 7); g.arc(k, h / 2, p * 0.55, 0, 7); g.fill(); }
+    for (let i = 0; i <= ny; i++) { const k = -h / 2 + i * h / ny; g.beginPath(); g.arc(-w / 2, k, p * 0.55, 0, 7); g.arc(w / 2, k, p * 0.55, 0, 7); g.fill(); } }
   g.globalCompositeOperation = 'source-over'; const iw = w - 30, ih = h - 30; g.fillStyle = '#d62b33'; g.fillRect(-iw / 2, -ih / 2, iw, ih); g.strokeStyle = '#7a0f18'; g.lineWidth = 2; g.strokeRect(-iw / 2 + 8, -ih / 2 + 8, iw - 16, ih - 16);
   g.strokeStyle = '#5a0a12'; g.lineWidth = 2.2; g.lineJoin = 'round';
   [[-ih * 0.3, 0.16, 0.2], [-ih * 0.12, 0.25, 0.22], [ih * 0.07, 0.34, 0.24]].forEach(([ty, hw, th]) => { g.beginPath(); g.moveTo(0, ty - ih * th * 0.7); g.lineTo(-iw * hw, ty + ih * 0.12); g.lineTo(iw * hw, ty + ih * 0.12); g.closePath(); g.stroke(); });
@@ -2995,48 +3142,72 @@ const stamp = (g, x, y, w, h) => { // a red postage stamp with a gem tree drawn 
   const gem = (cx, cy, s) => { g.beginPath(); g.moveTo(cx, cy - s); g.lineTo(cx + s * 0.75, cy - s * 0.25); g.lineTo(cx, cy + s); g.lineTo(cx - s * 0.75, cy - s * 0.25); g.closePath(); g.moveTo(cx - s * 0.75, cy - s * 0.25); g.lineTo(cx + s * 0.75, cy - s * 0.25); g.stroke(); };
   [[0, -ih * 0.2, 9], [-iw * 0.12, -ih * 0.02, 8], [iw * 0.13, -ih * 0.05, 8], [-iw * 0.2, ih * 0.14, 9], [iw * 0.03, ih * 0.11, 10], [iw * 0.22, ih * 0.15, 8]].forEach(([cx, cy, s]) => gem(cx, cy, s));
   g.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? 4 : 10; g.lineTo(Math.cos(a) * rr, -ih * 0.42 + Math.sin(a) * rr); } g.closePath(); g.stroke();
-  g.restore(); };
-const wrapLines = (g, text, maxW) => { const out = []; let line = ''; for (const ch of [...text]) { if (g.measureText(line + ch).width > maxW && line) { out.push(line); line = ch.trim() ? ch : ''; } else line += ch; } if (line) out.push(line); return out.slice(0, 3); };
+  dst.save(); dst.translate(x, y); dst.rotate(rot); dst.shadowColor = 'rgba(0,0,0,.35)'; dst.shadowBlur = 14; dst.shadowOffsetY = 6; dst.drawImage(sc, -sc.width / 2, -sc.height / 2); dst.restore(); };
+// wrap by words for Latin text and by characters for CJK; a typed newline starts a new line
+const wrapLines = (g, text, maxW, max = 3) => { const out = [];
+  for (const para of String(text).split('\n')) { const bits = /^[\x00-\x7f]*$/.test(para) ? (para.match(/\S+\s*/g) || ['']) : [...para]; let line = '';
+    for (const b of bits) { if (g.measureText((line + b).trimEnd()).width > maxW && line) { out.push(line.trimEnd()); line = b.trimStart(); } else line += b; }
+    out.push(line.trimEnd()); }
+  return out.slice(0, max); };
+// the parts of the card that do not change while the sender types: one globe picture per opening, one painted background per style
+const CARD = { shot: null, bg: {} };
 const composeCard = async (key) => {
   const W = 1080, H = 1620, out = document.createElement('canvas'); out.width = W; out.height = H; const g = out.getContext('2d');
-  await Promise.race([Promise.all(['110px "Pinyon Script"', 'italic 44px "Playfair Display"', '500 40px "Playfair Display"', '40px "Cactus Classical Serif"'].map(f => document.fonts.load(f))), new Promise(r => setTimeout(r, 2000))]).catch(() => {});
-  const shot = globeCut(); let qrMod = await loadQR();
-  await paintBg(g, W, H, key);
-  // the note
-  const cx0 = 150, cy0 = 300, cw = 740, ch = 1000, mid = cx0 + cw / 2;
+  const to = $('geTo').value.trim() || (shared && shared.to) || '', fr = $('geFrom').value.trim() || (shared && shared.fr) || '', wish = gIn.value.trim() || 'MERRY CHRISTMAS', latin = /^[\x00-\x7f]*$/.test(wish);
+  const msg = ($('cvMsg').value || '').replace(/\s+$/, ''), qcap = tr('掃描打開我做的聖誕樹', 'Scan to open my Christmas tree');
+  const words = to + fr + wish + msg + qcap + 'Merry Christmas To from';
+  await Promise.race([Promise.all(['104px "Pinyon Script"', 'italic 40px "Playfair Display"', '500 30px "Playfair Display"', '42px "Cactus Classical Serif"', '24px "Noto Sans TC"'].map(f => document.fonts.load(f, words))), new Promise(r => setTimeout(r, 3000))]).catch(() => {});
+  if (!CARD.shot) CARD.shot = globeCut();
+  let qrMod = await loadQR();
+  if (!CARD.bg[key]) { const c = document.createElement('canvas'); c.width = W; c.height = H; await paintBg(c.getContext('2d'), W, H, key); CARD.bg[key] = c; }
+  g.drawImage(CARD.bg[key], 0, 0);
+  // the note: a letter with room to write — title, the engraved wish, "To …", ruled lines for a message, "from …", and the code
+  const cx0 = 150, cy0 = 250, cw = 740, ch = 1110, mid = cx0 + cw / 2, L = cx0 + 80, R = cx0 + cw - 80;
   g.save(); g.translate(mid, cy0 + ch / 2); g.rotate(-0.012); g.translate(-mid, -(cy0 + ch / 2));
   g.shadowColor = 'rgba(0,0,0,.4)'; g.shadowBlur = 30; g.shadowOffsetY = 14; deckle(g, cx0, cy0, cw, ch, 5); const pg = g.createLinearGradient(cx0, cy0, cx0 + cw, cy0 + ch); pg.addColorStop(0, '#fbf6e9'); pg.addColorStop(1, '#f1e8d4'); g.fillStyle = pg; g.fill(); g.shadowColor = 'transparent';
   g.textAlign = 'center'; g.textBaseline = 'alphabetic';
-  g.fillStyle = '#8a1c25'; g.font = '112px "Pinyon Script", cursive'; g.fillText('Merry Christmas', mid, cy0 + 170);
-  const to = $('geTo').value.trim() || (shared && shared.to) || '', fr = $('geFrom').value.trim() || (shared && shared.fr) || '', wish = gIn.value.trim() || 'MERRY CHRISTMAS', latin = /^[\x00-\x7f]*$/.test(wish);
-  g.fillStyle = '#5f574e'; g.font = 'italic 42px "Playfair Display", "Cactus Classical Serif", serif'; if (to) g.fillText(`To ${to}`, mid, cy0 + 268);
-  g.fillStyle = '#2a2420'; g.font = latin ? '500 46px "Playfair Display", serif' : '48px "Cactus Classical Serif", "Noto Serif TC", serif'; if (latin) g.letterSpacing = '4px';
-  const ls = wrapLines(g, wish, cw - 140); ls.forEach((l, i) => g.fillText(l, mid, cy0 + 360 + i * 62)); g.letterSpacing = '0px';
-  g.fillStyle = '#5f574e'; g.font = 'italic 40px "Playfair Display", "Cactus Classical Serif", serif'; if (fr) g.fillText(`from ${fr}`, mid, cy0 + 380 + ls.length * 62 + 34);
-  g.strokeStyle = '#c9a03a'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(mid - 120, cy0 + 520 + ls.length * 40); g.lineTo(mid + 120, cy0 + 520 + ls.length * 40); g.stroke();
+  g.fillStyle = '#8a1c25'; g.font = '104px "Pinyon Script", cursive'; g.fillText('Merry Christmas', mid, cy0 + 250);
+  // the wish from the tag, small and spaced, with a gold rule and a little diamond under it
+  { let fs = latin ? 30 : 34; const f = (n) => latin ? `500 ${n}px "Playfair Display", serif` : `${n}px "Cactus Classical Serif", "Noto Serif TC", serif`;
+    do { g.font = f(fs); g.letterSpacing = (latin ? fs * 0.2 : fs * 0.16) + 'px'; fs -= 2; } while (g.measureText(wish).width > R - L && fs > 18);
+    // the title already says Merry Christmas: only a different wish gets its own line
+    g.fillStyle = '#8a6818'; if (!/^merry\s*christmas!?$/i.test(wish)) g.fillText(wish, mid, cy0 + 322); g.letterSpacing = '0px'; }
+  { const y = cy0 + 362; g.strokeStyle = '#c9a03a'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(mid - 150, y); g.lineTo(mid - 14, y); g.moveTo(mid + 14, y); g.lineTo(mid + 150, y); g.stroke();
+    g.fillStyle = '#c9a03a'; g.beginPath(); g.moveTo(mid, y - 8); g.lineTo(mid + 8, y); g.lineTo(mid, y + 8); g.lineTo(mid - 8, y); g.closePath(); g.fill(); }
+  const hand = (n) => `italic ${n}px "Playfair Display", "Cactus Classical Serif", serif`;
+  g.textAlign = 'left'; g.fillStyle = '#5f574e'; g.font = hand(40); g.fillText(to ? `To ${to},` : 'To', L, cy0 + 440);
+  // four ruled lines: the typed message sits on them; left blank, they are there to write on by hand once printed
+  const LH = 66, B0 = cy0 + 520, NL = 4;
+  g.strokeStyle = 'rgba(138,104,24,.28)'; g.lineWidth = 1.2; for (let i = 0; i < NL; i++) { g.beginPath(); g.moveTo(L, B0 + i * LH + 12); g.lineTo(R, B0 + i * LH + 12); g.stroke(); }
+  if (msg) { g.fillStyle = '#2a2420'; let fs = 42; const mf = (n) => `${n}px "Cactus Classical Serif", "Noto Serif TC", serif`; g.font = mf(fs);
+    while (fs > 30 && wrapLines(g, msg, R - L, 99).length > NL) { fs -= 2; g.font = mf(fs); }
+    wrapLines(g, msg, R - L, NL).forEach((l, i) => g.fillText(l, L + 4, B0 + i * LH)); }
+  g.textAlign = 'right'; g.fillStyle = '#5f574e'; g.font = hand(40); g.fillText(fr ? `from ${fr}` : 'from', R, B0 + NL * LH + 26);
   // the QR code, lower left of the note
-  const qs = 330, qx = cx0 + 70, qy = cy0 + ch - qs - 120;
+  const qs = 250, qx = L, qy = cy0 + ch - qs - 100;
   if (qrMod && shareURL) { try { const q = qrMod(0, 'L'); q.addData(shareURL); q.make(); const n = q.getModuleCount(), cell = Math.floor(qs / n * 4) / 4, side = cell * n, m = cell * 4;
       g.fillStyle = '#ffffff'; g.fillRect(qx - m, qy - m, side + 2 * m, side + 2 * m); g.fillStyle = '#111111';
       for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) g.fillRect(Math.round(qx + c * cell), Math.round(qy + r * cell), Math.ceil(cell), Math.ceil(cell));
-      g.textAlign = 'left'; g.fillStyle = '#5f574e'; g.font = '26px "Noto Sans TC", sans-serif'; g.fillText(tr('掃描打開我做的聖誕樹', 'Scan to open my Christmas tree'), qx - m, qy + side + m + 40);
+      g.textAlign = 'left'; g.fillStyle = '#7a6e62'; g.font = '24px "Noto Sans TC", sans-serif'; g.fillText(qcap, qx - m, qy + side + m + 36);
     } catch (e) { qrMod = null; } }
   g.restore();
-  stamp(g, 170, 330, 200, 248);
+  // the stamp sits at the note's top right corner, clear of every line of text
+  stamp(g, cx0 + cw - 34, cy0 + 26, 168, 208, 0.1);
   // our snow globe, standing at the note's lower right
-  const gs = 600; g.drawImage(shot, W - gs + 70, H - gs - 20, gs, gs);
+  const gs = 560; g.drawImage(CARD.shot, W - gs + 60, H - gs - 14, gs, gs);
   g.textAlign = 'left'; g.fillStyle = key === 'stripe' ? 'rgba(60,20,20,.7)' : 'rgba(255,246,230,.8)'; g.font = '30px "Pinyon Script", cursive'; g.fillText('Glamorous Gem', 40, H - 34);
   return { canvas: out, qr: !!(qrMod && shareURL) }; };
 const dataFile = (cv) => { const u = cv.toDataURL('image/png'), bin = atob(u.split(',')[1]), bytes = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i); return { file: new File([bytes], 'glamorous-gem-card.png', { type: 'image/png' }), url: u }; };
 const cardSwatches = () => { $('cvBgs').innerHTML = CARD_BGS.map(([k, zh, en]) => `<button type="button" class="cv-sw sw-${k}" data-k="${k}" aria-pressed="${k === cardBg}"><i></i><span>${tr(zh, en)}</span></button>`).join(''); };
-const buildCard = async () => {
-  const job = ++cardJob; cardFile = null; $('cvSave').disabled = true; $('cvNote').textContent = tr('卡片製作中…', 'Making your card…'); $('cardView').classList.add('busy');
+const buildCard = async (quiet = false) => {
+  const job = ++cardJob; cardFile = null; $('cvSave').disabled = true; if (!quiet) { $('cvNote').textContent = tr('卡片製作中…', 'Making your card…'); $('cardView').classList.add('busy'); }
   if (!shareURL) { try { shareURL = location.origin + location.pathname + '#g=' + await pack(snapshot()); } catch (e) {} }
   const res = await composeCard(cardBg); if (job !== cardJob) return;
   const f = dataFile(res.canvas); cardFile = f.file; $('cvImg').src = f.url; $('cvSave').disabled = false; $('cardView').classList.remove('busy');
   $('cvNote').textContent = res.qr ? tr('對方掃描卡片上的二維碼，就能打開你做的聖誕樹', 'Scanning the code opens your tree') : tr('二維碼暫時產生不了，卡片上會先沒有它', 'The QR code could not be made just now'); };
-$('shareImg').addEventListener('click', () => { cardSwatches(); $('cvClose').textContent = tr('關閉', 'Close'); $('cvSave').textContent = tr('儲存卡片', 'Save card'); $('cardView').hidden = false; buildCard(); });
+$('shareImg').addEventListener('click', () => { CARD.shot = null; $('cvMsg').value = store.get('gem-msg', ''); $('cvMsg').placeholder = tr('寫幾句話給對方⋯⋯也可以留白，印出來再親手寫', 'Write a few lines… or leave them blank and write by hand'); cardSwatches(); $('cvClose').textContent = tr('關閉', 'Close'); $('cvSave').textContent = tr('儲存卡片', 'Save card'); $('cardView').hidden = false; buildCard(); });
 $('cvBgs').addEventListener('click', (e) => { const b = e.target.closest('.cv-sw'); if (!b || b.dataset.k === cardBg) return; cardBg = b.dataset.k; store.set('gem-cardbg', cardBg); cardSwatches(); buildCard(); });
+{ let msgT = 0; $('cvMsg').addEventListener('input', () => { store.set('gem-msg', $('cvMsg').value); clearTimeout(msgT); msgT = setTimeout(() => buildCard(true), 350); }); }
 $('cvClose').addEventListener('click', () => { cardJob++; $('cardView').hidden = true; });
 $('cvSave').addEventListener('click', () => {
   const file = cardFile; if (!file) return;
@@ -3097,16 +3268,21 @@ const branchImg = (seed) => {
     const x = c.getContext('2d'); x.clearRect(0, 0, W2, H2); x.save(); x.shadowColor = 'rgba(16,24,18,.45)'; x.shadowBlur = 14; x.shadowOffsetX = 6; x.shadowOffsetY = 10; x.drawImage(sil, 0, 0); x.restore();
     for (let k = 0; k < 12; k++) x.drawImage(sil, Math.cos(k * 0.5236) * 2.4, Math.sin(k * 0.5236) * 2.4);
     x.drawImage(art, 0, 0);
-    x.globalCompositeOperation = 'destination-in'; [[0, 0, W2, 0], [0, 0, 0, H2]].forEach(([a, b, c2, d2]) => { const fg = x.createLinearGradient(a, b, c2, d2); fg.addColorStop(0, 'rgba(0,0,0,0)'); fg.addColorStop(0.08, '#000'); fg.addColorStop(0.92, '#000'); fg.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = fg; x.fillRect(0, 0, W2, H2); }); x.globalCompositeOperation = 'source-over'; };
-  return { src: snapAt(g, 768, boughScene, boughCam, paper), pts };
+    fade(x, W2, H2); };
+  const fade = (x, W2, H2) => { x.globalCompositeOperation = 'destination-in'; [[0, 0, W2, 0], [0, 0, 0, H2]].forEach(([a, b, c2, d2]) => { const fg = x.createLinearGradient(a, b, c2, d2); fg.addColorStop(0, 'rgba(0,0,0,0)'); fg.addColorStop(0.08, '#000'); fg.addColorStop(0.92, '#000'); fg.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = fg; x.fillRect(0, 0, W2, H2); }); x.globalCompositeOperation = 'source-over'; };
+  // the card's background wants the bough as it is, without the cut-paper rim: same render, just the needles and stones
+  let raw = '';
+  const both = (c) => { const pc2 = document.createElement('canvas'); pc2.width = c.width; pc2.height = c.height; const x2 = pc2.getContext('2d'); x2.drawImage(c, 0, 0); fade(x2, c.width, c.height); raw = pc2.toDataURL(); paper(c); };
+  const src = snapAt(g, 768, boughScene, boughCam, both);
+  return { src, raw, pts };
 };
 const introText = () => {
   if (VIEW && shared) { $('isub1').textContent = shared.fr ? tr(`${shared.fr} 送你一棵聖誕樹`, `${shared.fr} made you a Christmas tree`) : tr('有人送你一棵聖誕樹', 'Someone made you a Christmas tree');
-    $('isub2').textContent = shared.to ? tr(`給 ${shared.to}`, `for ${shared.to}`) : ''; $('icap').textContent = tr('輕觸打開 ・ 建議開啟聲音', 'tap to open · sound on'); $('istart').firstElementChild.textContent = tr('打開禮物', 'Open the gift'); return; } $('isub1').textContent = tr('寶 石 聖 誕 樹', 'A TREE OF GEMS'); $('isub2').textContent = tr('挑選寶石｜掛上枝頭｜送給重要的人', 'pick a gem · hang it · send it'); $('icap').textContent = tr('輕觸開始 ・ 建議開啟聲音', 'tap to begin · sound on'); };
-let BOUGH_SRC = [];
+    $('isub2').textContent = shared.to ? tr(`給 ${shared.to}`, `for ${shared.to}`) : ''; $('icap').textContent = tr('輕觸打開 ・ 建議開啟聲音', 'tap to open · sound on'); $('istart').firstElementChild.textContent = tr('打開禮物', 'Open the gift'); $('istart').firstElementChild.classList.toggle('zh', lang !== 'en'); return; } $('isub1').textContent = tr('寶 石 聖 誕 樹', 'A TREE OF GEMS'); $('isub2').textContent = tr('挑選寶石｜掛上枝頭｜送給重要的人', 'pick a gem · hang it · send it'); $('icap').textContent = tr('輕觸開始 ・ 建議開啟聲音', 'tap to begin · sound on'); };
+let BOUGH_SRC = [], BOUGH_RAW = [];
 const buildIntro = () => {
   introText(); $('lang').addEventListener('click', () => setTimeout(introText, 0));
-  const boughs = [branchImg(7), branchImg(21), branchImg(33), branchImg(48), branchImg(61)]; BOUGH_SRC = boughs.map(b => b.src);
+  const boughs = [branchImg(7), branchImg(21), branchImg(33), branchImg(48), branchImg(61)]; BOUGH_SRC = boughs.map(b => b.src); BOUGH_RAW = boughs.map(b => b.raw);
   const LAY = [$('ibrL0'), $('ibrR0'), $('ibrL1'), $('ibrR1'), $('ibrL2'), $('ibrR2')];
   // three depths: back (big, dark, soft), middle, front (with the glinting stones); each side reaches past the middle
   // layout B: boughs sweep in only from the top-left and bottom-right corners, leaving the other two open

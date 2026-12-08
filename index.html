@@ -1,8 +1,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dine with Cin</title>
+<!-- the import map comes before every module, preloads included -->
+<script type="importmap">
+{ "imports": {
+  "three": "./lib/three/three.module.min.js",
+  "three/addons/": "./lib/three/addons/",
+  "three/examples/jsm/": "./lib/three/addons/",
+  "three-mesh-bvh": "https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js",
+  "three-gpu-pathtracer": "https://cdn.jsdelivr.net/npm/three-gpu-pathtracer@0.0.23/build/index.module.js"
+} }
+</script>
+<link rel="modulepreload" href="lib/three/three.module.min.js">
+<link rel="modulepreload" href="lib/three/addons/controls/OrbitControls.js">
+<link rel="modulepreload" href="lib/three/addons/postprocessing/Pass.js">
+<link rel="modulepreload" href="lib/three/addons/geometries/RoundedBoxGeometry.js">
+<link rel="modulepreload" href="lib/three/addons/utils/BufferGeometryUtils.js">
+<link rel="modulepreload" href="lib/three/addons/loaders/RGBELoader.js">
+<link rel="modulepreload" href="lib/three/addons/objects/Reflector.js">
+<link rel="modulepreload" href="lib/three/addons/loaders/GLTFLoader.js">
+<link rel="modulepreload" href="lib/three/addons/loaders/DRACOLoader.js">
+<!-- the room's baked light and sky: fetched now, while the page is still building the table, not after -->
+<link rel="preload" href="bake/baked.json" as="fetch" crossorigin>
+<link rel="preload" href="bake/baked-draco.txt" as="fetch" crossorigin>
+<link rel="preload" href="lib/three/draco/draco_wasm_wrapper.js" as="fetch" crossorigin>
+<link rel="preload" href="lib/three/draco/draco_decoder.wasm" as="fetch" crossorigin>
+<link rel="preload" href="bake/lm_atlas_R.png" as="image" crossorigin>
+<link rel="preload" href="bake/lm_atlas_S.png" as="image" crossorigin>
+<link rel="preload" href="bake/lm_atlas_T.png" as="image" crossorigin>
+<link rel="preload" href="bake/lm_cloth_0.png" as="image" crossorigin>
+<link rel="preload" href="bake/lm_floor_0.png" as="image" crossorigin>
+<link rel="preload" href="bake/lm_stand_0.png" as="image" crossorigin>
+<link rel="preload" href="bake/sky_1k.txt" as="fetch" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three-gpu-pathtracer@0.0.23/build/index.module.js">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600&family=Federo&family=Marcellus&family=Share+Tech+Mono&family=Noto+Sans+TC:wght@400;500&family=Bodoni+Moda:opsz,wght@6..96,400&family=Pinyon+Script&family=Caveat:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600&family=Federo&family=Marcellus&family=Share+Tech+Mono&family=Noto+Sans+TC:wght@400;500&family=Bodoni+Moda:opsz,wght@6..96,400&family=Pinyon+Script&family=Caveat:wght@500&display=swap" media="print" onload="this.media='all'">
 <style>
 /* Layout: full-bleed WebGL canvas, quiet translucent HUD in two corners */
 :root {
@@ -159,8 +193,8 @@ html:lang(en) .narr { font: italic 400 16px/1.8 "Bodoni Moda", Didot, Georgia, s
 .intro-foot { display: grid; justify-items: center; gap: 10px; }
 /* the name: one hand-drawn line to write on, an arrow at its end to go in */
 .name-line { display: flex; align-items: flex-end; gap: 10px; width: min(320px, 80vw); border-bottom: 1px solid rgba(248, 242, 231, 0.55);
-  opacity: 0; transform: translateY(6px); transition: opacity .9s ease, transform .9s ease; }
-#intro.ready .name-line, #intro.armed .name-line { opacity: 1; transform: none; }
+  opacity: 0; transform: translateY(6px); transition: opacity .9s ease, transform .9s ease; pointer-events: none; }
+#intro.ready .name-line { opacity: 1; transform: none; pointer-events: auto; transition-delay: .5s; }   /* (it appears only once the table is ready) */
 #intro.seated .name-line { opacity: 0; pointer-events: none; }
 .name-field { position: relative; flex: 1; min-width: 0; }
 .guest-name { display: block; width: 100%; font: 400 26px "Archive Hand", "Kaiti TC", cursive; color: transparent; caret-color: #f8f2e7; text-align: center;
@@ -179,6 +213,10 @@ html:lang(en) .narr { font: italic 400 16px/1.8 "Bodoni Moda", Didot, Georgia, s
 .intro-land { display: none; } @media (orientation: portrait) { .intro-land { display: block; } }   /* (a phone held upright is told the house is best seen turned sideways) */
 #intro.seated .intro-hints { opacity: 0; transition: opacity .6s; }
 .intro-note { margin: 0; font-size: 11px; letter-spacing: 0.24em; color: rgba(248, 242, 231, 0.75); }
+/* loading: one fine line filling from the left; it fades once the table is ready, and the name line takes its place */
+.load-bar { width: min(220px, 56vw); height: 1px; background: rgba(248, 242, 231, 0.22); overflow: hidden; transition: opacity .8s; }
+.load-bar i { display: block; height: 100%; width: 100%; background: #f8f2e7; transform-origin: left; transform: scaleX(0); }
+#intro.ready .load-bar { opacity: 0; }
 @media (max-width: 520px) { .hud.title h1 { font-size: 17px; } }
 /* flowers picked in the meadow, gathered at the left of the view */
 .posy { position: fixed; z-index: 5; left: calc(18px + env(safe-area-inset-left, 0px)); top: 50%; transform: translate(-12px, -50%); width: 132px;
@@ -307,6 +345,33 @@ body.intro .lang.ico { opacity: 0; pointer-events: none; }
   .dc-para small { font: 600 9px/1 "Noto Serif TC", serif; letter-spacing: 0.06em; color: #aaa196; margin-right: 4px; }
   .dc-para span { white-space: nowrap; } .dc-para span:not(:last-child)::after { content: "·"; margin: 0 2px 0 7px; color: #c2b9ad; }
 }
+/* ---- a course with a site of its own: the dish floats at the left, a tall screen beside it carries the site
+   (on a phone: the dish above, the screen rising from below). The notes step aside: the site tells the story. ---- */
+.dscreen { display: none; }
+.inspect.screen .dc { display: none; }
+.inspect.screen .dscreen { display: flex; flex-direction: column; position: absolute; pointer-events: none; opacity: 0; transform: translateX(36px);
+  top: calc(72px + env(safe-area-inset-top, 0px)); bottom: calc(4vh + env(safe-area-inset-bottom, 0px)); right: calc(3vw + env(safe-area-inset-right, 0px)); width: clamp(380px, 47vw, 860px);
+  padding: 12px; background: #f6f3ec; border: 1px solid rgba(42, 36, 29, 0.22); box-shadow: 0 24px 60px rgba(40, 30, 20, 0.18), 0 2px 6px rgba(40, 30, 20, 0.08);
+  transition: opacity .5s, transform .6s cubic-bezier(.2, .7, .2, 1); }
+.inspect.screen.on .dscreen { opacity: 1; transform: none; pointer-events: auto; transition-delay: .45s; }
+.ds-top { flex: none; display: flex; align-items: baseline; gap: 12px; padding: 2px 4px 10px; border-bottom: 1px solid rgba(42, 36, 29, 0.14); }
+.ds-no { flex: none; font: 500 10px/1 "Bodoni Moda", serif; letter-spacing: 0.22em; color: var(--dc-accent, #6b2430); text-transform: uppercase; }
+.ds-name { flex: 1; min-width: 0; font: 600 15px/1.3 "Noto Serif TC", serif; color: #2f2922; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ds-ext { flex: none; font: 400 16px "Archive Hand", "Caveat", cursive; color: #6b5e4f; text-decoration: none; white-space: nowrap; }
+.ds-ext:hover { color: #2a241d; }
+.ds-frame { position: relative; flex: 1; min-height: 0; margin-top: 10px; background: #faf8f3; overflow: hidden; }
+.ds-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; opacity: 0; transition: opacity .6s; }
+.ds-frame.ready iframe { opacity: 1; }
+.ds-wait { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; font: 400 18px "Archive Hand", "Caveat", cursive; color: #9a8d7c; transition: opacity .4s; }
+.ds-frame.ready .ds-wait { opacity: 0; }
+.ds-star { position: absolute; width: 18px; height: 18px; margin: -9px; fill: #2a241d; }
+.ds-star[style*="right"] { margin: -9px -9px -9px 0; } .ds-star[style*="bottom"] { margin-bottom: -9px; }
+@media (max-aspect-ratio: 1/1) {
+  .inspect.screen .dscreen { top: auto; left: calc(10px + env(safe-area-inset-left, 0px)); right: calc(10px + env(safe-area-inset-right, 0px)); width: auto;
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px)); height: 64dvh; padding: 8px; transform: translateY(40px); }
+  .ds-top { padding: 0 2px 7px; gap: 8px; } .ds-name { font-size: 13px; } .ds-ext { font-size: 0; } .ds-ext::after { content: '↗'; font-size: 18px; }
+  .ds-frame { margin-top: 7px; }
+}
 /* ---- a project, page by page: a banner of plates that swipes sideways, the words below follow ---- */
 .folio, .wall { position: fixed; inset: 0; z-index: 9; background: #f6f3ec; color: #2a241d; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s; font-family: "Noto Serif TC", serif; }
 .folio.on, .wall.on { opacity: 1; visibility: visible; transition: opacity .5s; }
@@ -339,6 +404,15 @@ body.intro .lang.ico { opacity: 0; pointer-events: none; }
 .fo-nav { position: absolute; top: 50%; width: 44px; height: 44px; border-radius: 50%; background: rgba(42, 36, 29, 0.06); color: #2a241d; font: 400 20px/44px serif; text-align: center; cursor: pointer; padding: 0; }
 .fo-nav:hover { background: rgba(42, 36, 29, 0.12); } .fo-nav.p { left: 3vw; } .fo-nav.n { right: 3vw; }
 .fo-stage { position: relative; }
+/* a work with a site of its own: the folio holds that site instead of the plates */
+.fo-site, .fo-ext { display: none; }
+.folio.site .fo-stage, .folio.site .fo-dots, .folio.site .fo-text, .folio.site .fo-count { display: none; }
+.folio.site .fo-site { display: block; flex: 1; min-height: 0; position: relative; border-top: 1px solid rgba(42, 36, 29, 0.12); }
+.fo-site iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #f6f3ec; opacity: 0; transition: opacity .5s; }
+.fo-site.ready iframe { opacity: 1; }
+.folio.site .fo-ext { display: block; flex: 0 0 auto; color: #6b5e4f; font: 400 16px "Archive Hand", "Caveat", cursive; text-decoration: none; white-space: nowrap; }
+.folio.site .fo-ext:hover { color: #2a241d; }
+@media (max-width: 700px) { .folio.site .fo-ext { font-size: 0; } .folio.site .fo-ext::after { content: '↗'; font-size: 20px; } }
 .fo-dots { display: flex; gap: 6px; justify-content: center; margin-top: -14px; }
 .fo-dots i { width: 5px; height: 5px; border-radius: 50%; background: rgba(42, 36, 29, 0.2); transition: background .3s, width .3s; }
 .fo-dots i.on { width: 16px; border-radius: 3px; background: #2a241d; }
@@ -402,7 +476,7 @@ body.case-on .topbar { visibility: hidden; }   /* (the page has its own bar alon
 <div class="vignette"></div>
 <div class="hud title">
   <h1>Dine with Cin</h1>
-  <p data-i18n="hudSub">六件作品 · 六道菜 · 晨光餐桌</p>
+  <p data-i18n="hudSub">五件作品 · 五道菜 · 晨光餐桌</p>
 </div>
 <nav id="places" class="places" aria-label="places"><button type="button" data-v="0" data-i18n="nWork" data-pl="vTable">精選作品</button><button type="button" data-v="5" data-i18n="nAll" data-pl="vWall">所有作品</button><button type="button" data-v="4" data-i18n="nAbout" data-pl="vSofa">關於我</button><button type="button" data-v="2" data-i18n="nGuest" data-pl="plStand">留言</button><button type="button" id="nav-mail" data-i18n="nContact" aria-haspopup="dialog">聯絡</button></nav>
 <div class="hud ctrl">
@@ -421,13 +495,19 @@ body.case-on .topbar { visibility: hidden; }   /* (the page has its own bar alon
   <div class="dc" id="dc"><p class="dc-para" id="dc-para"></p>
     <div class="dc-card"><h2 class="dc-name" id="dc-name"></h2><p class="dc-sub" id="dc-sub"></p><p class="dc-no" id="dc-no"></p><hr>
       <h4 id="dc-nh"></h4><div id="dc-body"></div><hr class="dc-list-hr"><ul class="dc-list" id="dc-list"></ul><hr><button class="dc-more" id="dc-more" type="button"></button></div></div>
+  <div class="dscreen" id="dscreen" role="region">
+    <div class="ds-top"><span class="ds-no" id="ds-no"></span><b class="ds-name" id="ds-name"></b><a class="ds-ext" id="ds-ext" target="_blank" rel="noopener"></a></div>
+    <div class="ds-frame" id="ds-frame"><p class="ds-wait" id="ds-wait"></p></div>
+    <svg class="ds-star" style="left:0;top:0" viewBox="-10 -10 20 20"><path d="M0-10Q1-1 10 0Q1 1 0 10Q-1 1-10 0Q-1-1 0-10Z"/></svg><svg class="ds-star" style="right:0;top:0" viewBox="-10 -10 20 20"><path d="M0-10Q1-1 10 0Q1 1 0 10Q-1 1-10 0Q-1-1 0-10Z"/></svg><svg class="ds-star" style="left:0;bottom:0" viewBox="-10 -10 20 20"><path d="M0-10Q1-1 10 0Q1 1 0 10Q-1 1-10 0Q-1-1 0-10Z"/></svg><svg class="ds-star" style="right:0;bottom:0" viewBox="-10 -10 20 20"><path d="M0-10Q1-1 10 0Q1 1 0 10Q-1 1-10 0Q-1-1 0-10Z"/></svg>
+  </div>
   <button class="inspect-close" type="button" data-i18n="putBack">放回</button>
 </section>
 <section id="folio" class="folio" role="dialog" aria-modal="true" aria-hidden="true">
-  <div class="fo-top"><button class="fo-back" id="fo-back" type="button"></button><div class="fo-head"><p class="fo-kicker" id="fo-kicker"></p><h2 class="fo-title" id="fo-title"></h2></div><span class="fo-count" id="fo-count"></span></div>
+  <div class="fo-top"><button class="fo-back" id="fo-back" type="button"></button><div class="fo-head"><p class="fo-kicker" id="fo-kicker"></p><h2 class="fo-title" id="fo-title"></h2></div><span class="fo-count" id="fo-count"></span><a class="fo-ext" id="fo-ext" target="_blank" rel="noopener"></a></div>
   <div class="fo-stage"><div class="fo-track" id="fo-track"></div><button class="fo-nav p" id="fo-prev" type="button" aria-label="previous">‹</button><button class="fo-nav n" id="fo-next" type="button" aria-label="next">›</button></div>
   <div class="fo-dots" id="fo-dots"></div>
   <div class="fo-text" id="fo-text"></div>
+  <div class="fo-site" id="fo-site"></div>
 </section>
 <section id="wall" class="wall" role="dialog" aria-modal="true" aria-hidden="true">
   <div class="wa-stage" id="wa-stage"><div class="wa-head" id="wa-head"></div></div>
@@ -469,7 +549,7 @@ body.case-on .topbar { visibility: hidden; }   /* (the page has its own bar alon
   <div class="row"><button id="mail-open" type="button" data-i18n="mailOpen">寫信</button><button id="mail-copy" type="button" data-i18n="mailCopy">複製</button><button id="mail-close" type="button" data-i18n="mailClose">關閉</button></div>
 </div>
 <div id="intro">
-  <div class="intro-hints"><p class="intro-note" id="intro-note" data-i18n="loading">正在擺設餐桌…</p><p class="intro-note intro-land" data-i18n="land">最佳觀賞為橫屏</p></div>
+  <div class="intro-hints"><div class="load-bar" id="load-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><p class="intro-note" id="intro-note" data-i18n="loading">正在整理桌面</p><p class="intro-note intro-land" data-i18n="land">最佳觀賞為橫屏</p></div>
   <div class="mark" aria-label="The Archive Dining"><div class="caps">THE<br>ARCHIVE</div><div class="script">Dining</div><p class="mark-sub"><b data-i18n="introWho">CINDY LAI 的作品集</b><span data-i18n="introRole">創意總監｜概念與體驗設計</span></p></div>
   <div class="intro-foot">
     <div class="name-line">
@@ -769,9 +849,23 @@ const Sound = (() => {
 /* the seat button works at once: the sounds of the table being laid cover the loading; the blur lifts when the
    room is ready (the scene script calls SEAT.ready) */
 const SEAT = { clicked: false, onClick: null, name: '', onName: null };
+/* the loading line: the scene reports milestones (LOAD.at(0…1)); between them the line keeps creeping a little, never
+   past the next milestone, so it never looks stuck and never runs ahead */
+const LOAD = (() => {
+  const bar = document.querySelector('#load-bar'), fill = bar && bar.firstElementChild;
+  let mark = 0, shown = 0, done = false;
+  const step = () => {
+    const cap = done ? 1 : Math.min(0.97, mark + 0.14);
+    shown += (cap - shown) * (done ? 0.25 : 0.012);
+    if (fill) fill.style.transform = `scaleX(${shown.toFixed(4)})`;
+    if (bar) bar.setAttribute('aria-valuenow', String(Math.round(shown * 100)));
+    if (!(done && shown > 0.999)) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+  return { at(p) { if (p >= 1) done = true; mark = Math.max(mark, p); } };
+})();
 (() => {
   const intro = document.getElementById('intro'), btn = document.getElementById('enter');
-  intro.classList.add('armed');
   const nameIn = document.getElementById('guest-name');
   try { nameIn.value = localStorage.getItem('dwc-name') || ''; } catch (e) {}
   nameIn.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) btn.click(); });
@@ -797,18 +891,9 @@ const SEAT = { clicked: false, onClick: null, name: '', onName: null };
 })();
 </script>
 
-<script type="importmap">
-{ "imports": {
-  "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/index.js",
-  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
-  "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
-  "three-mesh-bvh": "https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js",
-  "three-gpu-pathtracer": "https://cdn.jsdelivr.net/npm/three-gpu-pathtracer@0.0.23/build/index.module.js"
-} }
-</script>
 <script type="module">
 import * as THREE from 'three';
+LOAD.at(0.3);   // (the code has arrived)
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -881,9 +966,9 @@ function fruitSkin(mat, { base, dark, light, specks = 0, speckCol = 'rgba(255,24
    otherwise; the EN / 中 button switches and the choice is remembered on this device. */
 const I18N = {
   zh: {
-    docTitle: 'Dine with Cin · 晨光餐桌', hudSub: '六件作品 · 六道菜 · 晨光餐桌', expo: '曝光', pt: '高品質（路徑追蹤）',
+    docTitle: 'Dine with Cin · 晨光餐桌', hudSub: '五件作品 · 五道菜 · 晨光餐桌', expo: '曝光', pt: '高品質（路徑追蹤）',
     hint: '拖曳旋轉 · 滾輪縮放 · 右鍵平移<br>WASD／方向鍵走動 · Q／E 升降<br>按住杯子拿起 · 點菜端詳 · 點菜單閱讀<br>點窗外的椅子，去草地上坐坐', sndOn: '聲音 開', sndOff: '聲音 關', reset: '重置',
-    putBack: '放回', bookHint: '點菜名端詳那道菜 · 點菜單外回到餐桌', enter: '入座', loading: '正在擺設餐桌…',
+    putBack: '放回', bookHint: '點菜名端詳那道菜 · 點菜單外回到餐桌', enter: '入座', loading: '正在整理桌面',
     ready: '輕觸入座 · 建議開啟聲音', land: '最佳觀賞為橫屏', noWebgl: '此瀏覽器無法啟用 WebGL', noLink: '這件作品的連結還沒設定', lang: 'EN', langLabel: 'Switch to English',
     stLive: '即時預覽', stWait: '停下後開始路徑追蹤', stBuild: '建立路徑追蹤…', stPt: (n, m) => `路徑追蹤 ${n} / ${m}`, stDone: (m) => `路徑追蹤完成 · ${m} 樣本`,
     gbTitle: '留言簿', gbHint: '留下你的名字和一句話，大家都看得到', gbName: '你的名字', gbText: '想說的話…', gbSign: '簽名', gbClose: '關閉', gbEmpty: '還沒有人留言，成為第一個吧', gbLocal: '預覽模式：留言只存在你的瀏覽器', gbMail: '留下你的名字和一句話，會直接寄給我', gbSaved: '簽好了，謝謝你', gbFail: '沒有送出，請稍後再試', gbNoWrite: '這裡只能閱讀留言', gbLoading: '正在翻開留言簿…', gbBook: '留言簿', gbBookSub: '簽下你的名字', gbAnon: '一位客人',
@@ -891,12 +976,12 @@ const I18N = {
     weather: '天氣', wSun: '晴天', wRain: '雨天', nWork: '精選作品', nAll: '所有作品', nAbout: '關於我', nGuest: '留言', nContact: '聯絡', wander: '四處走走', plStand: '花架', introWho: 'CINDY LAI 的作品集', introRole: '創意總監｜概念與體驗設計', mailHi: '寫信給我', narr0: '我總用自己喜歡的東西招待朋友。紅酒、白酒，還是一杯紅茶？先挑一杯吧！', narr0b: '桌上六道小點心都可以嚐嚐，希望有一道合你的胃口。', narr5: '這面牆上，貼著我過去的一些作品。挑一張看看吧。', narr2: '有什麼話想留給我嗎？桌上的本子，可以留下你來過的痕跡。', narrMail: '我在草地上用小花寫下了信箱。拖曳可以轉動視角，點一下白花，就能寫信給我。', narrGo: '前往下一站',
     narr0n: '吃得還開心嗎？牆上還貼著我以前的作品，跟著蝴蝶過去看看吧', narr5n: '想多認識我一點嗎？扶手椅旁的小桌上，放著我的履歷', narr4n: '謝謝你讀到這裡。有什麼想對我說的嗎？留言簿在花架上',
     narr2n: '不想寫也沒關係。想直接聯絡我，就去草地上找找看', narr2s: '收到了，謝謝你！想直接聯絡我的話，去草地上找找看', narrEnd: '謝謝你來吃這頓飯。想再待一會兒，草地上的椅子可以坐坐', vTable: '餐桌', vOut: '戶外', vStand: '留言區', vWall: '拍立得牆', vLamp: '星燈', vSofa: '沙發', outBack: '回到室內', outHint: '點草地摘花 · 摘好的花會紮成花束', mailNote: '紙飛機送到了，寫信給我吧', mailOpen: '寫信', mailCopy: '複製', mailCopied: '已複製', mailClose: '關閉',
-    bookSix: '六件作品 · 六道菜', bookFlip: '翻頁看每一道', bookView: '查看作品  →', bookMore: '更多作品  →', bookThanks: '謝謝你來用餐',
+    bookSix: '五件作品 · 五道菜', bookFlip: '翻頁看每一道', bookView: '查看作品  →', bookMore: '更多作品  →', bookThanks: '謝謝你來用餐',
   },
   en: {
-    docTitle: 'Dine with Cin', hudSub: 'Six works · six courses · a morning table', expo: 'Exposure', pt: 'High quality (path traced)',
+    docTitle: 'Dine with Cin', hudSub: 'Five works · five courses · a morning table', expo: 'Exposure', pt: 'High quality (path traced)',
     hint: 'Drag to look · scroll to zoom · right-drag to pan<br>WASD / arrow keys to walk · Q / E up and down<br>Hold a glass to lift it · click a dish · read the menu<br>Click a chair past the window to sit outside', sndOn: 'Sound on', sndOff: 'Sound off', reset: 'Reset',
-    putBack: 'Put back', bookHint: 'Click a course to hold it up · click off the menu to return', enter: 'Take a seat', loading: 'Setting the table…',
+    putBack: 'Put back', bookHint: 'Click a course to hold it up · click off the menu to return', enter: 'Take a seat', loading: 'Preparing the table',
     ready: 'Tap to be seated · best with sound on', land: 'Best viewed in landscape', noWebgl: 'This browser cannot start WebGL', noLink: 'This work has no link yet', lang: '中', langLabel: '切換為中文',
     stLive: 'Live view', stWait: 'Path tracing starts when you pause', stBuild: 'Preparing the path tracer…', stPt: (n, m) => `Path tracing ${n} / ${m}`, stDone: (m) => `Path traced · ${m} samples`,
     gbTitle: 'Guestbook', gbHint: 'Leave your name and a line; everyone can read it', gbName: 'Your name', gbText: 'A few words…', gbSign: 'Sign', gbClose: 'Close', gbEmpty: 'No one has signed yet. Be the first', gbLocal: 'Preview: your note stays in this browser only', gbMail: 'Leave your name and a line; it comes straight to me', gbSaved: 'Signed. Thank you', gbFail: 'Not sent. Please try again', gbNoWrite: 'You can read the notes here', gbLoading: 'Opening the guestbook…', gbBook: 'Guestbook', gbBookSub: 'sign your name', gbAnon: 'A guest',
@@ -904,7 +989,7 @@ const I18N = {
     weather: 'Weather', wSun: 'Sunny', wRain: 'Rain', nWork: 'Work', nAll: 'All projects', nAbout: 'About', nGuest: 'Guestbook', nContact: 'Contact', wander: 'Wander', plStand: 'The flower stand', introWho: 'THE PORTFOLIO OF CINDY LAI', introRole: 'Creative Director | Concept & Experience Design', mailHi: 'Write to me', narr0: 'I like to welcome friends with the things I love. Red, white, or a cup of black tea? Pick one first!', narr0b: 'Six small bites on the table, all for tasting. I hope one is to your liking.', narr5: 'On this wall are some of the things I made before. Pick one to look at.', narr2: 'Anything you would like to tell me? The book on the table keeps a trace of your visit.', narrMail: 'I spelled my address in flowers on the lawn. Drag to look around; tap the white flowers to write to me.', narrGo: 'On to the next place',
     narr0n: 'Enjoying it? There is more of my past work on the wall. Follow the butterfly', narr5n: 'Want to know me a little better? My CV is on the little table by the armchair', narr4n: 'Thanks for reading this far. Anything you would like to tell me? The guestbook is on the flower stand',
     narr2n: 'No need to write. To reach me directly, look out on the lawn', narr2s: 'Got it, thank you! To reach me directly, look out on the lawn', narrEnd: 'Thank you for coming to dinner. If you would like to stay a while, the chairs on the lawn are yours', vTable: 'The table', vOut: 'Outside', vStand: 'Guestbook', vWall: 'Polaroids', vLamp: 'The lamp', vSofa: 'The armchair', outBack: 'Back inside', outHint: 'Click the grass to pick flowers · they will be tied into a posy', mailNote: 'Your paper plane arrived. Write to me', mailOpen: 'Write', mailCopy: 'Copy', mailCopied: 'Copied', mailClose: 'Close',
-    bookSix: 'six works · six courses', bookFlip: 'turn the page for each course', bookView: 'View the work  →', bookMore: 'More works  →', bookThanks: 'Thank you for dining',
+    bookSix: 'five works · five courses', bookFlip: 'turn the page for each course', bookView: 'View the work  →', bookMore: 'More works  →', bookThanks: 'Thank you for dining',
   },
 };
 let LANG = (() => { try { const v = localStorage.getItem('dwc-lang'); if (v === 'zh' || v === 'en') return v; } catch (e) {} return /^zh/i.test(navigator.language || '') ? 'zh' : 'en'; })();
@@ -1509,7 +1594,7 @@ const DISH_LABELS = [];               // { lines, group, anchor } — a handwrit
     .map(([a, b, c]) => new THREE.Vector3(a, b, c));
   at(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(peel), 120, 0.0009, 5), new THREE.MeshStandardMaterial({ color: 0xe0741c, roughness: 0.45, emissive: 0x5a2006, emissiveIntensity: 0.3 }), 0, 0, 0);
 
-  DISH_LABELS.push({ no: 1, lines: ['古意與', '新感之間'], linesEn: ['Old Grace,', 'New Pulse'], titleEnLayout: ['OLD GRACE', 'new pulse'],
+  DISH_LABELS.push({ no: 1, lines: ['承古'], linesEn: ['Heritage'], titleEnLayout: ['HERITAGE', 'old grace, new pulse'],
     card: '#5e1622', group: dish, anchor: new THREE.Vector3(x + 0.03, TOP + 0.156 + 0.14, z),
     textEn: [
       'Between the ancient and the new, we look for where the next pulse will lead.',
@@ -1566,7 +1651,7 @@ const DISH_LABELS = [];               // { lines, group, anchor } — a handwrit
   put(new THREE.CylinderGeometry(0.0016, 0.0016, 0.006, 12).translate(0, 0.088, 0), pickGold, 0, 0, 0, pick);   // the finial
   CRYSTALS.push({ parent: pick, pos: [0, 0.046, 0], rot: [0.3, 0.2, 0.5], seed: 23, radii: [0.0085, 0.0075, 0.008], flat: 0.0065, tint: [0.4, 0.4, 0.5], milk: 0.0 });
 
-  DISH_LABELS.push({ no: 2, lines: ['SOAK'], linesEn: ['SOAK'], titleEnLayout: ['SOAK', 'into the stillness'], accent: '#7a4652',
+  DISH_LABELS.push({ no: 2, lines: ['沉靜'], linesEn: ['Stillness'], titleEnLayout: ['STILLNESS', 'soak'], accent: '#7a4652',
     group: dish, anchor: new THREE.Vector3(x - 0.02, TOP + 0.22, z),
     text: ['SOAK 是一個關於水晶冥想的體驗網站。'],
     textEn: ['SOAK is a website for an experience of crystal meditation.'] });
@@ -1659,7 +1744,7 @@ let incenseTip = null, dish3 = null;
   incenseTip = new THREE.Object3D(); incenseTip.position.set(0, 0.131, 0); stick.add(incenseTip);
   dish.updateMatrixWorld(true); liveRoot.attach(stone); liveRoot.attach(stick);   // the incense stays on the table when the course is lifted
 
-  DISH_LABELS.push({ no: 3, lines: ['津楚', '香舖'], linesEn: ['Jinchu', 'Incense House'], titleEnLayout: ['JINCHU', 'the scent of waiting'], accent: '#4f5b34',
+  DISH_LABELS.push({ no: 3, lines: ['候香'], linesEn: ['Waiting'], titleEnLayout: ['WAITING', 'the scent of waiting'], accent: '#4f5b34',
     group: dish, anchor: new THREE.Vector3(x - 0.02, TOP + BH + 0.1, z),
     text: [
       '我關注的是「等待」這個行為本身。人已經在空間裡，但被動停留通常缺少值得投入注意力的內容。',
@@ -1729,7 +1814,7 @@ function mossOrchid(x, z, { r = 0.05, seed = 1, height = 0.2, toward = 0, flower
   }
   TABLE_ITEMS.push([x, z, r * 1.1]);
 }
-// 04 — Afterhours: an autumn sundae. A footed cream bowl on a dark wooden round tray, holding a scoop of ice cream
+// 04 — 藥店改造 (Pharmacy Renewal, the Qianmen pharmacy): an autumn sundae. A footed cream bowl on a dark wooden round tray, holding a scoop of ice cream
 // flecked with osmanthus, a pretzel, caramel pudding, a whole sugared persimmon, a fig wedge, a physalis in its
 // papery husk, tapioca pearls and a red maple leaf; a silver spoon and a fallen leaf on the tray.
 const mapleLeaf = (() => {                                       // a seven-lobed leaf, veins drawn on
@@ -1830,17 +1915,17 @@ const leafTex = (base, vein) => canvasTex(256, (ctx, s) => { ctx.fillStyle = bas
   put(new THREE.CylinderGeometry(0.0022, 0.0013, 0.1, 12).rotateZ(Math.PI / 2).scale(1, 0.55, 1.4).translate(0.05, 0.001, 0), silver, 0, 0, 0, spoon);   // a flattened, tapering handle
   const bowlS = new THREE.SphereGeometry(0.012, 32, 16, 0, TAU, Math.PI / 2, Math.PI / 2); const sp = put(bowlS, silver, -0.012, 0, 0.0045, spoon); sp.scale.set(1.25, 0.32, 0.85);
 
-  DISH_LABELS.push({ no: 4, lines: ['Afterhours'], linesEn: ['Afterhours'], titleEnLayout: ['AFTERHOURS', 'side quests of the everyday'], accent: '#93461f',
+  DISH_LABELS.push({ no: 4, lines: ['煥新'], linesEn: ['Renewal'], titleEnLayout: ['RENEWAL', 'reimagining the familiar'], accent: '#93461f',
     group: dish, anchor: new THREE.Vector3(x, TOP + 0.13, z),
     text: [
-      '以「重新發現生活的樂趣」為核心命題，將日常城市轉化為可自由選擇的支線任務。',
-      '城市裡的支線任務',
-      '構想包含線上發布任務、自由創作與分享、線下窗口領取紙筆等輕量互動，初期優先探索線上的任務原型。',
+      '同仁堂前門藥店的中央區改造：從實際銷售場景出發，重新審視人、商品、空間與品牌之間的關係。',
+      '延續傳統信任感，重構現代體驗感',
+      '透過空間結構重組、傳統文化語彙的當代轉譯，以及照明與資訊系統的更新，探索歷史品牌在現代零售環境中的延續方式。',
     ],
     textEn: [
-      'At its heart: rediscovering the joy of daily life, turning the familiar city into side quests anyone is free to take up.',
-      'Side quests in the city',
-      'The idea spans light interactions: quests posted online, free creation and sharing, paper and pens to collect at a window in town. The first step explores the online quest prototype.',
+      'Renewing the central hall of Tong Ren Tang’s Qianmen pharmacy: starting from how the shop really sells, rethinking how people, products, space and brand meet.',
+      'Keep the old trust, rebuild the experience',
+      'Restructuring the space, translating traditional motifs for today, and renewing light and information: how a historic brand carries on in modern retail.',
     ] });
   TABLE_ITEMS.push([x, z, 0.12]);
 }
@@ -1932,13 +2017,14 @@ const FORTUNE = { cookies: [], active: false };
   const slipGeo = new THREE.PlaneGeometry(0.064, 0.015);
   const REST = new THREE.Euler(Math.PI / 2 - 0.22, 0, 0);
   [[-0.055, 0.035, 0.35], [-0.016, 0.04, -0.5], [-0.061, -0.03, 1.45]].forEach(([px, pz, yaw], n) => {
-    const fc = new THREE.Group(); fc.rotation.y = yaw; dish.add(fc);
+    const fc = new THREE.Group(); fc.rotation.y = yaw; fc.userData.noEat = true; dish.add(fc);   // (the cookies are for the lucky draw, not for reading away)
     const body = new THREE.Group(); body.rotation.copy(REST); fc.add(body);
     const halves = [1, -1].map((sgn) => { const h = new THREE.Group(); h.userData.sgn = sgn; body.add(h);
       const m = put(halfGeo, black, 0, 0, 0, h); m.scale.x = sgn; put(capGeo, crumb, 0.0002 * sgn, 0, 0, h).scale.x = sgn; return h; });
     body.updateMatrixWorld(true);
     const bb = new THREE.Box3(); halves.forEach((h) => h.children.forEach((m) => { m.geometry.computeBoundingBox(); const b2 = m.geometry.boundingBox.clone().applyMatrix4(new THREE.Matrix4().makeRotationFromEuler(REST).multiply(new THREE.Matrix4().makeScale(m.scale.x, 1, 1))); bb.union(b2); }));
-    fc.position.set(px, T0 - bb.min.y + 0.0003, pz);
+    const CK = 1.4; fc.scale.setScalar(CK);                       // (held a size up: they are the lucky draw now, and should be found)
+    fc.position.set(px, T0 - bb.min.y * CK + 0.0003, pz);
     // an invisible, slightly larger box makes the small cookie easy to click
     const hit = new THREE.Mesh(new THREE.BoxGeometry(0.042, 0.022, 0.03), new THREE.MeshBasicMaterial({ visible: false }));
     hit.position.y = (bb.max.y + bb.min.y) / 2; hit.userData.hitOnly = true; fc.add(hit);
@@ -1951,6 +2037,37 @@ const FORTUNE = { cookies: [], active: false };
     fc.userData.noLM = true;   // (the cookie breaks open: lit live, not baked)
     FORTUNE.cookies.push(c);
   });
+  // a little tent card beside the cookies: LUCKY DRAW / 幸運籤 (so it reads on a phone too, where nothing hovers).
+  // Clicking it draws from one of the cookies still on the tray.
+  {
+    const CWc = 0.056, CHc = 0.034, LEAN = 0.2, cv = document.createElement('canvas'); cv.width = 1024; cv.height = Math.round(1024 * CHc / CWc);
+    const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+    const paintCard = () => {
+      const g = cv.getContext('2d'), W = cv.width, H = cv.height, zh = LANG === 'zh';
+      g.fillStyle = '#fbf8f0'; g.fillRect(0, 0, W, H);
+      g.strokeStyle = 'rgba(179,38,30,0.55)'; g.lineWidth = 5; g.strokeRect(26, 26, W - 52, H - 52);
+      g.fillStyle = '#b3261e'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      const big = zh ? '幸運籤' : 'LUCKY DRAW', small = zh ? 'LUCKY DRAW' : 'pick a cookie';
+      g.font = zh ? `600 168px "Noto Serif TC", "Songti TC", serif` : `500 150px "Bodoni Moda", Didot, serif`;
+      if (!zh) g.letterSpacing = '10px';
+      g.fillText(big, W / 2, H * 0.44, W - 120);
+      g.letterSpacing = zh ? '14px' : '2px';
+      g.fillStyle = '#7a6a5a'; g.font = zh ? `400 58px "Bodoni Moda", Didot, serif` : `italic 400 64px "Noto Serif TC", serif`;
+      g.fillText(small, W / 2, H * 0.76, W - 120); g.letterSpacing = '0px';
+      tex.needsUpdate = true;
+    };
+    paintCard(); document.fonts.ready.then(() => { paintCard(); touch(); }); langListeners.push(paintCard);
+    const paper = new THREE.MeshStandardMaterial({ color: 0xfbf8f0, roughness: 0.85 });
+    const face = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85 });
+    const tent = new THREE.Group(); tent.position.set(-0.118, 0, 0.012); tent.rotation.y = 0.35 + 0.25; tent.userData.noEat = true; dish.add(tent);   // (on the cloth past the tray's end, turned to the guest)
+    const leaf = (sgn) => { const m = new THREE.Mesh(new THREE.BoxGeometry(CWc, CHc, 0.0005).translate(0, CHc / 2, 0), [paper, paper, paper, paper, sgn > 0 ? face : paper, paper]);
+      m.rotation.x = -sgn * LEAN; m.position.z = sgn * Math.sin(LEAN) * CHc; /* (the two leaves meet at the top: a ^) */ m.castShadow = true; m.receiveShadow = true; m.userData.live = true; tent.add(m); return m; };
+    const front = leaf(1); leaf(-1);
+    tent.position.y = 0.0002;
+    const hit = new THREE.Mesh(new THREE.BoxGeometry(CWc, CHc, 0.02).translate(0, CHc / 2, 0), new THREE.MeshBasicMaterial({ visible: false }));
+    hit.userData.hitOnly = true; hit.userData.luckyCard = true; tent.add(hit);
+    FORTUNE.card = { tent, hit, front };
+  }
   // steel pick through a blackberry and a meringue kiss, lying across the tray
   const pick = new THREE.Group(); pick.position.set(0.034, T0 + 0.006, 0.026); pick.rotation.set(0, -0.9, Math.PI / 2); dish.add(pick);
   put(new THREE.CylinderGeometry(0.0007, 0.0007, 0.062, 8).translate(0, 0.0, 0), STEEL, 0, 0, 0, pick);
@@ -1961,7 +2078,7 @@ const FORTUNE = { cookies: [], active: false };
     (p, r, y, th) => { const rr2 = r * (1 + 0.16 * Math.cos(8 * th + y * 260)); return [rr2 * Math.cos(th), y, rr2 * Math.sin(th)]; });
   put(kiss, new THREE.MeshStandardMaterial({ color: 0xfbf8f2, roughness: 0.7 }), 0, 0, -0.016, pick);
 
-  DISH_LABELS.push({ no: 5, lines: ['The Tube'], linesEn: ['The Tube'], titleEnLayout: ['THE TUBE', 'mind the gap'], accent: '#b3261e',
+  DISH_LABELS.push({ no: 5, lines: ['間隙'], linesEn: ['Gap'], titleEnLayout: ['GAP', 'mind the gap'], accent: '#b3261e',
     group: dish, anchor: new THREE.Vector3(x, TOP + 0.08, z),
     text: [
       'The Tube 以倫敦地鐵作為核心概念，具有直接可辨識的符號與路線文化。',
@@ -2018,19 +2135,17 @@ const FORTUNE = { cookies: [], active: false };
   const op = put(oval, STEEL, -0.002, 0.094, 0, dish); op.scale.set(1.15, 1, 0.68);
   cherryJelly(-0.033, 0.0024, 0.09, 0.9); cherryJelly(0.031, 0.0024, 0.1, 2.7);
 
-  DISH_LABELS.push({ no: 6, lines: ['Rebrand'], linesEn: ['Rebrand'], titleEnLayout: ['REBRAND', 'remedy, retold'], accent: '#7a1424',
+  DISH_LABELS.push({ no: 6, lines: ['觸知'], linesEn: ['Touch'], titleEnLayout: ['TOUCH', 'giving form to physical intelligence'], accent: '#7a1424',
     group: dish, anchor: new THREE.Vector3(x, TOP + 0.13, z),
     text: [
-      '中醫藥題材兼具專業門檻與生活需求，平台既要建立可信感，也需要降低內容接近門檻。',
-      '可信，也可親',
-      '專案以內容平台定位、IP 設計及跨平台版面為切入點，把人物化敘事、知識資訊和品牌識別放入同一套架構。',
-      '面向健康議題時，視覺親和力仍須服從資訊準確性、適用範圍與必要提醒。',
+      '觸摸對人類而言是一種直覺，對機器而言，卻涉及力、摩擦、形變與運動之間極其複雜的物理關係。',
+      '賦予物理智能可被理解的形態',
+      '從陌生的技術領域出發，透過研究、語義解構與視覺實驗，為 Uncharted Dynamics 建立品牌識別，把晦澀的技術轉化為可被感知的視覺語言。',
     ],
     textEn: [
-      'Traditional Chinese medicine carries both a professional threshold and everyday needs: the platform has to earn trust while making its content easier to approach.',
-      'Trusted, and approachable',
-      'The project enters through content-platform positioning, IP character design and cross-platform layouts, bringing character-led storytelling, knowledge and brand identity into one system.',
-      'On health topics, visual warmth still answers to accuracy, scope of use and the necessary cautions.',
+      'To us, touch is intuition; to a machine it is a tangle of force, friction, deformation and motion.',
+      'Giving form to physical intelligence',
+      'Starting in an unfamiliar field, through research, semantic deconstruction and visual experiments, a brand identity for Uncharted Dynamics that turns obscure technology into a visual language you can sense.',
     ] });
   const tx = Math.cos(rot), tz = -Math.sin(rot), ix = Math.sin(rot), iz = Math.cos(rot);   // along the block, and toward the table's centre
   TABLE_ITEMS.push([x + tx * 0.05, z + tz * 0.05, 0.055], [x - tx * 0.05, z - tz * 0.05, 0.055], [x + ix * 0.09, z + iz * 0.09, 0.045]);
@@ -4913,7 +5028,7 @@ const LM_PATCH_BASIC = (sh) => { sh.uniforms.uLMRain = LM_RAIN; Object.assign(sh
   sh.fragmentShader = 'uniform float uLMRain;\n' + LAMP_GLSL + sh.fragmentShader
   .replace('vec4 lightMapTexel = texture2D( lightMap, vLightMapUv );', `vec4 lightMapTexel = vec4(${LM_READ} + lampAt(vec3(0.0, 1.0, 0.0)) / max(lightMapIntensity, 1e-3), 1.0);`); };
 async function loadBaked() {
-  const meta = await (await fetch('bake/baked.json')).json();
+  const meta = await (await fetch('bake/baked.json')).json(); LOAD.at(0.4);
   // geometry is base64 text because artifacts serve no raw binary type
   const fetchBin = async (file) => { const b64 = (await (await fetch(`bake/${file}`)).text()).replace(/\s/g, ''), s0 = atob(b64), bytes = new Uint8Array(s0.length);
     for (let i = 0; i < s0.length; i++) bytes[i] = s0.charCodeAt(i); return bytes.buffer; };
@@ -4921,7 +5036,7 @@ async function loadBaked() {
   let dGeo = null, bin = null;
   if (meta.glb) try {
     const [{ GLTFLoader }, { DRACOLoader }] = await Promise.all([import('three/addons/loaders/GLTFLoader.js'), import('three/addons/loaders/DRACOLoader.js')]);
-    const dl = new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/');
+    const dl = new DRACOLoader().setDecoderPath('lib/three/draco/');
     const gltf = await new GLTFLoader().setDRACOLoader(dl).parseAsync(await fetchBin(meta.glb), '');
     // (glTF counts texture rows from the top; the bake and the plain geometry count from the bottom: turn both UV sets back)
     dGeo = {}; gltf.scene.traverse((o) => { if (!o.isMesh) return; const g = o.geometry;
@@ -4929,6 +5044,7 @@ async function loadBaked() {
       dGeo[o.name] = g; }); dl.dispose();
   } catch (e) { console.warn('compressed geometry unavailable, loading the plain one', e); dGeo = null; }
   if (!dGeo) bin = await fetchBin('baked-geometry.txt');
+  LOAD.at(0.62);
   const loader = new THREE.TextureLoader();
   bakeTargets();                               // (names the objects the bake lit, exactly as the export did)
   const byName = {};
@@ -4998,14 +5114,14 @@ async function loadBaked() {
   scene.traverse((o) => { if (o.isMesh || o.isInstancedMesh) o.castShadow = noBakeOf(o) === 'live' && !!o.userData.live; });
   Object.assign(sun.shadow.camera, { left: -1.3, right: 1.3, top: 1.3, bottom: -1.3 }); sun.shadow.camera.updateProjectionMatrix();
   sun.shadow.radius = 4;
-  bakedReady = true;
+  bakedReady = true; LOAD.at(0.82);
 }
 let ready = false;
 (location.hash.includes('nobake') ? Promise.reject('skipped for export') : loadBaked()).catch((e) => console.warn('baked lighting unavailable, using live lighting', e))
   .finally(() => {
     renderer.shadowMap.needsUpdate = true;
     captureRoom();
-    ready = true; touch();
+    ready = true; touch(); LOAD.at(0.9);
   });
 // the room as seen from the table, for the steel's reflections: taken once, and again when the sky photograph arrives
 function captureRoom() {
@@ -5049,14 +5165,21 @@ function captureRoom() {
    read; click the right page to turn forward, the left page to turn back, a "view" line to open that work,
    anywhere off the book to look up again. A turning page is a strip bent around the spine: each column's angle
    lags a little behind the spine's, so the free edge trails and the page curls as it travels. */
-const WORKS = [                      // fill in titles, notes and links as the works are ready
-  { title: '古意與新感之間', en: 'Old Grace, New Pulse', note: '青花高足杯盛陳皮梨凍，山楂與茶凍。', noteEn: 'Pear jelly with tangerine peel in a blue-and-white stem cup; hawthorns, tea jelly.', url: '' },
-  { title: 'SOAK', en: 'SOAK', note: '水晶冥想的體驗網站。', noteEn: 'An experience of crystal meditation.', url: '' },
-  { title: '津楚香舖', en: 'Jinchu Incense House', note: '讓等待成為一段可被設計的體驗。', noteEn: 'Waiting, made into an experience worth attention.', url: '' },
-  { title: 'Afterhours', en: 'Afterhours', note: '把日常城市轉化為可自由選擇的支線任務。', noteEn: 'The everyday city, turned into side quests you choose.', url: '' },
-  { title: 'The Tube', en: 'The Tube', note: '倫敦地鐵主題酒吧的一盤小點，附一枚幸運餅。', noteEn: 'Small bites for an Underground-themed bar, with a fortune cookie.', url: '' },
-  { title: 'Rebrand', en: 'Rebrand', note: '中醫藥內容平台：可信，也可親。', noteEn: 'A platform for Chinese medicine: trusted, and approachable.', url: '' },
+const WORKS = [                      // fill in titles, notes and links as the works are ready; a url opens that work's own site (works/…) in the folio
+  { title: '承古', en: 'Heritage', note: '青花高足杯盛陳皮梨凍，山楂與茶凍。', noteEn: 'Pear jelly with tangerine peel in a blue-and-white stem cup; hawthorns, tea jelly.', url: 'works/yuyao/',
+    site: ['同仁堂｜御藥傳奇－故宮特展', 'Tong Ren Tang: Imperial Legend, the Palace Museum exhibition'] },
+  { title: '沉靜', en: 'Stillness', note: '水晶冥想的體驗網站。', noteEn: 'An experience of crystal meditation.', url: '', off: true },   // (off: not on the menu, its dish not touchable, for now)
+  { title: '候香', en: 'Waiting', note: '讓等待成為一段可被設計的體驗。', noteEn: 'Waiting, made into an experience worth attention.', url: 'works/jinchu/',
+    site: ['津楚香舖', 'Jinchu Incense House'] },
+  { title: '煥新', en: 'Renewal', note: '同仁堂前門藥店中央區改造。', noteEn: 'The central hall of Tong Ren Tang’s Qianmen pharmacy.', url: 'works/qianmen/',
+    site: ['同仁堂｜前門藥店改造', 'Tong Ren Tang: Qianmen pharmacy renewal'] },
+  { title: '間隙', en: 'Gap', note: '為愛奔赴：以地鐵旅程為隱喻的酒吧視覺。', noteEn: 'Transport for Love: a bar told as a journey on the Tube.', url: 'works/tube/',
+    site: ['THE TUBE', 'THE TUBE'] },
+  { title: '觸知', en: 'Touch', note: '為物理 AI 公司建立品牌識別。', noteEn: 'A brand identity for a physical-AI company.', url: 'works/ud/',
+    site: ['Uncharted Dynamics', 'Uncharted Dynamics'] },
 ];
+const courseOff = (d) => !!WORKS[d.no - 1]?.off;                                   // a course set aside for now
+const courseNo = (no) => WORKS.slice(0, no - 1).filter((w) => !w.off).length + 1;   // its number as served (01–04)
 const MORE_URL = '';                 // "more from the archive"
 const Book = (() => {
   /* the long menu card in front of the guest, a lime resting on it (as at a set table). Click it to sit over it
@@ -5080,17 +5203,32 @@ const Book = (() => {
     g.fillStyle = '#7a7466'; g.font = `400 26px ${serif}`; g.fillText(tr('bookSix'), CW / 2, 330);
     g.fillStyle = '#2b2620'; g.fillRect(CW / 2 - 40, 372, 80, 1.5);
     rows.length = 0;
-    WORKS.forEach((w, i) => {
-      const y = 470 + i * 128, [a, b] = zh ? [w.title, w.en] : [w.en, w.title];
-      g.fillStyle = '#6b2a22'; g.font = `400 30px ${didone}`; g.fillText(String(i + 1).padStart(2, '0'), CW / 2, y);
-      g.fillStyle = '#2b2620'; g.font = `500 36px ${serif}`; g.fillText(a, CW / 2, y + 46, CW - 80);
-      if (a !== b) { g.fillStyle = '#8a8474'; g.font = `400 22px ${zh ? didone : serif}`; g.fillText(b, CW / 2, y + 80, CW - 80); }
-      rows.push({ y0: y - 36, y1: y + 92, i });
+    const wrap = (t, max) => {                                   // (two lines at most: by words in English, by characters in Chinese)
+      const parts = zh ? [...t] : t.split(' '), sep = zh ? '' : ' ', out = []; let ln = '';
+      parts.forEach((w) => { const tt = ln ? ln + sep + w : w; if (g.measureText(tt).width > max && ln) { out.push(ln); ln = w; } else ln = tt; });
+      if (ln) out.push(ln); return out.length > 2 ? [out[0], out.slice(1).join(sep)] : out;
+    };
+    const served = WORKS.map((w, i) => [w, i]).filter(([w]) => !w.off), STEP = 200;
+    served.forEach(([w, i], k) => {
+      const y = 510 + k * STEP, a = zh ? w.title : w.en, site = w.site && (zh ? w.site[0] : w.site[1]);
+      const sub = site && site !== a ? site : (zh ? w.note : w.noteEn);         // what it stands for (or, where that is its own name, a line about it)
+      g.fillStyle = '#6b2a22'; g.font = `400 30px ${didone}`; g.fillText(String(k + 1).padStart(2, '0'), CW / 2, y);
+      g.fillStyle = '#2b2620'; g.font = `500 ${zh ? 38 : 36}px ${zh ? serif : didone}`; g.fillText(a, CW / 2, y + 48, CW - 80);
+      g.fillStyle = '#8a8474'; g.font = `400 ${zh ? 23 : 24}px ${serif}`;
+      wrap(sub || '', CW - 150).forEach((ln, j) => g.fillText(ln, CW / 2, y + 88 + j * 32, CW - 110));
+      rows.push({ y0: y - 36, y1: y + 140, i });
     });
-    const ym = 470 + 6 * 128 + 40;
+    // and to close, a dessert: the snow globe (the way into the gem Christmas tree)
+    const yd = 510 + served.length * STEP + 10;
+    g.fillStyle = '#6b2a22'; g.font = zh ? `400 24px ${serif}` : `400 22px ${didone}`; if (!zh) g.letterSpacing = '6px';
+    g.fillText(zh ? '— 甜點 —' : '— DESSERT —', CW / 2, yd); g.letterSpacing = '0px';
+    g.fillStyle = '#2b2620'; g.font = `500 ${zh ? 38 : 36}px ${zh ? serif : didone}`; g.fillText(zh ? '雪景球' : 'Snow Globe', CW / 2, yd + 48, CW - 80);
+    g.fillStyle = '#8a8474'; g.font = `400 ${zh ? 23 : 24}px ${serif}`; g.fillText(zh ? '寶石聖誕樹' : 'Glamorous Gem', CW / 2, yd + 88, CW - 110);
+    rows.push({ y0: yd - 36, y1: yd + 108, i: 'globe' });
+    const ym = yd + 180;
     g.fillStyle = '#6b2a22'; g.font = `500 28px ${serif}`; g.fillText(tr('bookMore'), CW / 2, ym); g.fillRect(CW / 2 - 70, ym + 12, 140, 1.5);
     rows.push({ y0: ym - 36, y1: ym + 26, i: 'more' });
-    g.fillStyle = '#8a8474'; g.font = `400 34px ${script}`; g.fillText(zh ? 'thank you for dining' : 'until the next table', CW / 2, CH - 90);
+    g.fillStyle = '#8a8474'; if (zh) { g.font = `400 28px ${serif}`; g.fillText(tr('bookThanks'), CW / 2, CH - 96); } else { g.font = `400 34px ${script}`; g.fillText('until the next table', CW / 2, CH - 90); }
     tex.needsUpdate = true;
   }
   paint(); document.fonts.ready.then(() => { paint(); touch(); });
@@ -5118,6 +5256,7 @@ const Book = (() => {
     if (!hit.uv || hit.face?.materialIndex !== 2) return;
     const py = (1 - hit.uv.y) * CH, row = rows.find((r) => py >= r.y0 && py <= r.y1);
     if (!row) return;
+    if (row.i === 'globe') { if (CUTE.globe) leave(() => CUTE.globe.go()); return; }
     if (row.i === 'more') { if (MORE_URL) window.open(MORE_URL, '_blank', 'noopener'); else flashHint(tr('noLink')); return; }
     const d = DISH_LABELS.find((x) => x.no === row.i + 1);
     if (d) leave(() => Inspect.open(d));
@@ -5152,7 +5291,12 @@ const Book = (() => {
    lettering beside a still life. */
 const DishHover = (() => {
   const el = document.getElementById('dish-label'), ray = new THREE.Raycaster(), v = new THREE.Vector3();
-  const targets = DISH_LABELS.map((d) => { const ms = []; d.group.traverse((o) => { if (o.isMesh) { ms.push(o); o.userData.dish = d; } }); return ms; }).flat();
+  const targets = DISH_LABELS.filter((d) => !courseOff(d)).map((d) => { const ms = []; d.group.traverse((o) => { if (o.isMesh) { ms.push(o); o.userData.dish = d; } }); return ms; }).flat();
+  // the fortune cookies answer too, with one name for the three of them
+  const LUCKY = { lines: ['幸運籤'], linesEn: ['Lucky\u00a0draw'], anchor: new THREE.Vector3() };
+  const cookieHits = FORTUNE.cookies.map((c) => c.hit);
+  const luckyAt = () => { const vis = FORTUNE.cookies.filter((c) => c.group.visible); if (!vis.length) return false;
+    LUCKY.anchor.set(0, 0, 0); vis.forEach((c) => LUCKY.anchor.add(c.group.getWorldPosition(v))); LUCKY.anchor.divideScalar(vis.length).y += 0.045; return true; };
   let current = null, hideT = null;
   function show(d) {
     if (current === d) return;
@@ -5179,8 +5323,9 @@ const DishHover = (() => {
   addEventListener('pointermove', (e) => {
     if (e.target !== canvas || e.buttons !== 0 || held || Book.reading || Inspect.active || !atTable()) { if (e.target !== el) hide(); return; }
     aim(e); ray.setFromCamera(pNdc, camera);
-    const h = ray.intersectObjects(targets, false)[0];
-    if (h) show(h.object.userData.dish); else hide();
+    const h = ray.intersectObjects([...targets, ...cookieHits.filter((m) => m.parent.visible)], false)[0];
+    if (h?.object.userData.hitOnly && h.object.userData.cookie) { if (current !== LUCKY && luckyAt()) show(LUCKY); }
+    else if (h) show(h.object.userData.dish); else hide();
   });
   canvas.addEventListener('pointerleave', hide);
   return { place, hide };
@@ -5279,9 +5424,11 @@ const Fortune = (() => {
     if (FORTUNE.active) { e.stopImmediatePropagation(); e.preventDefault(); close(); return; }
     if (held || Book.reading || (!Inspect.active && !atTable())) return;
     aim(e); ray.setFromCamera(pNdc, camera);
-    const h = ray.intersectObjects(hits.filter((m) => m.parent.visible), false)[0];
+    const left = FORTUNE.cookies.filter((k) => k.group.visible);
+    const h = ray.intersectObjects([...hits.filter((m) => m.parent.visible), ...(FORTUNE.card && left.length ? [FORTUNE.card.hit] : [])], false)[0];
     if (!h) return;
-    e.stopImmediatePropagation(); e.preventDefault(); begin(h.object.userData.cookie);
+    e.stopImmediatePropagation(); e.preventDefault();
+    begin(h.object.userData.luckyCard ? left[Math.floor(Math.random() * left.length)] : h.object.userData.cookie);
   }, { capture: true });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && FORTUNE.active) close(); });
   const _hp = new THREE.Vector3(), _hq = new THREE.Quaternion(), _tp = new THREE.Vector3(), _tq = new THREE.Quaternion(), _q = new THREE.Quaternion(), _v = new THREE.Vector3(), _rq = new THREE.Quaternion();
@@ -5377,7 +5524,7 @@ const Inspect = (() => {
 
   const ray = new THREE.Raycaster(), groups = DISH_LABELS.map((d) => d.group);
   const meshesOf = (g) => { const a = []; g.traverse((o) => { if (o.isMesh) a.push(o); }); return a; };
-  const allMeshes = groups.flatMap(meshesOf);
+  const allMeshes = DISH_LABELS.filter((d) => !courseOff(d)).map((d) => d.group).flatMap(meshesOf);
   let cur = null;
   const _q = new THREE.Quaternion(), _e = new THREE.Euler(), _v = new THREE.Vector3(), _p = new THREE.Vector3();
   const wide = () => camera.aspect >= 1;
@@ -5386,7 +5533,8 @@ const Inspect = (() => {
   // the dish sits at the middle of the page (a little left on a wide screen, leaving room for the notes); its words around it
   // the dish takes about half the view: on a wide screen it sits right of centre with the words at the left middle;
   // on a tall one it fills the middle, the name and notes above it, what is on it in one paragraph below
-  const LAYOUT = () => (wide() ? { cw: 1.2, ch: 1.2, cy: 0, dx: camera.aspect < 1.5 ? 0.12 : 0.16, dy: -0.02, dishK: camera.aspect < 1.5 ? 0.8 : 0.85 }
+  const LAYOUT = () => (cur?.site ? (wide() ? { cw: 1.2, ch: 1.2, cy: 0, dx: -0.5, dy: -0.02, dishK: 0.78 } : { cw: 1.2, ch: 1.2, cy: 0, dx: 0, dy: 0.56, dishK: 0.34 })
+    : wide() ? { cw: 1.2, ch: 1.2, cy: 0, dx: camera.aspect < 1.5 ? 0.12 : 0.16, dy: -0.02, dishK: camera.aspect < 1.5 ? 0.8 : 0.85 }
                                : { cw: 1.2, ch: 1.2, cy: 0, dx: 0.06, dy: -0.26, dishK: 0.62 });   // (big: about half the page, its edge may run off the side)
   const dist = () => cur.R / (half() * LAYOUT().dishK);
   function target(out, q) {
@@ -5417,17 +5565,45 @@ const Inspect = (() => {
   function paintDom(d) {
     const zh = LANG === 'zh', paras = (zh ? d.text : d.textEn) || [], pp = DISH_PARTS[d.no] || { zh: [], en: [] };
     panel.style.setProperty('--dc-accent', d.accent || d.card || '#6b2430');
-    const no = String(d.no).padStart(2, '0');
-    $('dc-no').textContent = zh ? `第 ${d.no} 道` : `Course ${no}`;
+    const no = String(courseNo(d.no)).padStart(2, '0');
+    $('dc-no').textContent = zh ? `第 ${courseNo(d.no)} 道` : `Course ${no}`;
     $('dc-name').textContent = zh ? d.lines.join('') : d.titleEnLayout[0];
     $('dc-sub').textContent = zh ? d.titleEnLayout.join(' ') : d.titleEnLayout[1];
     $('dc-nh').textContent = zh ? '創作思路。' : 'creative notes.';
     $('dc-body').innerHTML = paras.map((t) => `<p>${t.replace(/[<>&]/g, '').replace(/\n/g, '<br>')}</p>`).join('');
-    $('dc-more').textContent = zh ? '看完整作品' : 'See the whole project';
+    $('dc-more').textContent = zh ? '看完整作品' : 'See the whole project';   // (a course with a site shows it on the screen instead)
     const parts = zh ? pp.zh : pp.en, nn = (i) => String(i + 1).padStart(2, '0');
     $('dc-list').innerHTML = parts.map((t, i) => `<li><small>${nn(i)}</small>${t}</li>`).join('');   // (a tidy list in the column)
     $('dc-para').innerHTML = parts.map((t, i) => `<span><small>${nn(i)}</small>${t}</span>`).join(' ');   // (on a phone: one paragraph under the dish)
+    const w = WORKS[d.no - 1];
+    if (w?.url) {
+      $('ds-no').textContent = zh ? `第 ${courseNo(d.no)} 道` : `Course ${no}`;
+      $('ds-name').textContent = (w.site ? (zh ? w.site[0] : w.site[1]) : (zh ? w.title : w.en));
+      const x = $('ds-ext'); x.href = w.url; x.textContent = zh ? '新分頁開啟 ↗' : 'Open in a new tab ↗'; x.setAttribute('aria-label', x.textContent);
+      $('ds-wait').textContent = zh ? '正在端上…' : 'Bringing it in…';
+      $('dscreen').setAttribute('aria-label', $('ds-name').textContent);
+    }
   }
+  // the site loads once the dish has risen (so the lift stays smooth), and leaves when the dish is put back
+  const frameBox = document.getElementById('ds-frame');
+  function loadSite() {
+    if (!cur?.site || cur.loaded) return; cur.loaded = true;
+    const f = document.createElement('iframe'); f.title = $('ds-name').textContent; f.src = withLang(cur.site.url);
+    let shown = false;
+    const show = () => { if (shown || !f.isConnected) return; shown = true; frameBox.classList.add('ready');
+      try { const w = f.contentWindow;
+        w.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+        // reading on eats the dish: how far down the site is read, that much of the dish is gone (and back, reading up)
+        const onScroll = () => { if (!cur?.bites || f.contentWindow !== w) return; const de = w.document.documentElement;
+          cur.eatP = THREE.MathUtils.clamp(w.scrollY / Math.max(1, de.scrollHeight - w.innerHeight), 0, 1); cur.rest = false; touch(); };
+        w.addEventListener('scroll', onScroll, { passive: true });
+      } catch (e) {} };
+    f.addEventListener('load', show);
+    const poll = setInterval(() => { if (!f.isConnected || shown) { clearInterval(poll); return; }
+      try { const doc = f.contentDocument; if (doc && doc.URL !== 'about:blank' && doc.readyState !== 'loading' && doc.body) { clearInterval(poll); setTimeout(show, 120); } } catch (e) { clearInterval(poll); } }, 80);
+    frameBox.append(f);
+  }
+  function dropSite() { frameBox.classList.remove('ready'); frameBox.querySelectorAll('iframe').forEach((f) => f.remove()); }
   document.getElementById('dc-more').addEventListener('click', () => { if (cur && cur.dir > 0) Folio.open(Folio.forDish(cur.d)); });
   langListeners.push(() => { if (cur) paintDom(cur.d); });
 
@@ -5436,7 +5612,10 @@ const Inspect = (() => {
     const g = d.group, box = new THREE.Box3().setFromObject(g), sph = box.getBoundingSphere(new THREE.Sphere());
     const inv = new THREE.Matrix4().copy(g.matrixWorld).invert();
     cur = { d, home: { p: g.position.clone(), q: g.quaternion.clone() }, center: sph.center.clone().applyMatrix4(inv), R: sph.radius,
-      t: 0, dir: 1, yaw: 0, pitch: 0.42, drag: null, spin: 0.22, time: 0, Dc: 1 };
+      t: 0, dir: 1, yaw: 0, pitch: 0.42, drag: null, spin: 0.22, time: 0, Dc: 1, site: WORKS[d.no - 1]?.url ? WORKS[d.no - 1] : null, loaded: false, rest: false };
+    clearTimeout(dropT); dropSite(); panel.classList.toggle('screen', !!cur.site);
+    if (cur.site) { cur.bites = ediblesOf(g); cur.eatP = 0; }
+    if (FORTUNE.card && FORTUNE.card.tent.parent === g) FORTUNE.card.tent.visible = false;   // (it belongs to the cloth, not the tray)
     meshesOf(g).forEach((m) => { m.userData.cast = m.castShadow; m.castShadow = false;
       m.userData.ro = m.renderOrder; m.renderOrder = 20 + m.renderOrder;
       for (const mt of [].concat(m.material)) { if (mt.userData.tr === undefined) mt.userData.tr = mt.transparent; mt.transparent = true; } });
@@ -5450,9 +5629,35 @@ const Inspect = (() => {
     layoutCard(); card.visible = true;
     Sound.pickup(); touch();
   }
+  function ediblesOf(g) {
+    g.updateMatrixWorld(true);
+    const all = new THREE.Box3().setFromObject(g), S = all.getSize(new THREE.Vector3()), big = Math.max(S.x, S.y, S.z), b = new THREE.Box3(), c = new THREE.Vector3();
+    const mid = all.getCenter(new THREE.Vector3());
+    return g.children.filter((o) => o.visible && !o.isLight && !o.isCamera && !o.userData.noEat).map((o) => {
+      b.setFromObject(o); if (b.isEmpty()) return null; const sz = b.getSize(new THREE.Vector3()), d = Math.max(sz.x, sz.y, sz.z); b.getCenter(c);
+      return d > 0.003 && d < big * 0.42 ? { o, s0: o.scale.clone(), k: 1, goal: 1, y: c.y, r: Math.hypot(c.x - mid.x, c.z - mid.z) } : null;
+    }).filter(Boolean).sort((p, q) => (q.y - p.y) || (q.r - p.r));
+  }
+  function eat(dt) {                                   // true while a piece is still going (or coming back)
+    const B = cur.bites; if (!B?.length) return false;
+    const n = B.length, gone = Math.round(THREE.MathUtils.clamp(((cur.eatP || 0) - 0.04) / 0.86, 0, 1) * n);
+    let busy = false, bit = false;
+    B.forEach((p, i) => {
+      const goal = i < gone ? 0 : 1; if (goal === 0 && p.goal === 1) bit = true; p.goal = goal;
+      if (Math.abs(p.k - goal) < 0.002) return;
+      busy = true; p.k += (goal - p.k) * Math.min(1, dt * (goal ? 7 : 9)); if (Math.abs(p.k - goal) < 0.01) p.k = goal;
+      const k = p.k * p.k * (3 - 2 * p.k); p.o.scale.copy(p.s0).multiplyScalar(Math.max(0.0001, goal ? k : k * (1 + 0.25 * Math.sin(Math.PI * (1 - p.k)))));   // (a small swell, then gone)
+      p.o.visible = p.k > 0.01;
+    });
+    if (bit) try { Sound.crack(); } catch (e) {}
+    return busy;
+  }
+  function refill() { (cur?.bites || []).forEach((p) => { p.k = p.goal = 1; p.o.scale.copy(p.s0); p.o.visible = true; }); }
+  let dropT = 0;
   function close() {
     if (!cur || cur.dir < 0) return;
-    cur.dir = -1; panel.classList.remove('on'); panel.setAttribute('aria-hidden', 'true');
+    cur.dir = -1; cur.rest = false; panel.classList.remove('on'); panel.setAttribute('aria-hidden', 'true'); refill();   // (back on the table it is whole again)
+    if (cur.site) { if (document.activeElement?.tagName === 'IFRAME') document.activeElement.blur(); dropT = setTimeout(dropSite, 600); }
   }
   const ease = (k) => k * k * (3 - 2 * k);
   const _tp = new THREE.Vector3(), _tq = new THREE.Quaternion();
@@ -5461,7 +5666,11 @@ const Inspect = (() => {
     const g = cur.d.group;
     cur.t = THREE.MathUtils.clamp(cur.t + cur.dir * dt / (cur.dir > 0 ? 1.1 : 0.9), 0, 1);
     cur.time += dt;
-    if (!cur.drag) cur.yaw += cur.spin * dt * ease(cur.t);
+    if (cur.site && cur.dir > 0 && cur.t >= 1) {                 // the screen is up: the dish turns to a stop, then the room rests
+      loadSite(); cur.coast = Math.max(0, (cur.coast ?? 1) - dt / 1.6);
+      const eating = eat(dt);
+      if (!cur.drag) { if (cur.coast > 0) cur.yaw += cur.spin * dt * cur.coast * cur.coast; else if (eating) cur.rest = false; else if (cur.rest) return false; else cur.rest = true; }
+    } else if (!cur.drag) cur.yaw += cur.spin * dt * ease(cur.t);
     target(_tp, _tq);
     const e = ease(cur.t);
     const lift = Math.sin(Math.PI * Math.min(1, cur.t * 1.6)) * 0.03 * (1 - e);      // a small rise out of the stand first
@@ -5476,6 +5685,7 @@ const Inspect = (() => {
       meshesOf(g).forEach((m) => { m.castShadow = m.userData.cast; m.renderOrder = m.userData.ro;
         for (const mt of [].concat(m.material)) if (mt.userData.tr !== undefined) { mt.transparent = mt.userData.tr; delete mt.userData.tr; } });
       renderer.shadowMap.needsUpdate = true; veil.visible = card.visible = false; if (cur.d.contact) cur.d.contact.visible = true;
+      if (FORTUNE.card) FORTUNE.card.tent.visible = true;
       controls.enabled = true; document.body.classList.remove('inspecting'); Sound.setdown();
       cur = null;
     }
@@ -5488,7 +5698,7 @@ const Inspect = (() => {
     if (e.target !== canvas || e.button !== 0) return;
     if (cur) {
       e.stopImmediatePropagation(); e.preventDefault();
-      if (cur.dir > 0 && hitDish(e, meshesOf(cur.d.group))) cur.drag = { x: e.clientX, y: e.clientY, id: e.pointerId };
+      if (cur.dir > 0 && hitDish(e, meshesOf(cur.d.group))) { cur.drag = { x: e.clientX, y: e.clientY, id: e.pointerId }; cur.rest = false; }
       else close();
       return;
     }
@@ -5502,14 +5712,14 @@ const Inspect = (() => {
     cur.drag.x = e.clientX; cur.drag.y = e.clientY; touch();
   }, { capture: true });
   addEventListener('pointerup', (e) => {
-    if (cur?.drag && e.pointerId === cur.drag.id) { cur.drag = null; return; }
+    if (cur?.drag && e.pointerId === cur.drag.id) { cur.drag = null; cur.rest = false; return; }
     if (!down || e.pointerId !== down.id) return;
     const d = down; down = null;
     if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 6 && d.d) open(d.d);
   }, { capture: true });
   closeBtn.addEventListener('click', close);
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && cur) close(); });
-  addEventListener('resize', () => { if (cur) layoutCard(); });
+  addEventListener('resize', () => { if (cur) { layoutCard(); cur.rest = false; touch(); } });
   return { update, open, get group() { return cur?.d.group; }, get active() { return !!cur; }, get focus() { return cur ? dist() : null; }, get state() { return cur && { t: cur.t, dir: cur.dir }; }, repaint() { if (cur) paintDom(cur.d); } };
 })();
 
@@ -5602,9 +5812,10 @@ const PROJECTS = [
   {"zh": {"t": "北京the tube 酒吧設計", "s": "The Tube 酒吧", "role": "視覺設計", "ty": "酒吧品牌場景／空間概念／整合視覺設計", "b": "以倫敦地鐵為設計核心設計整個酒吧，包涵空間、視覺海報與節日內如", "sec": [["核心理念", "把倫敦地鐵的城市符號變成酒吧的空間語言，串起場域、海報與節慶內容。"], ["原始思考", "酒吧的辨識度不只出現在 LOGO 上，也發生在顧客走進場域、看到活動資訊或再次收到節慶邀請的每個瞬間。倫敦地鐵提供了一套已具公共記憶的視覺秩序：路線、站名、方向與轉乘。我希望把這些語彙轉譯成酒吧的品牌氛圍，讓主題可以延續到不同活動，而不在開幕後迅速耗盡新鮮感。"], ["設計取捨", "我把地鐵元素拆成可組合的視覺部件，而非將單一標誌重複貼滿空間。固定的識別元素負責維持熟悉感，活動標題、日期、節日主題則容許更自由的編排。這樣的系統可以兼顧場地的一致性與夜生活內容更新的速度。"], ["專案分析", "The Tube 以倫敦地鐵作為核心概念，具有直接可辨識的符號與路線文化。專案需要避免停留在表面裝飾，因此將地鐵系統的色彩、標記、站點與旅程聯想重新組織成酒吧空間及宣傳語言。現場氛圍、活動海報與節日視覺共用同一個主題世界。"], ["實作拆解", "概念定義：從地鐵站牌、路線和城市夜生活提取設計元素。\n場景視覺：規劃空間中的圖形、牆面與品牌識別關係。\n內容延展：設計活動海報與節慶主題，讓視覺可隨營運更新。"], ["項目價值", "建立具有鮮明故事世界的夜生活品牌場景，展現從空間概念到高頻宣傳內容的整合設計能力。"]]}, "en": {"t": "The Tube, Beijing", "s": "The Tube", "role": "Visual design", "ty": "Bar brand scene / spatial concept / integrated visuals", "b": "A whole bar designed around the London Underground: space, posters and festive content.", "sec": [["Concept", "Turning the London Underground's city symbols into the bar's spatial language, linking the room, posters and festive content."], ["Original thinking", "A bar's identity lives not only in its logo but in every moment: walking in, seeing an event, receiving the next festive invitation. The Underground offers a visual order already in public memory: lines, station names, directions, interchanges. I wanted to translate that into the bar's atmosphere, so the theme carries through every event instead of wearing thin after opening."], ["Design decisions", "I broke the Underground into combinable parts rather than repeating one sign everywhere. Fixed identity elements keep it familiar; event titles, dates and festive themes are freer. The system holds the venue together while keeping pace with nightlife."], ["Analysis", "The Underground offers instantly recognisable symbols and route culture. To avoid surface decoration, its colours, markings, stations and sense of journey were reorganised into the bar's space and promotion: atmosphere, event posters and festive visuals in one world."], ["Execution", "Concept: elements from station signs, lines and city nightlife.\nScene: graphics, walls and identity in the space.\nContent: event posters and festive themes that renew with operations."], ["Value", "A nightlife brand scene with a vivid story world: from spatial concept to frequent promotional content."]]}},
   {"zh": {"t": "Afterhours｜地球 Online（Self-Initiated）", "s": "Afterhours", "role": "發起人／概念與體驗設計（自發專案）", "ty": "Self-Initiated Series／體驗概念／城市任務／參與式互動", "b": "以「重新發現生活的樂趣」為核心命題，將日常城市轉化為可自由選擇的支線任務。構想包含線上發布任務、自由創作與分享、線下窗口領取紙筆等輕量互動，初期優先探索線上的任務原型。", "sec": [["核心理念", "將日常生活轉譯成可以自願認領的支線任務，讓成年人重新發現探索與創作的樂趣。"], ["原始思考", "我想探索的，是如何讓「玩」重新進入成年人的生活。許多日常行動已經被效率、績效與待辦事項佔據，純粹的好奇反而缺少舞台。若把熟悉城市看成有隱藏支線的世界，路過的熱狗店窗口可以留下謎語，一張紙可以成為創作起點，一段普通的散步也可能發生意料之外的故事。這個項目的核心是讓人重新感受到「原來我也可以這樣玩」。"], ["設計取捨", "我刻意不把連續簽到、等級排名或強制社交設為核心獎勵。參與者可以只做一個小任務、不分享結果，也不需要維持每日習慣。這能維持體驗的自願性，並減少把好奇心再次轉換成任務負擔的風險。初期我傾向先測試低門檻的線上任務，再探索實體窗口放置紙筆、任務卡或謎題的形式。"], ["專案分析", "當生活被效率與既定目標佔據，許多有趣的行動缺少自然發生的入口。Afterhours 從「如果把現實世界設計成一款自由探索的遊戲？」出發，以城市支線任務、手作創作與輕量互動為核心。參與者自行決定是否接受、完成、收藏或分享任務，避免連續打卡與成長 KPI 造成負擔。這是一個自發的體驗概念，仍需透過原型與真實參與驗證。"], ["實作拆解", "體驗命題：定義「重新發現生活的樂趣」，描繪自願參與、不強制社交的使用規則。\n互動機制：設計線上任務發布、日常創作指令，以及自由收藏與回饋的可能流程。\n實體接觸點：構想在城市窗口放置任務、紙筆或謎語，讓行人可以偶然參與。\n最小原型：優先以簡單線上互動或每日任務測試可理解性與參與意願；此項屬後續驗證計畫。"], ["項目價值", "作為 Self-Initiated Series 的開端，此案呈現自主定義問題、體驗規則設計與線上／線下接觸點整合的潛力。現階段為概念與原型方向，尚無已驗證的活躍用戶、留存或商業成效。"]]}, "en": {"t": "Afterhours · Earth Online", "s": "Afterhours", "role": "Initiator / concept and experience design (self-initiated)", "ty": "Self-initiated series / experience concept / city quests / participation", "b": "Rediscovering the joy of everyday life: the city as optional side quests, with online quests, free making and sharing, and paper and pens at street windows; online prototypes first.", "sec": [["Concept", "Everyday life translated into side quests you can freely take on, so adults rediscover the joy of exploring and making."], ["Original thinking", "I want to bring play back into adult life. Much of every day is taken by efficiency, targets and to-do lists, and pure curiosity has no stage. Seen as a world with hidden side quests, a hot-dog stand's window can leave a riddle, a sheet of paper can start something, an ordinary walk can turn into a story. The heart of it is the feeling: oh, I can play like this too."], ["Design decisions", "I deliberately left out streaks, rankings and forced sharing as rewards. People can do one small quest, share nothing, and keep no daily habit, so it stays voluntary and curiosity doesn't become another chore. I lean towards testing low-barrier online quests first, then paper, pens, quest cards or riddles at real windows."], ["Analysis", "When life is taken up by efficiency and set goals, many fun things have no natural way to happen. Afterhours asks: what if the real world were an open game? City side quests, making by hand and light interaction are the core; participants choose to accept, finish, keep or share, with no streaks or growth KPIs. It is a self-initiated concept, still to be tested with prototypes and real players."], ["Execution", "Premise: 'rediscover the joy of life', with voluntary, non-compulsory social rules.\nMechanics: posting quests online, daily making prompts, free keeping and feedback.\nPhysical touchpoints: quests, paper and pens or riddles at city windows, for chance play.\nSmallest prototype: simple online quests first, to test understanding and willingness (planned)."], ["Value", "The start of a self-initiated series: defining a question, designing rules for an experience and joining online and offline touchpoints. For now a concept and prototype direction."]]}},
 ];
-const COURSE_PROJECT = { 3: 4, 4: 36, 5: 35, 6: 6 };   // which project each course on the table stands for (1 and 2 keep their own words)
+const COURSE_PROJECT = { 3: 4, 5: 35, 6: 6 };   // which project each course on the table stands for (1 and 2 keep their own words)
 // the polaroid wall: every other project; the featured ones first, the unbuilt Kunbao Pill system last
-const TUBE_PROJECT = 35;   // (THE TUBE: course 05 on the table, and on the wall its own case page, the-tube/)
+const TUBE_PROJECT = 35;   // (THE TUBE: course 05 on the table, and on the wall too; both open works/tube/)
+function withLang(u) { return u + (u.includes('?') ? '&' : '?') + 'lang=' + LANG; }   // (a work's own site is told the reader's language; THE TUBE has an English edition)
 const WALL_PROJECTS = [TUBE_PROJECT, 34, 1, 31, 10, ...PROJECTS.map((_, i) => i).filter((i) => ![34, 1, 31, 10, 0, ...Object.values(COURSE_PROJECT)].includes(i)), 0];
 const SMALL_WORKS = WALL_PROJECTS.map((k) => [PROJECTS[k].zh.s, PROJECTS[k].en.s, PROJECTS[k].en.s.toUpperCase()]);
 // (a project page or the polaroid wall is up: only the language switch stays in the corner)
@@ -5624,7 +5835,8 @@ const Folio = (() => {
   }
   function forDish(d) {
     const w = WORKS[d.no - 1] || {}, pal = PLATE_PALETTES[(d.no - 1) % PLATE_PALETTES.length].slice(); pal[1] = d.accent || d.card || pal[1];
-    const kicker = [`第 ${d.no} 道 · 作品`, `Course ${String(d.no).padStart(2, '0')} · Project`], P = PROJECTS[COURSE_PROJECT[d.no]];
+    const kicker = [`第 ${courseNo(d.no)} 道 · 作品`, `Course ${String(courseNo(d.no)).padStart(2, '0')} · Project`], P = PROJECTS[COURSE_PROJECT[d.no]];
+    if (w.url) return { kicker, title: w.site || [w.title, w.en], site: w.url };   // (its own site)
     if (P) return { kicker, title: [P.zh.t, P.en.t], intro: [P.zh.b, P.en.b], slides: pages(P, d.no * 10, pal) };
     // (not in the sheet: the course's own words, a plate for each)
     const zh = d.text || [], en = d.textEn || zh;
@@ -5642,6 +5854,7 @@ const Folio = (() => {
     document.getElementById('fo-back').textContent = zh ? '← 返回' : '← Back';
     document.getElementById('fo-kicker').textContent = L(cur.kicker);
     document.getElementById('fo-title').textContent = L(cur.title);
+    if (cur.site) { const x = document.getElementById('fo-ext'); x.href = cur.site; x.textContent = zh ? '新分頁開啟 ↗' : 'Open in a new tab ↗'; return; }
     track.innerHTML = cur.slides.map((s, i) => `<figure class="fo-slide" data-i="${i}"><img src="${s.img}" alt="${esc(L(s.h))}" draggable="false">`
       + `<figcaption class="fo-note ${i % 2 ? 'b' : 'a'}">${esc(L(s.n))}${arrow}</figcaption></figure>`).join('');
     dots.innerHTML = cur.slides.map(() => '<i></i>').join('');
@@ -5658,7 +5871,7 @@ const Folio = (() => {
     if (now || !changed) put(); else { text.classList.add('fade'); fadeT = setTimeout(put, 220); }
   }
   const centreOf = (k) => { const s = track.children[k]; return s ? s.offsetLeft + s.offsetWidth / 2 - track.clientWidth / 2 : 0; };
-  const go = (k, smooth = true) => { if (!cur) return; k = THREE.MathUtils.clamp(k, 0, cur.slides.length - 1); track.scrollTo({ left: centreOf(k), behavior: smooth ? 'smooth' : 'auto' }); setActive(k); };
+  const go = (k, smooth = true) => { if (!cur || cur.site) return; k = THREE.MathUtils.clamp(k, 0, cur.slides.length - 1); track.scrollTo({ left: centreOf(k), behavior: smooth ? 'smooth' : 'auto' }); setActive(k); };
   let raf = 0;
   track.addEventListener('scroll', () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; if (!cur) return;
     let best = 0, bd = Infinity; for (let k = 0; k < track.children.length; k++) { const d = Math.abs(centreOf(k) - track.scrollLeft); if (d < bd) { bd = d; best = k; } }
@@ -5673,11 +5886,21 @@ const Folio = (() => {
   document.getElementById('fo-prev').addEventListener('click', () => go(active - 1));
   document.getElementById('fo-next').addEventListener('click', () => go(active + 1));
   document.getElementById('fo-back').addEventListener('click', () => close());
+  const siteBox = document.getElementById('fo-site');
   function open(p) {
-    cur = p; active = 0; paint(); el.classList.add('on'); el.setAttribute('aria-hidden', 'false'); paged();
+    cur = p; active = 0; el.classList.toggle('site', !!p.site); paint(); el.classList.add('on'); el.setAttribute('aria-hidden', 'false'); paged();
+    if (p.site) {                                        // the work's own site, in a frame; Esc inside it puts it down too
+      siteBox.classList.remove('ready'); siteBox.replaceChildren();
+      const f = document.createElement('iframe'); f.title = L2(p.title); f.src = withLang(p.site);
+      f.addEventListener('load', () => { siteBox.classList.add('ready');
+        try { f.contentWindow.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); }); } catch (e) {} f.focus(); });
+      siteBox.append(f); return;
+    }
     requestAnimationFrame(() => { track.scrollLeft = 0; go(0, false); });
   }
-  function close() { if (!cur) return; cur = null; el.classList.remove('on'); el.setAttribute('aria-hidden', 'true'); paged(); }
+  const L2 = (v) => (LANG === 'zh' ? v[0] : v[1]);
+  function close() { if (!cur) return; const wasSite = !!cur.site; cur = null; el.classList.remove('on'); el.setAttribute('aria-hidden', 'true'); paged();
+    if (wasSite) setTimeout(() => { if (!cur) { siteBox.replaceChildren(); el.classList.remove('site'); } }, 500); }   // (after the fade)
   addEventListener('keydown', (e) => {
     if (!cur) return;
     if (e.key === 'Escape') { e.stopImmediatePropagation(); close(); }
@@ -5686,7 +5909,7 @@ const Folio = (() => {
   langListeners.push(paint);
   return { open, close, forDish, forSmall, get active() { return !!cur; } };
 })();
-/* ---------- a case with a page of its own, opened from the polaroid wall (THE TUBE, the-tube/index.html) ---------- */
+/* ---------- a case with a page of its own, opened from the polaroid wall (THE TUBE, works/tube/index.html) ---------- */
 const Case = (() => {
   const el = document.getElementById('case'), frame = document.getElementById('case-frame'), back = document.getElementById('case-back');
   let on = false;
@@ -5710,8 +5933,8 @@ const Wall = (() => {
   const el = document.getElementById('wall'), stage = document.getElementById('wa-stage'), headEl = document.getElementById('wa-head'), run = document.getElementById('wa-run');
   const N = SMALL_WORKS.length, cards = [];
   let on = false, built = false, ox = 0, oy = 0, vx = 0, vy = 0, raf = 0, drag = null, TW = 1, TH = 1, idle = 0;
-  const cover = (i) => (WALL_PROJECTS[i] === TUBE_PROJECT ? 'the-tube/cover.jpg' : plateArt(503 + i * 7, ARS_OF(i), PLATE_PALETTES[(i * 3) % PLATE_PALETTES.length]));
-  const openWork = (i) => { if (WALL_PROJECTS[i] === TUBE_PROJECT) Case.open(`the-tube/index.html?lang=${LANG}`); else Folio.open(Folio.forSmall(i)); };
+  const cover = (i) => (WALL_PROJECTS[i] === TUBE_PROJECT ? 'works/tube/cover.jpg' : plateArt(503 + i * 7, ARS_OF(i), PLATE_PALETTES[(i * 3) % PLATE_PALETTES.length]));
+  const openWork = (i) => { if (WALL_PROJECTS[i] === TUBE_PROJECT) Case.open(withLang('works/tube/index.html')); else Folio.open(Folio.forSmall(i)); };
   // where each print is pinned on one tile of wall (fractions of it); the tile repeats in every direction
   const spots = (() => { const q = mulberry32(77), out = [];
     for (let i = 0; i < N; i++) { let best = null, bd = -1;
@@ -6010,7 +6233,7 @@ const Cute = (() => {
 /* ---------- the snow globe's name, on hover ---------- */
 (() => { if (!CUTE.globe) return;
   const el = document.getElementById('globe-label'), ray = new THREE.Raycaster(), v = new THREE.Vector3(); let on = false;
-  const show = () => { if (on) return; on = true; const lines = LANG === 'zh' ? ['寶石', '聖誕樹'] : ['Glamorous', 'Gem'];
+  const show = () => { if (on) return; on = true; const lines = LANG === 'zh' ? ['雪景球'] : ['Snow\u00a0Globe'];   // (the dessert, as the menu calls it)
     el.innerHTML = lines.map((ln) => `<span class="ln">${[...ln].map((c) => `<span class="ch">${c}</span>`).join('')}</span>`).join('');
     let k = 0; el.querySelectorAll('.ch').forEach((c) => { c.style.transitionDelay = `${(k++) * 90}ms`; }); el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); };
   const hide = () => { if (!on) return; on = false; el.querySelectorAll('.ch').forEach((c) => { c.style.transitionDelay = '0ms'; }); el.classList.remove('on'); };
@@ -6047,7 +6270,7 @@ const Glints = (() => {
   };
   const topOf = (o) => { o.updateWorldMatrix(true, true); _b.setFromObject(o); o.getWorldPosition(_v); return _b.max.y - _v.y; };
   vessels.forEach((v) => add(v.pivot, 0.24, 0.035, 0.018, () => v.pivot.visible && held !== v));
-  DISH_LABELS.forEach((d) => add(d.group, Math.min(0.22, topOf(d.group)) + 0.01, 0.04));
+  DISH_LABELS.filter((d) => !courseOff(d)).forEach((d) => add(d.group, Math.min(0.22, topOf(d.group)) + 0.01, 0.04));
   FORTUNE.cookies.forEach((c) => add(c.group, 0.016, 0.012, 0.012, () => c.group.visible));
   add(Book.lime, 0.02, 0.01, 0.013);
   add(Book.root, 0.006, 0.05, 0.014);
@@ -7935,7 +8158,7 @@ function leaveIntro() {
   setTimeout(() => { introEl.hidden = true; }, 5200);
 }
 function introReady() {                     // the room is loaded: if the guest already sat down, the blur lifts now
-  introEl.classList.add('ready');
+  LOAD.at(1); introEl.classList.add('ready');
   if (SEAT.clicked) { leaveIntro(); return; }
   SEAT.onClick = leaveIntro;
   const note = document.getElementById('intro-note'); note.dataset.i18n = 'ready'; note.textContent = tr('ready');
