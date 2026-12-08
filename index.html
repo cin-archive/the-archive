@@ -475,18 +475,7 @@ body.intro .lang.ico { opacity: 0; pointer-events: none; }
 .wa-stage.arrive .wx.thread { animation: wa-fade .9s ease-out both; animation-delay: .9s; }
 @keyframes wa-pin { from { opacity: 0; scale: 1.08; } to { opacity: 1; scale: 1; } }
 @keyframes wa-fade { from { opacity: 0; } }
-/* the white butterfly: comes after a while left alone, its shadow on the wall as if under a spotlight */
-.wa-bfly { position: absolute; left: 0; top: 0; z-index: 4; width: 64px; height: 54px; margin: -27px 0 0 -32px; cursor: pointer; opacity: 0; transition: opacity .6s; will-change: transform, filter; }
-.wa-bfly.on { opacity: 1; }
-.wa-bfly svg { width: 100%; height: 100%; overflow: visible; display: block; }
-.wa-bfly .wl, .wa-bfly .wr { transform-box: view-box; transform-origin: 50% 50%; animation: bf-flap .17s ease-in-out infinite alternate; }
-.wa-bfly.rest .wl, .wa-bfly.rest .wr { animation: bf-rest 3.2s ease-in-out infinite; }
-.wa-bfly path { fill: #fff; stroke: rgba(150, 135, 115, 0.45); stroke-width: 0.6; stroke-linejoin: round; }
-.wa-bfly .bd { fill: #fbfaf6; stroke: rgba(120, 105, 88, 0.6); }
-.wa-bfly .an { fill: none; stroke: rgba(120, 105, 88, 0.55); stroke-width: 0.7; stroke-linecap: round; }
-@keyframes bf-flap { from { transform: scaleX(1); } to { transform: scaleX(0.18); } }
-@keyframes bf-rest { 0%, 55%, 100% { transform: scaleX(1); } 66% { transform: scaleX(0.35); } 77% { transform: scaleX(1); } 86% { transform: scaleX(0.55); } }
-@media (prefers-reduced-motion: reduce) { .wa-stage.arrive .wp, .wa-stage.arrive .wx { animation: none; } .wa-bfly .wl, .wa-bfly .wr { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .wa-stage.arrive .wp, .wa-stage.arrive .wx { animation: none; } }
 /* the sketches: cut out and taped up, no frame, no caption; a tap enlarges one */
 .wp.loose { padding: 0; background: none; box-shadow: none; cursor: zoom-in; } .wp.loose p { display: none; }
 .wp.loose img, .wx.cut img { box-shadow: 0 1px 2px rgba(40, 30, 20, 0.12), 0 8px 18px rgba(40, 30, 20, 0.1); }
@@ -6183,7 +6172,7 @@ const Wall = (() => {
       ox = glide.ox + glide.dx * s2; oy = glide.oy + glide.dy * s2; if (e >= 1) glide = null; }
     else if (!drag) { if (Math.abs(vx) + Math.abs(vy) > 0.05) { ox += vx; oy += vy; vx *= 0.94; vy *= 0.94; idle = 0; }
       else if (!EDIT) { idle = Math.min(1, idle + 0.01); ox -= 0.14 * idle; oy -= 0.03 * idle; } }   // (left alone, the wall drifts slowly by)
-    place(); flutter(performance.now());
+    place();
   }
   const zoomEl = document.createElement('div'); zoomEl.className = 'wa-zoom'; zoomEl.innerHTML = '<figure><img alt=""><figcaption></figcaption></figure>'; el.appendChild(zoomEl);
   function zoom(src, el2) { zoomEl.querySelector('img').src = src; zoomEl.querySelector('figcaption').textContent = el2 && el2.dataset.zh ? (LANG === 'zh' ? el2.dataset.zh : el2.dataset.en) : ''; zoomEl.classList.add('on'); }
@@ -6284,43 +6273,8 @@ const Wall = (() => {
       e.style.setProperty('--d', `${(Math.min(1.4, d) * 0.75 + Math.random() * 0.12).toFixed(2)}s`); });
     stage.classList.add('arrive'); setTimeout(() => stage.classList.remove('arrive'), 2600);
   }
-  // the butterfly: after five quiet seconds it flutters in and settles on the nearest spark's words; click it and it leads on to the next
-  const bf = document.createElement('div'); bf.className = 'wa-bfly'; bf.setAttribute('role', 'button');
-  bf.innerHTML = '<svg viewBox="-24 -20 48 40"><g class="wl"><path d="M-1.2,-2 C-6,-15 -19,-19 -21,-11 C-22.5,-5 -15,-1.5 -6,-0.5 C-16,1 -18,9 -12,13 C-7,16 -2.5,8 -1.2,2 Z"/></g><g class="wr"><path d="M1.2,-2 C6,-15 19,-19 21,-11 C22.5,-5 15,-1.5 6,-0.5 C16,1 18,9 12,13 C7,16 2.5,8 1.2,2 Z"/></g><path class="bd" d="M0,-6 C1.3,-6 1.3,-1 1,4 C0.8,9 0.4,12 0,12 C-0.4,12 -0.8,9 -1,4 C-1.3,-1 -1.3,-6 0,-6 Z"/><path class="an" d="M-0.4,-6 C-1.5,-10 -3,-12 -4.5,-13 M0.4,-6 C1.5,-10 3,-12 4.5,-13"/></svg>';
-  stage.appendChild(bf);
-  let quiet = performance.now(), fl = null;   // fl: { k, gx, gy (where it settles, in the group's units), from [x,y] screen, t0, dur, alt }
-  const wordsOf = (k) => extras.find((x) => x.parent === k && x.g.t === 'words');
-  const spotOf = (k) => { const w = wordsOf(k); return w ? [w.g.x + 0.62, w.g.y - 0.3] : [0.5, -0.3]; };   // (by the top corner of the words)
-  const screenOf = (k, gx, gy) => [k.x + gx * k.w, k.y + gy * k.w];
-  function flyTo(k, from) { const [gx, gy] = spotOf(k); fl = { k, gx, gy, from, t0: performance.now(), dur: 0, alt: 1 };
-    const [tx, ty] = screenOf(k, gx, gy); fl.dur = Math.min(5200, 1600 + Math.hypot(tx - from[0], ty - from[1]) * 2.4); bf.classList.remove('rest'); bf.classList.add('on'); }
-  function shoo() { quiet = performance.now(); if (!fl || fl.away) return; const [x, y] = fl.pos || [0, 0]; fl = { away: true, from: [x, y], to: [x + (x < stage.clientWidth / 2 ? -1 : 1) * 500, y - 420], t0: performance.now(), dur: 1300 }; bf.classList.remove('rest'); bf.classList.remove('on'); }
-  function nearest() { const W = stage.clientWidth, H = stage.clientHeight; let best = null, bd = 1e9;
-    cards.forEach((k) => { if (!k.ring && !k.off) return; const [sx, sy] = screenOf(k, ...spotOf(k)); if (sx < 40 || sx > W - 40 || sy < 40 || sy > H - 40) return; const d = Math.hypot(sx - W / 2, sy - H / 2); if (d < bd) { bd = d; best = k; } });
-    return best; }
-  function flutter(now) {
-    if (EDIT || !loaded || zoomEl.classList.contains('on')) { quiet = now; return; }
-    const W = stage.clientWidth, H = stage.clientHeight;
-    if (!fl) { if (now - quiet < 5000) return; const k = nearest(); if (!k) { quiet = now; return; } const side = Math.random() < 0.5; flyTo(k, [side ? -40 : W + 40, H * (0.15 + Math.random() * 0.5)]); return; }
-    let x, y, alt;
-    if (fl.away) { const e = Math.min(1, (now - fl.t0) / fl.dur); x = fl.from[0] + (fl.to[0] - fl.from[0]) * e * e; y = fl.from[1] + (fl.to[1] - fl.from[1]) * e + Math.sin(e * 9) * 14; alt = 1; if (e >= 1) { fl = null; return; } }
-    else { const e = Math.min(1, (now - fl.t0) / fl.dur), s2 = 1 - (1 - e) ** 2.2, [tx, ty] = screenOf(fl.k, fl.gx, fl.gy), [fx, fy] = fl.from;
-      const lift = Math.sin(e * Math.PI) * Math.min(220, Math.hypot(tx - fx, ty - fy) * 0.3);   // (a lazy arc, wavering on the way)
-      x = fx + (tx - fx) * s2 + Math.sin(e * 13 + 1) * 26 * (1 - e); y = fy + (ty - fy) * s2 - lift + Math.sin(e * 21) * 12 * (1 - e);
-      alt = e < 0.78 ? 1 : 1 - (e - 0.78) / 0.22; if (e >= 1 && !bf.classList.contains('rest')) bf.classList.add('rest');
-      if (e >= 1 && (x < -60 || x > W + 60 || y < -60 || y > H + 60)) { fl = null; bf.classList.remove('on', 'rest'); quiet = now; return; } }   // (drifted off with the wall: come again later)
-    const p0 = fl.pos || [x, y], ang = alt > 0.05 ? Math.max(-35, Math.min(35, (x - p0[0]) * 2.2)) : -12; fl.pos = [x, y];
-    const lift = alt * 26;   // (higher off the wall: its shadow falls further away and softer)
-    bf.style.transform = `translate3d(${x.toFixed(1)}px, ${(y - alt * 10).toFixed(1)}px, 0) rotate(${ang.toFixed(1)}deg) scale(${(1 + alt * 0.12).toFixed(3)})`;
-    bf.style.filter = `drop-shadow(${(4 + lift * 0.55).toFixed(1)}px ${(6 + lift).toFixed(1)}px ${(1.5 + alt * 5).toFixed(1)}px rgba(40, 28, 18, ${(0.34 - alt * 0.16).toFixed(2)}))`;
-  }
-  bf.addEventListener('pointerdown', (e) => { e.stopPropagation(); });
-  bf.addEventListener('click', (e) => { e.stopPropagation(); if (!fl || fl.away) return; const i = cards.indexOf(fl.k), order = cards.map((k, j) => j).filter((j) => cards[j].ring || cards[j].off);
-    const nx = order[(order.indexOf(i) + 1) % order.length]; goTo(nx); quiet = performance.now(); const from = fl.pos; setTimeout(() => flyTo(cards[nx], from), 80); });
-  ['pointerdown', 'wheel', 'keydown'].forEach((t) => (t === 'keydown' ? addEventListener : stage.addEventListener.bind(stage))(t, (e) => { if (on && !(e.target && e.target.closest && e.target.closest('.wa-bfly'))) shoo(); }, { passive: true }));
-  stage.addEventListener('pointermove', (e) => { if (!fl) quiet = performance.now(); }, { passive: true });   // (only waits while someone is moving about; once it has landed, hovering will not scare it)
-  function open() { if (!built) build(); on = true; if (!loaded) headEl.classList.remove('gone'); paint(); el.classList.add('on'); el.setAttribute('aria-hidden', 'false'); paged(); quiet = performance.now();
-    requestAnimationFrame(() => { size(); place(); load().then(() => { quiet = performance.now(); }); if (!raf) raf = requestAnimationFrame(tick); lives.forEach((L) => { if (L.vis) livePlay(L); }); }); }
+  function open() { if (!built) build(); on = true; if (!loaded) headEl.classList.remove('gone'); paint(); el.classList.add('on'); el.setAttribute('aria-hidden', 'false'); paged();
+    requestAnimationFrame(() => { size(); place(); load(); if (!raf) raf = requestAnimationFrame(tick); lives.forEach((L) => { if (L.vis) livePlay(L); }); }); }
   function close() { on = false; lives.forEach(liveStop); el.classList.remove('on'); el.setAttribute('aria-hidden', 'true'); paged(); }
   document.getElementById('wa-back').addEventListener('click', close);
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && on && !Folio.active && !Case.active) close(); });
