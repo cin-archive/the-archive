@@ -441,39 +441,32 @@ body.intro .lang.ico { opacity: 0; pointer-events: none; }
 /* a brand's group on the wall: more prints, stickers, colour chips and notes in hand pinned around its cover */
 .wx { position: absolute; left: 0; top: 0; will-change: transform; }
 .wx.pol { padding: 6px 6px 0; background: #fdfcf9; box-shadow: 0 1px 2px rgba(40, 30, 20, 0.1), 0 8px 20px rgba(40, 30, 20, 0.1); cursor: pointer; }
-.wx.pol::before { content: ""; position: absolute; left: 50%; top: -8px; width: 42%; height: 16px; transform: translateX(-50%) rotate(var(--tape, 2deg)); background: rgba(226, 214, 186, 0.72); }
+.wp.pinned::before, .wx.pol::before { display: none; }
+.wx.pol::after { content: ""; position: absolute; left: 50%; top: -8px; width: 42%; height: 16px; transform: translateX(-50%) rotate(var(--tape, 2deg)); background: rgba(226, 214, 186, 0.72); }
 .wx.pol p { margin: 0; padding: 6px 2px 8px; display: flex; justify-content: space-between; align-items: baseline; gap: 6px; font: 400 13px/1.15 "Archive Hand", "Caveat", cursive; color: #4a4036; }
 .wx.pol.narrow p small { display: none; }
 .wx.pol p small { font: 500 7px/1 "Bodoni Moda", serif; letter-spacing: 0.16em; color: #9a8d7c; white-space: nowrap; }
 .wx img, .wx svg { display: block; width: 100%; height: auto; pointer-events: none; -webkit-user-drag: none; }
 .wx.stk { cursor: pointer; } .wx.stk img { filter: drop-shadow(0 3px 4px rgba(40, 30, 20, 0.08)); }
 .wx.pol:hover, .wx.stk:hover { z-index: 2; }
-.wx.label { z-index: 1; cursor: pointer; padding: 12px 18px 11px; background: #fdfcf9; text-align: center; box-shadow: 0 1px 2px rgba(40, 30, 20, 0.1), 0 8px 18px rgba(40, 30, 20, 0.1); white-space: nowrap; }
-.wx.label::before { content: ""; position: absolute; left: 50%; top: -5px; width: 11px; height: 11px; margin-left: -5.5px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #e0705a, #a8361f 70%); box-shadow: 0 2px 3px rgba(60, 20, 10, 0.3); }
-.wx.label b { display: block; font: 400 21px/1.1 "Bodoni Moda", Didot, serif; letter-spacing: 0.04em; color: #2a241d; }
-.wx.label i { display: block; margin-top: 4px; font: 400 14px/1.2 "Archive Hand", "Caveat", cursive; font-style: normal; color: #b5452f; }
-.wx.thread { pointer-events: none; overflow: visible; }
-.wx.thread path { fill: none; stroke: #b5452f; stroke-width: 1.3px; vector-effect: non-scaling-stroke; opacity: 0.75; }
-/* the wall's butterfly: the room's crystal brimstone, here in two dimensions; it rests on a name card, and when the
-   screen is empty it flies to the edge nearest the next group and waits to be followed */
-.wa-fly { position: absolute; left: 0; top: 0; z-index: 4; width: 58px; height: 50px; margin: -25px 0 0 -29px; cursor: pointer; will-change: transform; filter: drop-shadow(0 6px 6px rgba(40, 30, 20, 0.18)); touch-action: none; }
-.wa-fly svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.wa-fly .wl, .wa-fly .wr { transform-box: view-box; transform-origin: 23px 20px; animation: waFlap var(--flap, 1.6s) ease-in-out infinite; }
-.wa-fly .wr { animation-name: waFlapR; }
-@keyframes waFlap { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.28); } }
-@keyframes waFlapR { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.28); } }
-.wa-flyhint { position: absolute; left: 0; top: 0; z-index: 4; white-space: nowrap; font: 400 16px/1.2 "Archive Hand", "Caveat", cursive; color: #b5452f; opacity: 0; transition: opacity .4s; pointer-events: none; text-shadow: 0 0 6px #f4f0e8, 0 0 2px #f4f0e8; }
-.wa-flyhint.on { opacity: 1; }
-.wa-br.go { cursor: pointer; } .wa-br.go img { opacity: 0.9; }
+.wx.words { z-index: 1; cursor: pointer; text-align: center; padding: 0 calc(var(--u) * 0.06); }
+.wx.words small { display: block; font: 500 calc(var(--u) * 0.042)/1.4 "Bodoni Moda", "Noto Serif TC", serif; letter-spacing: 0.24em; color: #9a8d7c; }
+.wx.words h3 { margin: calc(var(--u) * 0.03) 0 0; font: 500 calc(var(--u) * 0.11)/1.18 "Noto Serif TC", "Bodoni Moda", serif; letter-spacing: 0.03em; color: #2a241d; text-wrap: balance; }
+.wx.words p { margin: calc(var(--u) * 0.05) auto 0; max-width: 92%; font: 400 calc(var(--u) * 0.056)/1.6 "Noto Serif TC", serif; color: #5e5246; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.wx.words em { display: inline-block; margin-top: calc(var(--u) * 0.04); font: 400 calc(var(--u) * 0.068)/1 "Archive Hand", "Caveat", cursive; font-style: normal; color: #b5452f; }
+.wx.words:hover em { text-decoration: underline; text-underline-offset: 4px; }
+.wx.thread { pointer-events: none; overflow: visible; z-index: 2; }
+.wx.thread path { fill: none; stroke: #b33a2a; stroke-width: 1.2px; vector-effect: non-scaling-stroke; opacity: 0.85; }
+.wx.thread .pin { fill: #c2412c; stroke: rgba(80, 20, 10, 0.35); stroke-width: 0.6px; vector-effect: non-scaling-stroke; }
+.wx.thread .glint { fill: rgba(255, 255, 255, 0.7); }
 .wa-head { transition: opacity .6s; } .wa-head.gone { opacity: 0; }
-@media (max-width: 700px) { .wx.label { padding: 8px 12px 7px; } .wx.label b { font-size: 13px; } .wx.label i { font-size: 11px; } }
-.wx.note { pointer-events: none; white-space: normal; font: 400 17px/1.25 "Archive Hand", "Caveat", cursive; color: #b5452f; z-index: 1; width: max-content; max-width: 220px; }
+.wx.note { pointer-events: none; z-index: 1; width: max-content; max-width: calc(var(--u) * 0.8); padding: calc(var(--u) * 0.022) calc(var(--u) * 0.05) calc(var(--u) * 0.026); background: #fffdf8; box-shadow: 0 1px 2px rgba(40, 30, 20, 0.12), 0 4px 10px rgba(40, 30, 20, 0.08); font: 400 calc(var(--u) * 0.07)/1.3 "Archive Hand", "Caveat", cursive; color: #3a322a; clip-path: polygon(0 3%, 6% 0, 14% 4%, 25% 1%, 37% 3%, 50% 0, 63% 3%, 76% 1%, 88% 4%, 100% 1%, 99% 96%, 90% 100%, 78% 97%, 64% 100%, 50% 97%, 36% 100%, 22% 96%, 10% 100%, 0 97%); }
 .wx.live .ph { background: #f6f2ea; position: relative; }
 .wx.live .ph svg .ln { fill: none; stroke: #1b1b1b; stroke-width: 7.11; stroke-linecap: round; stroke-linejoin: round; }
 .wx.live .ph svg .dot { fill: #f5dd4e; transform-origin: center; transform-box: fill-box; }
 .wx.live .badge { position: absolute; right: 6px; top: 6px; display: flex; align-items: center; gap: 4px; padding: 3px 6px; border-radius: 9px; background: #b5452f; color: #fff; font: 600 7px/1 system-ui, sans-serif; letter-spacing: 0.08em; }
 .wx.live .badge::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: #fff; }
-@media (max-width: 700px) { .wx.note { font-size: 11.5px; max-width: 140px; } .wx.pol p { font-size: 11px; } .wx.pol p small { display: none; } }
+@media (max-width: 700px) { .wx.pol p { font-size: 11px; } .wx.pol p small { display: none; } }
 .wp .in { transition: transform .35s; } .wp:hover { z-index: 2; box-shadow: 0 2px 4px rgba(40, 30, 20, 0.12), 0 18px 36px rgba(40, 30, 20, 0.16); }
 .wa-back { position: absolute; z-index: 3; top: calc(16px + env(safe-area-inset-top, 0px)); right: calc(76px + env(safe-area-inset-right, 0px)); }
 .wa-ticker { position: absolute; left: 0; right: 0; bottom: 0; height: var(--tick); border-top: 1px solid rgba(42, 36, 29, 0.12); overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 0.5em; font-size: clamp(19px, 2.4vw, 31px); background: #f4f0e8; padding: 14px 0 env(safe-area-inset-bottom, 0px); }
@@ -5985,18 +5978,19 @@ const BRANDS = [['01', 'Uncharted Dynamics', 700, 178], ['02', 'HOGENE', 161, 18
    pol: another print (cap, FIG letter); stk: a sticker or chips, no frame; note: a line in hand; live: the one-line
    logomark drawing itself whenever it comes into view (THE ESKY head). Clicking any of them opens the brand. */
 const ESKY_LINE = 'M158.64,3.57c46.96-1.17,100.87,48.82,104.01,66.13,1.9,10.46.53,22.29-6.89,29.9-7.42,7.61-21.93,8.3-27.82-.56-5.87-8.84.66-22.17,10.86-25.12,10.2-2.95,21.46,2.73,27.57,11.4,11.69,16.59,6.02,39.71-9.33,51.9-18.12,14.39-47.63,9.75-63.09-6.51-11.26-11.84-15.81-29.66-11.6-45.45,8.6-32.28,47.8-39.84,75.3-27.74,37.08,16.32,49.89,60.2,53.69,97.11,6.84,66.53-32.13,127.91-93.28,154.04-25.63,10.95-58.09,10.65-78.66-8.14-3.61-3.29-6.83-7.11-11.06-9.56-4.23-2.45-9.93-3.22-13.81-.25-2.73,2.09-3.99,5.54-4.85,8.86-3.19,12.3-2.65,25.54,1.55,37.54,1.25,3.58,3.26,7.45,6.92,8.45,3.41.93,6.89-1.01,9.79-3.02,23.57-16.29,40.57-42.55,67.47-52.41,3.49-1.28,7.48-2.23,10.83-.61,2.75,1.33,4.47,4.11,5.84,6.84,4.64,9.28,6.97,19.71,6.71,30.09-.06,2.22-.25,4.53-1.34,6.47-3.19,5.68-11.84,5.01-17.4,1.6-8.52-5.24-13.84-14.55-22.14-20.13-15.26-10.26-35.5-5.42-53.89-5.45-40.35-.08-77.47-26.62-98.31-61.17C3.9,211.66-2.22,166.46,9.18,125.85c7.59-27.03,22.89-52.14,44.72-69.8,21.82-17.66,50.27-27.48,78.25-25.14,12.29,1.03,25.93,5.59,30.9,16.88,2.94,6.69,2.17,14.39.7,21.54-4.06,19.79-13.15,38.53-26.17,53.97-8.89,10.55-19.88,19.73-32.91,24.27-13.03,4.54-28.28,3.91-39.74-3.76-13.75-9.2-19.9-27.58-16.45-43.76,3.46-16.18,15.47-29.8,30.22-37.31,9.41-4.79,20.36-7.33,30.65-4.92,10.29,2.41,19.58,10.47,21.47,20.86,1.89,10.39-5.28,22.17-15.76,23.55-10.47,1.38-20.89-10.23-16.99-20.04,2.91-7.32,11.98-10.82,19.69-9.23,7.71,1.59,14.05,7.2,18.65,13.59,10.76,14.93,13.47,35.76,5.37,52.29s-27.37,27.31-45.48,24.03c17.6-1.11,35.55,6.43,47.07,19.79,11.52,13.36,16.35,32.22,12.66,49.47-2.02,9.44-6.54,18.45-13.48,25.16-10.2,9.86-24.91,14.08-39.09,13.85-18.77-.3-37.69-8.31-49.47-22.93-11.78-14.62-15.44-35.91-7.48-52.91-9.43,2.66-12.88,16.84-5.73,23.53,4.56,4.27,11.57,4.99,17.63,3.45,6.06-1.54,11.42-4.99,16.72-8.29,16.97-10.56,37.71-20.33,56.22-12.78,14.62,5.97,23.07,20.91,31.54,34.24,36.33,57.15,135.71,28.29,114.33-43.94,2.41,2.11-2.04,17.61-3.01,20.44-3.3,9.71-23.64,12.67-33.69,8.47-5.04-2.11-9.04-3.5-12.9-7.37-12.24-12.26-36.5-25.65-51.67-10.16';
-const WALL_GROUPS = {   // (laid out around the name card in units of the cover card's width; cw: the cover's own width, a: the side a note starts from)
-  mobios: {"sub": ["跆拳道社團品牌", "taekwondo club brand"], "cover": [0, -0.609], "cw": 1, "bb": [0.165, -0.035, 4.29, 1.847], "ext": 2.31, "items": [{"t": "stk", "x": -0.85, "y": 0.55, "w": 0.9, "r": 3.1, "src": "works/wall/mobios/logo_lockup.webp"}, {"t": "stk", "x": -0.8, "y": -0.6, "w": 0.42, "r": 0.9, "src": "works/wall/mobios/symbol.webp"}, {"t": "note", "x": -1.04, "y": -0.66, "a": "r", "r": 0.3, "text": ["← 一條帶子，沒有正反面", "← one band, no inside or outside"]}, {"t": "pol", "x": 0.9, "y": 0.0, "w": 0.62, "r": 1.2, "src": "works/wall/mobios/belt.jpg", "cap": ["黑帶，不是終點", "black belt isn't the end"]}, {"t": "pol", "x": 0.65, "y": 0.6, "w": 0.5, "r": -1.5, "src": "works/wall/mobios/judoka_throw.jpg", "cap": ["摔，也是一種循環", "a throw is a loop too"]}, {"t": "pol", "x": -0.8, "y": 0.0, "w": 0.44, "r": -3.0, "src": "works/wall/mobios/cap_man.jpg", "cap": ["週邊・帽子", "merch · cap"]}, {"t": "pol", "x": 0.0, "y": 0.55, "w": 0.62, "r": -0.2, "src": "works/wall/mobios/bag_red.jpg", "cap": ["週邊・道具包", "merch · kit bag"]}, {"t": "stk", "x": 0.7, "y": -0.75, "w": 0.26, "r": -5.0, "src": "works/wall/mobios/patch.webp"}, {"t": "note", "x": 0.86, "y": -0.792, "a": "l", "r": 1.6, "text": ["繡在包上的那個", "the one stitched on the bag"]}, {"t": "stk", "x": 0.95, "y": -0.45, "w": 0.78, "r": -4.2, "src": "works/wall/mobios/chips.webp"}, {"t": "note", "x": 1.37, "y": -0.499, "a": "l", "r": 1.0, "text": ["顏色＝帶色，白帶一路到紅帶", "colours = belt ranks, white to red"]}]},
-  esky: {"sub": ["男裝時尚品牌", "menswear fashion brand"], "cover": [0, -0.658], "cw": 0.969, "bb": [0.08, 0.192, 2.36, 2.496], "ext": 1.44, "items": [{"t": "live", "x": 0.0, "y": 0.55, "w": 0.5, "r": -1.2, "cap": ["一筆畫完", "in one line"]}, {"t": "note", "x": 0.28, "y": 0.42, "a": "l", "r": -1.6, "text": ["筆不離紙：從頭頂起筆，收在鬍子", "never lifted the pen: crown to moustache"]}, {"t": "stk", "x": -0.6, "y": 0.4, "w": 0.5, "r": -2.2, "src": "works/wall/esky/tag.webp"}, {"t": "pol", "x": 0.95, "y": -0.05, "w": 0.62, "r": 0.6, "src": "works/wall/esky/opening.jpg", "cap": ["片頭・#KNOCKKNOCK", "title · #KNOCKKNOCK"]}, {"t": "stk", "x": -0.85, "y": -0.1, "w": 0.5, "r": 2.2, "src": "works/wall/esky/chips.webp"}, {"t": "stk", "x": -0.68, "y": 1.11, "w": 0.29, "r": -1.5, "src": "works/wall/esky/face-5.webp", "nt": 1}, {"t": "stk", "x": -0.34, "y": 1.16, "w": 0.29, "r": -2.3, "src": "works/wall/esky/face-1.webp", "nt": 1}, {"t": "stk", "x": 0.0, "y": 1.11, "w": 0.29, "r": 0.8, "src": "works/wall/esky/face-3.webp"}, {"t": "note", "x": 0.0, "y": 1.39, "a": "c", "r": 1, "text": ["會眨眼的那幾位，等一下", "they blink, give them a second"]}, {"t": "stk", "x": 0.34, "y": 1.16, "w": 0.29, "r": 1.6, "src": "works/wall/esky/face-4.webp", "nt": 1}, {"t": "stk", "x": 0.68, "y": 1.11, "w": 0.29, "r": -3.8, "src": "works/wall/esky/face-2.webp", "nt": 1}]},
-  mini: {"sub": ["節慶快閃・平面", "holiday pop-up · print"], "cover": [0, -0.673], "cw": 0.924, "bb": [-0.334, 0.025, 3.388, 2.222], "ext": 2.03, "items": [{"t": "pol", "x": 0.0, "y": 0.7, "w": 0.44, "r": 3.3, "src": "works/wall/mini/kv.jpg", "cap": ["主視覺・黃色", "key visual"]}, {"t": "note", "x": 0.25, "y": 0.525, "a": "l", "r": 2.0, "text": ["郵筒前的梯子，寄給新年", "a ladder up the post box"]}, {"t": "pol", "x": -0.6, "y": 0.55, "w": 0.62, "r": 2.1, "src": "works/wall/mini/bowie-1.jpg", "cap": ["Reflect Yourself", "Reflect Yourself"]}, {"t": "pol", "x": 1.05, "y": 0.0, "w": 0.62, "r": 3.8, "src": "works/wall/mini/bowie-2.jpg", "cap": ["同一台車，另一種語氣", "same car, another voice"]}, {"t": "stk", "x": -0.95, "y": -0.05, "w": 0.42, "r": -4.0, "src": "works/wall/mini/stamp.webp"}, {"t": "note", "x": -1.19, "y": -0.134, "a": "r", "r": -0.6, "text": ["做成一張郵票 →", "made into a stamp →"]}]},
-  tcm: {"sub": ["IP・小程序・節氣海報", "IP · mini program · posters"], "cover": [0, -0.85], "cw": 0.593, "bb": [0.235, -0.086, 3.11, 2.71], "ext": 1.79, "items": [{"t": "pol", "x": 0.0, "y": 0.75, "w": 0.44, "r": -3.6, "src": "works/wall/tcm/home.jpg", "cap": ["小程序・首頁", "mini program · home"]}, {"t": "note", "x": 0.25, "y": 0.542, "a": "l", "r": -1.5, "text": ["IP 小郎中在每一頁", "the little doctor on every page"]}, {"t": "pol", "x": -0.5, "y": 0.75, "w": 0.44, "r": 3.6, "src": "works/wall/tcm/ai.jpg", "cap": ["AI 問診", "AI consult"]}, {"t": "pol", "x": -0.6, "y": -0.75, "w": 0.44, "r": 1.5, "src": "works/wall/tcm/shop.jpg", "cap": ["積分商城", "points shop"]}, {"t": "pol", "x": 0.6, "y": -0.7, "w": 0.44, "r": -3.8, "src": "works/wall/tcm/hanlu.jpg", "cap": ["寒露", "Cold Dew"]}, {"t": "note", "x": 0.85, "y": -0.875, "a": "l", "r": 1.3, "text": ["節氣海報，一節一張", "a poster for each solar term"]}, {"t": "pol", "x": -1.0, "y": 0.7, "w": 0.44, "r": -0.2, "src": "works/wall/tcm/chongyang.jpg", "cap": ["重陽", "Double Ninth"]}, {"t": "pol", "x": -1.1, "y": -0.7, "w": 0.44, "r": -2.1, "src": "works/wall/tcm/xiaohan.jpg", "cap": ["小寒", "Minor Cold"]}, {"t": "pol", "x": 1.45, "y": -0.1, "w": 0.44, "r": -0.5, "src": "works/wall/tcm/herb.jpg", "cap": ["小區裡的毒草藥", "poison herbs next door"]}]},
-  mountree: {"sub": ["雜誌封面・開幕邀請", "magazine covers · invitations"], "cover": [0, -0.797], "cw": 0.665, "bb": [0.485, -0.184, 3.31, 2.3], "ext": 2.14, "items": [{"t": "pol", "x": 0.0, "y": 0.6, "w": 0.44, "r": 2.5, "src": "works/wall/mountree/c2.jpg", "cap": ["封面・備選二", "cover, option two"]}, {"t": "note", "x": 0.25, "y": 0.454, "a": "l", "r": -2.1, "text": ["同一本雜誌，三個方向", "one magazine, three ways in"]}, {"t": "pol", "x": -0.5, "y": 0.6, "w": 0.44, "r": 0.8, "src": "works/wall/mountree/c3.jpg", "cap": ["封面・備選三", "cover, option three"]}, {"t": "pol", "x": 0.95, "y": -0.1, "w": 0.44, "r": 3.2, "src": "works/wall/mountree/inv.jpg", "cap": ["開幕邀請函", "opening invitation"]}, {"t": "note", "x": 1.2, "y": -0.24, "a": "l", "r": 1.1, "text": ["白手套，從鏡子裡遞出來", "a white glove, out of the mirror"]}, {"t": "pol", "x": -0.95, "y": -0.2, "w": 0.44, "r": -2.8, "src": "works/wall/mountree/inv2.jpg", "cap": ["邀請函・長廊", "invitation, the corridor"]}]},
-  yili: {"sub": ["乳品推廣物料", "dairy trade promotion"], "cover": [0, -0.638], "cw": 1, "bb": [0.078, -0.025, 4.135, 1.982], "ext": 2.15, "items": [{"t": "pol", "x": 0.0, "y": 0.6, "w": 0.44, "r": -4.1, "src": "works/wall/yili/front.jpg", "cap": ["DM 正面", "flyer, front"]}, {"t": "pol", "x": -0.8, "y": 0.0, "w": 0.44, "r": -4.8, "src": "works/wall/yili/back.jpg", "cap": ["DM 背面", "flyer, back"]}, {"t": "note", "x": -1.05, "y": -0.146, "a": "r", "r": -1.0, "text": ["掃碼談合作，牛在草地上", "scan to talk business; cows on the grass"]}, {"t": "stk", "x": 0.9, "y": -0.05, "w": 0.55, "r": 3.7, "src": "works/wall/yili/drinks.webp"}, {"t": "note", "x": 1.205, "y": -0.123, "a": "l", "r": 1.9, "text": ["現製飲品的手舉牌", "a hand-held sign for fresh drinks"]}, {"t": "pol", "x": 0.6, "y": 0.4, "w": 0.62, "r": -2.0, "src": "works/wall/yili/menu.jpg", "cap": ["價目橫幅", "price banner"]}]},
-  oldtower: {"sub": ["三里屯太古里聯名下午茶", "afternoon tea at Taikoo Li"], "cover": [0, -0.843], "cw": 0.602, "bb": [0.485, -0.231, 3.21, 2.389], "ext": 2.09, "items": [{"t": "pol", "x": -0.9, "y": 0.0, "w": 0.44, "r": 3.3, "src": "works/wall/oldtower/menu.jpg", "cap": ["VIP Lounge 菜單", "VIP lounge menu"]}, {"t": "pol", "x": 0.9, "y": -0.2, "w": 0.44, "r": 0.6, "src": "works/wall/oldtower/sketch.webp", "cap": ["空間線稿・會動", "the room, drawn"]}, {"t": "note", "x": 1.15, "y": -0.34, "a": "l", "r": 3.0, "text": ["線稿一筆筆畫出長廊", "the corridor draws itself"]}, {"t": "pol", "x": -0.6, "y": 0.7, "w": 0.5, "r": 4.4, "src": "works/wall/oldtower/q4.jpg", "cap": ["問答卡 Q4", "quiz card Q4"]}, {"t": "pol", "x": 0.6, "y": 0.55, "w": 0.5, "r": 3.3, "src": "works/wall/oldtower/q5.jpg", "cap": ["問答卡 Q5", "quiz card Q5"]}, {"t": "note", "x": 0.88, "y": 0.423, "a": "l", "r": -2.7, "text": ["答題換下午茶", "answer for afternoon tea"]}, {"t": "pol", "x": 0.0, "y": 0.6, "w": 0.5, "r": -3.0, "src": "works/wall/oldtower/quote.jpg", "cap": ["投資人的一句話", "a word from the investor"]}]},
-  illu: {"sub": ["徽章・手繪・線稿", "badges · drawing · line work"], "cover": [0, -0.931], "cw": 0.56, "bb": [-0.285, -0.265, 3.07, 2.673], "ext": 1.82, "items": [{"t": "stk", "x": -0.6, "y": 0.45, "w": 0.5, "r": 4.3, "src": "works/wall/illu/b-ginseng.webp"}, {"t": "note", "x": -0.88, "y": 0.376, "a": "r", "r": 0.2, "text": ["滋補家的徽章，一套五枚", "badges for JD Tonics, five of them"]}, {"t": "stk", "x": -0.95, "y": 0.0, "w": 0.46, "r": -1.1, "src": "works/wall/illu/b-dates.webp", "nt": 1}, {"t": "stk", "x": 1.1, "y": -0.45, "w": 0.3, "r": -4.5, "src": "works/wall/illu/b-huatuo.webp", "nt": 1}, {"t": "stk", "x": 0.95, "y": 0.05, "w": 0.42, "r": 4.9, "src": "works/wall/illu/b-hand.webp", "nt": 1}, {"t": "stk", "x": 0.5, "y": 0.85, "w": 0.3, "r": -0.8, "src": "works/wall/illu/b-leopard.webp", "nt": 1}, {"t": "pol", "x": 0.6, "y": -0.5, "w": 0.5, "r": 2.8, "src": "works/wall/illu/star.jpg", "cap": ["星星，放煙火", "a star, letting off fireworks"]}, {"t": "pol", "x": 0.0, "y": 0.55, "w": 0.5, "r": 1.0, "src": "works/wall/illu/wreath.jpg", "cap": ["花環", "a wreath"]}, {"t": "note", "x": 0.28, "y": 0.419, "a": "l", "r": -0.9, "text": ["一朵一朵畫的", "drawn flower by flower"]}, {"t": "pol", "x": -0.65, "y": -0.5, "w": 0.62, "r": 2.3, "src": "works/wall/illu/lines.jpg", "cap": ["線稿・致敬米開朗基羅", "line drawing, after Michelangelo"]}]},
-  posters: {"sub": ["活動與科普", "events and explainers"], "cover": [0, -0.85], "cw": 0.593, "bb": [0.0, -0.193, 3.98, 2.496], "ext": 1.99, "items": [{"t": "pol", "x": -0.8, "y": 0.0, "w": 0.44, "r": -1.4, "src": "works/wall/posters/satine.jpg", "cap": ["金典 × 美團・大雪", "SATINE × Meituan"]}, {"t": "note", "x": -1.05, "y": -0.174, "a": "r", "r": 0.5, "text": ["奶香溫潤，窗外下雪", "warm milk, snow outside"]}, {"t": "pol", "x": 0.0, "y": 0.65, "w": 0.44, "r": 4.3, "src": "works/wall/posters/police.jpg", "cap": ["骨科迎來大團建", "sports injury, POLICE"]}, {"t": "pol", "x": 0.8, "y": 0.0, "w": 0.44, "r": -3.1, "src": "works/wall/posters/mosquito.jpg", "cap": ["防蚊四步走", "four steps against mosquitoes"]}, {"t": "note", "x": 1.05, "y": -0.166, "a": "l", "r": 1.9, "text": ["科普長圖：一路往下讀", "long reads: scroll on down"]}]},
-  anchor: {"sub": ["酒吧活動海報", "bar event posters"], "cover": [0, -0.85], "cw": 0.593, "bb": [-0.755, -0.502, 2.47, 1.878], "ext": 1.99, "items": [{"t": "pol", "x": -0.8, "y": 0.0, "w": 0.44, "r": 0.1, "src": "works/wall/anchor/xmas.jpg", "cap": ["2017 聖誕禮物交換", "Christmas gift swap, 2017"]}, {"t": "note", "x": -1.05, "y": -0.175, "a": "r", "r": 1.9, "text": ["一人帶一件，換一件回家", "bring one, take one home"]}]},
-  weiyi: {"sub": ["新年活動", "new-year campaign"], "cover": [0, -0.784], "cw": 0.685, "bb": [-0.742, -0.433, 2.396, 1.751], "ext": 1.94, "items": [{"t": "pol", "x": -0.75, "y": 0.0, "w": 0.44, "r": -2.4, "src": "works/wall/weiyi/letter.jpg", "cap": ["給新年的一封信", "a letter to the new year"]}, {"t": "note", "x": -1.0, "y": -0.177, "a": "r", "r": -2.9, "text": ["紅包信封拆開，是品牌的故事", "open the red envelope: the story"]}]},
+const WALL_GROUPS = {   // (a board per project: the words in the middle, the prints round them in units of the cover card's width;
+                          //  th: red thread from pin to pin (x1,y1, bend, x2,y2), pins: where the pins go, cw: the cover's own width)
+  mobios: {"cover": [-0.65, -0.9], "cw": 0.95, "bb": [0.087, 0.045, 4.155, 2.563], "th": [[-0.65, -1.207, 0.418, -0.979, 1.3, -0.407], [1.3, -0.407, 1.3, -0.022, 1.3, 0.242], [1.3, 0.242, 1.353, 0.696, 0.5, 0.604], [0.5, 0.604, 0.075, 0.659, -0.35, 0.595]], "pins": [[-0.65, -1.207], [1.3, -0.407], [1.3, 0.242], [0.5, 0.604], [-0.35, 0.595]], "items": [{"t": "stk", "x": 0.35, "y": -0.65, "w": 0.9, "r": -0.2, "src": "works/wall/mobios/logo_lockup.webp"}, {"t": "stk", "x": 1.1, "y": -0.7, "w": 0.42, "r": -2.7, "src": "works/wall/mobios/symbol.webp"}, {"t": "note", "x": 1.715, "y": -0.611, "r": 0.4, "text": ["← 一條帶子，沒有正反面", "← one band, no inside or outside"]}, {"t": "pol", "x": 1.3, "y": -0.2, "w": 0.6, "r": 1.1, "src": "works/wall/mobios/belt.jpg", "cap": ["黑帶，不是終點", "black belt isn't the end"]}, {"t": "pol", "x": 1.3, "y": 0.5, "w": 0.5, "r": -1.4, "src": "works/wall/mobios/judoka_throw.jpg", "cap": ["摔，也是一種循環", "a throw is a loop too"]}, {"t": "pol", "x": 0.5, "y": 0.95, "w": 0.44, "r": -3.8, "src": "works/wall/mobios/cap_man.jpg", "cap": ["週邊・帽子", "merch · cap"]}, {"t": "pol", "x": -0.35, "y": 0.85, "w": 0.6, "r": 1.6, "src": "works/wall/mobios/bag_red.jpg", "cap": ["週邊・道具包", "merch · kit bag"]}, {"t": "stk", "x": -1.15, "y": 0.5, "w": 0.26, "r": 2.8, "src": "works/wall/mobios/patch.webp"}, {"t": "note", "x": -1.197, "y": 0.666, "r": -4.0, "text": ["繡在包上的那個", "the one stitched on the bag"]}, {"t": "stk", "x": -1.4, "y": -0.15, "w": 0.78, "r": 0.8, "src": "works/wall/mobios/chips.webp"}, {"t": "note", "x": -1.54, "y": 0.032, "r": 2.2, "text": ["顏色＝帶色，白帶一路到紅帶", "colours = belt ranks, white to red"]}]},
+  esky: {"cover": [-0.65, -0.95], "cw": 0.95, "bb": [-0.563, -0.111, 4.225, 2.462], "th": [[-0.65, -1.312, -0.125, -1.194, 0.4, -1.195]], "pins": [[-0.65, -1.312], [0.4, -1.195], [0.65, 0.61]], "items": [{"t": "live", "x": 0.4, "y": -0.9, "w": 0.5, "r": -1.1, "cap": ["一筆畫完", "in one line"]}, {"t": "note", "x": 1.055, "y": -0.705, "r": -3.0, "text": ["筆不離紙：從頭頂起筆，收在鬍子", "never lifted the pen: crown to moustache"]}, {"t": "stk", "x": 1.3, "y": -0.2, "w": 0.5, "r": -2.4, "src": "works/wall/esky/tag.webp"}, {"t": "pol", "x": 0.65, "y": 0.85, "w": 0.6, "r": -1.9, "src": "works/wall/esky/opening.jpg", "cap": ["片頭・#KNOCKKNOCK", "title · #KNOCKKNOCK"]}, {"t": "stk", "x": -0.35, "y": 0.8, "w": 0.5, "r": 0.6, "src": "works/wall/esky/chips.webp"}, {"t": "stk", "src": "works/wall/esky/face-5.webp", "x": -2.51, "y": 0.28, "w": 0.29, "r": 2.7}, {"t": "stk", "src": "works/wall/esky/face-1.webp", "x": -2.18, "y": 0.32, "w": 0.29, "r": -1.8}, {"t": "stk", "src": "works/wall/esky/face-3.webp", "x": -1.85, "y": 0.28, "w": 0.29, "r": -2.8}, {"t": "note", "x": -1.553, "y": 0.525, "r": 3.9, "text": ["會眨眼的那幾位，等一下", "they blink, give them a second"]}, {"t": "stk", "src": "works/wall/esky/face-4.webp", "x": -1.52, "y": 0.32, "w": 0.29, "r": 0.9}, {"t": "stk", "src": "works/wall/esky/face-2.webp", "x": -1.19, "y": 0.28, "w": 0.29, "r": 1.9}]},
+  mini: {"cover": [-0.65, -1.0], "cw": 0.924, "bb": [0.06, -0.152, 3.329, 2.569], "th": [[-0.65, -1.383, 0.0, -1.335, 0.65, -1.407], [0.65, -1.407, 0.975, -0.669, 1.3, -0.052], [1.3, -0.052, 1.725, 0.733, 0.1, 0.598]], "pins": [[-0.65, -1.383], [0.65, -1.407], [1.3, -0.052], [0.1, 0.598]], "items": [{"t": "pol", "x": 0.65, "y": -1.0, "w": 0.44, "r": 3.0, "src": "works/wall/mini/kv.jpg", "cap": ["主視覺・黃色", "key visual"]}, {"t": "note", "x": 1.275, "y": -0.738, "r": -3.2, "text": ["郵筒前的梯子，寄給新年", "a ladder up the post box"]}, {"t": "pol", "x": 1.3, "y": 0.2, "w": 0.6, "r": 3.0, "src": "works/wall/mini/bowie-1.jpg", "cap": ["Reflect Yourself", "Reflect Yourself"]}, {"t": "pol", "x": 0.1, "y": 0.85, "w": 0.6, "r": 1.9, "src": "works/wall/mini/bowie-2.jpg", "cap": ["同一台車，另一種語氣", "same car, another voice"]}, {"t": "stk", "x": -1.25, "y": 0.4, "w": 0.42, "r": 3.4, "src": "works/wall/mini/stamp.webp"}, {"t": "note", "x": -1.174, "y": 0.65, "r": -0.8, "text": ["做成一張郵票 →", "made into a stamp →"]}]},
+  tcm: {"cover": [-1.3, -0.5], "cw": 0.593, "bb": [-0.05, -0.091, 4.14, 3.056], "th": [[-1.9, -0.506, -1.6, -0.723, -1.3, -1.06], [-1.3, -1.06, -0.6, -1.264, 0.1, -1.589], [0.1, -1.589, 0.675, -1.229, 1.25, -0.989], [1.25, -0.989, 1.525, -0.654, 1.8, -0.439], [1.8, -0.439, 1.525, -0.088, 1.25, 0.143], [1.25, 0.143, 1.282, 0.846, -0.05, 0.593], [-0.05, 0.593, -1.334, 0.868, -1.25, 0.194], [-1.25, 0.194, -1.575, -0.096, -1.9, -0.506]], "pins": [[-1.9, -0.506], [-1.3, -1.06], [0.1, -1.589], [1.25, -0.989], [1.8, -0.439], [1.25, 0.143], [-0.05, 0.593], [-1.25, 0.194]], "items": [{"t": "pol", "x": 0.1, "y": -1.1, "w": 0.44, "r": -3.2, "src": "works/wall/tcm/home.jpg", "cap": ["小程序・首頁", "mini program · home"]}, {"t": "note", "x": -0.525, "y": -0.789, "r": -1.7, "text": ["IP 小郎中在每一頁", "the little doctor on every page"]}, {"t": "pol", "x": 1.25, "y": -0.5, "w": 0.44, "r": -2.3, "src": "works/wall/tcm/ai.jpg", "cap": ["AI 問診", "AI consult"]}, {"t": "pol", "x": 1.8, "y": 0.05, "w": 0.44, "r": 3.3, "src": "works/wall/tcm/shop.jpg", "cap": ["積分商城", "points shop"]}, {"t": "pol", "x": 1.25, "y": 0.55, "w": 0.44, "r": 1.3, "src": "works/wall/tcm/hanlu.jpg", "cap": ["寒露", "Cold Dew"]}, {"t": "note", "x": 1.329, "y": 1.047, "r": -0.4, "text": ["節氣海報，一節一張", "a poster for each solar term"]}, {"t": "pol", "x": -0.05, "y": 1.0, "w": 0.44, "r": -3.4, "src": "works/wall/tcm/chongyang.jpg", "cap": ["重陽", "Double Ninth"]}, {"t": "pol", "x": -1.25, "y": 0.6, "w": 0.44, "r": 1.9, "src": "works/wall/tcm/xiaohan.jpg", "cap": ["小寒", "Minor Cold"]}, {"t": "pol", "x": -1.9, "y": -0.1, "w": 0.44, "r": -0.2, "src": "works/wall/tcm/herb.jpg", "cap": ["小區裡的毒草藥", "poison herbs next door"]}]},
+  mountree: {"cover": [-1.35, -0.5], "cw": 0.665, "bb": [0.021, 0.082, 3.407, 2.796], "th": [[-1.35, -1.007, -0.35, -1.087, 0.65, -1.286], [0.65, -1.286, 0.95, -0.651, 1.25, -0.136], [1.25, -0.136, 1.708, 0.684, 0.1, 0.629], [0.1, 0.629, -1.23, 0.924, -1.25, 0.179], [-1.25, 0.179, -1.3, -0.354, -1.35, -1.007]], "pins": [[-1.35, -1.007], [0.65, -1.286], [1.25, -0.136], [0.1, 0.629], [-1.25, 0.179]], "items": [{"t": "pol", "x": 0.65, "y": -0.95, "w": 0.44, "r": 2.3, "src": "works/wall/mountree/c2.jpg", "cap": ["封面・備選二", "cover, option two"]}, {"t": "note", "x": 1.275, "y": -0.731, "r": 1.5, "text": ["同一本雜誌，三個方向", "one magazine, three ways in"]}, {"t": "pol", "x": 1.25, "y": 0.2, "w": 0.44, "r": -3.1, "src": "works/wall/mountree/c3.jpg", "cap": ["封面・備選三", "cover, option three"]}, {"t": "pol", "x": 0.1, "y": 0.95, "w": 0.44, "r": 0.7, "src": "works/wall/mountree/inv.jpg", "cap": ["開幕邀請函", "opening invitation"]}, {"t": "note", "x": 0.179, "y": 1.361, "r": -2.2, "text": ["白手套，從鏡子裡遞出來", "a white glove, out of the mirror"]}, {"t": "pol", "x": -1.25, "y": 0.5, "w": 0.44, "r": 2.8, "src": "works/wall/mountree/inv2.jpg", "cap": ["邀請函・長廊", "invitation, the corridor"]}]},
+  yili: {"cover": [-0.65, -0.95], "cw": 0.95, "bb": [0.09, -0.101, 3.379, 2.429], "th": [[-0.65, -1.284, 0.0, -1.225, 0.65, -1.286], [0.65, -1.286, 0.95, -0.651, 1.25, -0.136], [-1.3, 0.248, -1.196, -0.575, -0.65, -1.284]], "pins": [[-0.65, -1.284], [0.65, -1.286], [1.25, -0.136], [-1.3, 0.248]], "items": [{"t": "pol", "x": 0.65, "y": -0.95, "w": 0.44, "r": -3.7, "src": "works/wall/yili/front.jpg", "cap": ["DM 正面", "flyer, front"]}, {"t": "pol", "x": 1.25, "y": 0.2, "w": 0.44, "r": -4.3, "src": "works/wall/yili/back.jpg", "cap": ["DM 背面", "flyer, back"]}, {"t": "note", "x": 1.329, "y": 0.626, "r": 3.0, "text": ["掃碼談合作，牛在草地上", "scan to talk business; cows on the grass"]}, {"t": "stk", "x": 0.1, "y": 0.75, "w": 0.55, "r": -1.6, "src": "works/wall/yili/drinks.webp"}, {"t": "note", "x": 0.199, "y": 0.994, "r": 2.5, "text": ["現製飲品的手舉牌", "a hand-held sign for fresh drinks"]}, {"t": "pol", "x": -1.3, "y": 0.4, "w": 0.6, "r": -1.8, "src": "works/wall/yili/menu.jpg", "cap": ["價目橫幅", "price banner"]}]},
+  oldtower: {"cover": [-1.35, -0.5], "cw": 0.602, "bb": [0.337, 0.039, 3.976, 2.715], "th": [[-1.35, -1.053, -0.475, -1.111, 0.4, -1.288], [0.4, -1.288, 0.825, -0.844, 1.25, -0.52], [1.25, -0.52, 0.95, 1.1, 0.65, 0.617], [0.65, 0.617, 0.125, 0.675, -0.4, 0.613], [-0.4, 0.613, -1.298, 0.7, -1.3, 0.225], [-1.3, 0.225, -1.325, -0.354, -1.35, -1.053]], "pins": [[-1.35, -1.053], [0.4, -1.288], [1.25, -0.52], [0.65, 0.617], [-0.4, 0.613], [-1.3, 0.225]], "items": [{"t": "pol", "x": 0.4, "y": -0.95, "w": 0.44, "r": -2.7, "src": "works/wall/oldtower/menu.jpg", "cap": ["VIP Lounge 菜單", "VIP lounge menu"]}, {"t": "pol", "x": 1.25, "y": -0.2, "w": 0.44, "r": 3.0, "src": "works/wall/oldtower/sketch.webp", "cap": ["空間線稿・會動", "the room, drawn"]}, {"t": "note", "x": 1.875, "y": 0.01, "r": 4.0, "text": ["線稿一筆筆畫出長廊", "the corridor draws itself"]}, {"t": "pol", "x": 0.65, "y": 0.85, "w": 0.5, "r": 3.0, "src": "works/wall/oldtower/q4.jpg", "cap": ["問答卡 Q4", "quiz card Q4"]}, {"t": "pol", "x": -0.4, "y": 0.9, "w": 0.5, "r": -4.0, "src": "works/wall/oldtower/q5.jpg", "cap": ["問答卡 Q5", "quiz card Q5"]}, {"t": "note", "x": -0.31, "y": 1.277, "r": 3.5, "text": ["答題換下午茶", "answer for afternoon tea"]}, {"t": "pol", "x": -1.3, "y": 0.55, "w": 0.5, "r": 0.5, "src": "works/wall/oldtower/quote.jpg", "cap": ["投資人的一句話", "a word from the investor"]}]},
+  illu: {"cover": [-1.3, -0.5], "cw": 0.56, "bb": [-0.395, -0.033, 3.71, 2.332], "th": [[-1.95, -0.408, -1.625, -0.714, -1.3, -1.141], [-0.35, 0.597, -1.044, 0.63, -1.3, 0.304], [-1.3, 0.304, -1.625, 0.008, -1.95, -0.408]], "pins": [[-1.95, -0.408], [-1.3, -1.141], [-0.35, 0.597], [-1.3, 0.304]], "items": [{"t": "stk", "x": -0.05, "y": -0.75, "w": 0.5, "r": 0.9, "src": "works/wall/illu/b-ginseng.webp"}, {"t": "note", "x": -0.05, "y": -1.079, "r": -0.6, "text": ["滋補家的徽章，一套五枚", "badges for JD Tonics, five of them"]}, {"t": "stk", "x": 0.6, "y": -0.75, "w": 0.46, "r": -1.3, "src": "works/wall/illu/b-dates.webp"}, {"t": "stk", "x": 1.15, "y": -0.15, "w": 0.3, "r": 2.0, "src": "works/wall/illu/b-huatuo.webp"}, {"t": "stk", "x": 1.25, "y": 0.5, "w": 0.42, "r": 2.5, "src": "works/wall/illu/b-hand.webp"}, {"t": "stk", "x": 0.4, "y": 0.8, "w": 0.3, "r": 3.9, "src": "works/wall/illu/b-leopard.webp"}, {"t": "pol", "x": -0.35, "y": 0.85, "w": 0.5, "r": 0.2, "src": "works/wall/illu/star.jpg", "cap": ["星星，放煙火", "a star, letting off fireworks"]}, {"t": "pol", "x": -1.3, "y": 0.6, "w": 0.5, "r": -1.0, "src": "works/wall/illu/wreath.jpg", "cap": ["花環", "a wreath"]}, {"t": "note", "x": -1.21, "y": 0.986, "r": -3.6, "text": ["一朵一朵畫的", "drawn flower by flower"]}, {"t": "pol", "x": -1.95, "y": -0.2, "w": 0.6, "r": 4.4, "src": "works/wall/illu/lines.jpg", "cap": ["線稿・致敬米開朗基羅", "line drawing, after Michelangelo"]}]},
+  posters: {"cover": [-1.3, -0.5], "cw": 0.593, "bb": [0.352, 0.052, 3.946, 2.285], "th": [[-1.3, -1.06, -0.025, -0.923, 1.25, -0.905], [1.25, -0.905, 1.25, -0.33, 1.25, 0.125], [-1.25, 0.215, -1.275, -0.363, -1.3, -1.06]], "pins": [[-1.3, -1.06], [1.25, -0.905], [1.25, 0.125], [-1.25, 0.215]], "items": [{"t": "pol", "x": 1.25, "y": -0.5, "w": 0.44, "r": -1.3, "src": "works/wall/posters/satine.jpg", "cap": ["金典 × 美團・大雪", "SATINE × Meituan"]}, {"t": "note", "x": 1.875, "y": -0.239, "r": 2.6, "text": ["奶香溫潤，窗外下雪", "warm milk, snow outside"]}, {"t": "pol", "x": 1.25, "y": 0.5, "w": 0.44, "r": 0.7, "src": "works/wall/posters/police.jpg", "cap": ["骨科迎來大團建", "sports injury, POLICE"]}, {"t": "pol", "x": -1.25, "y": 0.6, "w": 0.44, "r": -2.8, "src": "works/wall/posters/mosquito.jpg", "cap": ["防蚊四步走", "four steps against mosquitoes"]}, {"t": "note", "x": -1.171, "y": 1.075, "r": 3.4, "text": ["科普長圖：一路往下讀", "long reads: scroll on down"]}]},
+  anchor: {"cover": [-1.3, -0.5], "cw": 0.593, "bb": [0.091, 0.013, 3.376, 2.208], "th": [[-1.3, -1.06, 1.4, -1.21, 1.25, 0.093]], "pins": [[-1.3, -1.06], [1.25, 0.093]], "items": [{"t": "pol", "x": 1.25, "y": 0.5, "w": 0.44, "r": 0.1, "src": "works/wall/anchor/xmas.jpg", "cap": ["2017 聖誕禮物交換", "Christmas gift swap, 2017"]}, {"t": "note", "x": 1.329, "y": 0.997, "r": 2.5, "text": ["一人帶一件，換一件回家", "bring one, take one home"]}]},
+  weiyi: {"cover": [-1.35, -0.5], "cw": 0.685, "bb": [0.043, 0.049, 3.472, 2.147], "th": [[-1.35, -0.994, 1.4, -1.144, 1.25, 0.088]], "pins": [[-1.35, -0.994], [1.25, 0.088]], "items": [{"t": "pol", "x": 1.25, "y": 0.5, "w": 0.44, "r": -2.1, "src": "works/wall/weiyi/letter.jpg", "cap": ["給新年的一封信", "a letter to the new year"]}, {"t": "note", "x": 1.329, "y": 1.002, "r": -3.9, "text": ["紅包信封拆開，是品牌的故事", "open the red envelope: the story"]}]},
 };
 const Wall = (() => {
   const el = document.getElementById('wall'), stage = document.getElementById('wa-stage'), headEl = document.getElementById('wa-head'), run = document.getElementById('wa-run');
@@ -6008,7 +6002,7 @@ const Wall = (() => {
   const groupOf = (i) => WALL_GROUPS[PROJECTS[WALL_PROJECTS[i]].key];
   const GROUPS = WALL_PROJECTS.filter((k) => WALL_GROUPS[PROJECTS[k].key]).length;
   const spots = (() => { const q = mulberry32(77), out = [], rad = [];
-    for (let i = 0; i < N; i++) { let best = null, bd = -Infinity; const ri = groupOf(i) ? 0.05 * groupOf(i).ext : WALL_PROJECTS[i] === TUBE_PROJECT ? 0.06 : 0;   // (a group needs a wider ring of wall)
+    for (let i = 0; i < N; i++) { let best = null, bd = -Infinity; const ri = 0;   // (only the turn and tape come from here now; size() packs the groups in rows)   // (a group needs a wider ring of wall)
       for (let t = 0; t < (ri ? 120 : 40); t++) { const p = [q(), q()]; if (Math.abs(p[0] - 0.5) < 0.17 + ri && Math.abs(p[1] - 0.5) < 0.14 + ri) continue;   // (the middle stays clear for the title)
         let d = 9; out.forEach((o, k) => { const dx = Math.abs(p[0] - o[0]), dy = Math.abs(p[1] - o[1]); d = Math.min(d, Math.hypot(Math.min(dx, 1 - dx), Math.min(dy, 1 - dy) * 0.8) - ri - rad[k]); });
         if (d > bd) { bd = d; best = p; } }
@@ -6026,15 +6020,10 @@ const Wall = (() => {
     L.vis = e.isIntersecting; if (L.vis && on) livePlay(L); else liveStop(L); }), { root: stage, threshold: 0.5 });
   function buildGroup(i, parent) {
     const G = groupOf(i), P = PROJECTS[WALL_PROJECTS[i]];
-    // the red threads: from the pin on the name card to each piece (drawn in units of the cover's width, under every print)
-    const th = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); th.setAttribute('class', 'wx thread'); th.setAttribute('viewBox', '-2.4 -2.4 4.8 4.8');
-    const ends = [G.cover, ...G.items.filter((g) => g.t !== 'note' && !g.nt).map((g) => [g.x, g.y])];
-    th.innerHTML = ends.map(([x, y]) => { const mx = x / 2, my = (y - 0.12) / 2 + 0.06 + Math.hypot(x, y) * 0.08;   // (a little slack, so it hangs)
-      return `<path d="M0,-0.12 Q${mx.toFixed(3)},${my.toFixed(3)} ${x},${y}"/>`; }).join('');
-    stage.insertBefore(th, headEl.nextSibling); extras.push({ e: th, g: { t: 'thread', x: 0, y: 0, w: 4.8 }, parent });
-    const lab = document.createElement('div'); lab.className = 'wx label'; lab.dataset.i = i; lab.innerHTML = '<b></b><i></i>';
-    stage.appendChild(lab); extras.push({ e: lab, g: { t: 'label', x: 0, y: 0, r: -2, name: [P.zh.s, P.en.s], sub: G.sub }, parent });
-    parent.off = G.cover; parent.cw = G.cw || 1;
+    // the project's words, straight on the wall in the middle of its prints (they open the project too)
+    const words = document.createElement('div'); words.className = 'wx words'; words.dataset.i = i; words.innerHTML = '<small></small><h3></h3><p></p><em></em>';
+    stage.appendChild(words); extras.push({ e: words, g: { t: 'words', x: 0, y: 0, w: 1.62, name: [P.zh.s, P.en.s], sub: [P.zh.ty.split('／').slice(0, 2).join(' · '), P.en.ty.split(' / ').slice(0, 2).join(' · ')], brief: [P.zh.b, P.en.b] }, parent });
+    parent.off = G.cover; parent.cw = G.cw || 1; parent.c.classList.add('pinned');   // (pinned, not taped)
     G.items.forEach((g, n) => { const e = document.createElement('figure'), letter = 'bcdefghijk'[n] || 'z';
       e.className = `wx ${g.t === 'live' ? 'pol live' : g.t}${g.w && g.w < 0.5 ? ' narrow' : ''}`; if (g.t !== 'note') e.dataset.i = i; e.style.setProperty('--tape', `${(n % 2 ? 1 : -1) * (2 + n)}deg`);
       if (g.t === 'pol') e.innerHTML = `<img alt="" draggable="false" src="${g.src}"><p><span></span><small>FIG. ${String(i + 1).padStart(2, '0')}${letter}</small></p>`;
@@ -6048,8 +6037,14 @@ const Wall = (() => {
       }
       stage.appendChild(e); extras.push({ e, g, parent });
     });
+    // red thread from pin to pin, over the prints, as on a board (in units of the card's width)
+    const th = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); th.setAttribute('class', 'wx thread'); th.setAttribute('viewBox', '-3 -3 6 6');
+    stage.appendChild(th); extras.push({ e: th, g: { t: 'thread', x: 0, y: 0, w: 6 }, parent });
+    parent.ring = [{ e: parent.c, x: G.cover[0], y: G.cover[1] }, ...extras.filter((x) => x.parent === parent && (x.g.t === 'pol' || x.g.t === 'live')).map((x) => ({ e: x.e, x: x.g.x, y: x.g.y }))];
+    parent.th = th;
   }
   function build() {
+    stage.addEventListener('load', (e) => { if (e.target.tagName === 'IMG') rethread = true; }, true);
     stage.querySelectorAll('.wp, .wx').forEach((c) => c.remove()); cards.length = 0; extras.length = 0; lives.forEach((L) => { liveStop(L); liveIO.unobserve(L.el); }); lives.length = 0;
     for (let i = 0; i < N; i++) { const [fx, fy, rot, tape, sz] = spots[i], c = document.createElement('figure');
       c.className = 'wp'; c.dataset.i = i; c.style.setProperty('--tape', `${tape}deg`);
@@ -6076,7 +6071,7 @@ const Wall = (() => {
   function size() {
     const W = stage.clientWidth, H = stage.clientHeight, ph = W < 700;
     cards.forEach((k) => { k.w = Math.round((ph ? 96 : 150) + k.sz * (ph ? 36 : 60)); k.c.style.width = `${Math.round(k.w * (k.cw || 1))}px`; });   // (a tall cover is pinned narrower)
-    const u = cards[0].w, GX = 0.42, GY = 0.34;   // (the gaps between groups, in card widths)
+    const u = cards[0].w, GX = 0.62, GY = 0.4;   // (the gaps between groups, in card widths)
     const rw = rowsOf.map((r) => r.reduce((t, i) => t + bbOf(i)[2] + GX, 0)), rh = rowsOf.map((r) => Math.max(...r.map((i) => bbOf(i)[3])) + GY);
     TW = Math.max(...rw) * u; TH = rh.reduce((a, b) => a + b, 0) * u;
     let y = 0;
@@ -6084,9 +6079,21 @@ const Wall = (() => {
       r.forEach((i) => { const [bx, by, bw] = bbOf(i), k = cards[i], cx = x + (bw + GX + spare) / 2, cy = y + rh[ri] / 2;
         k.fx = (cx - bx) * u / TW; k.fy = (cy - by) * u / TH; x += bw + GX + spare; });
       y += rh[ri]; });
-    extras.forEach((x) => { x.e.style.width = ''; x.e.style.height = ''; });   // (set again from the new card sizes)
+    extras.forEach((x) => { x.e.style.width = ''; x.e.style.height = ''; x.e.style.removeProperty('--u'); }); rethread = true;   // (set again from the new card sizes)
   }
   const mod = (a, b) => ((a % b) + b) % b;
+  // the red thread: pin to pin round the ring of prints, bowed out so it never crosses the words
+  function threads(k) {
+    const u = k.w, pins = k.ring.map((r) => [r.x, r.y - r.e.offsetHeight / 2 / u + 0.035]).map((p, n) => ({ p, a: Math.atan2(k.ring[n].y, k.ring[n].x) })).sort((a, b) => a.a - b.a).map((q) => q.p);
+    const clear = (x1, y1, cx, cy, x2, y2) => { for (let t = 0; t <= 1; t += 0.025) { const x = (1 - t) ** 2 * x1 + 2 * (1 - t) * t * cx + t * t * x2, y = (1 - t) ** 2 * y1 + 2 * (1 - t) * t * cy + t * t * y2;
+      if (Math.abs(x) < 0.97 && Math.abs(y) < 0.52) return false; } return true; };
+    const segs = [], n = pins.length;
+    for (let a = 0; a < (n > 2 ? n : n - 1); a++) { const [x1, y1] = pins[a], [x2, y2] = pins[(a + 1) % n], mx = (x1 + x2) / 2, my = (y1 + y2) / 2, L = Math.hypot(mx, my) || 1;
+      const cands = [0, 0.25, 0.5, 0.8, 1.1, 1.5].map((f) => [mx + mx / L * f, my + my / L * f + 0.06]).concat([[mx, -1.1], [mx, -1.4], [mx, 1.2], [mx, 1.5], [x2, y1 - 0.4], [x1, y2 - 0.4]]);
+      const c = cands.find(([cx, cy]) => clear(x1, y1, cx, cy, x2, y2)); if (c) segs.push(`<path d="M${x1.toFixed(3)},${y1.toFixed(3)} Q${c[0].toFixed(3)},${c[1].toFixed(3)} ${x2.toFixed(3)},${y2.toFixed(3)}"/>`); }
+    k.th.innerHTML = segs.join('') + pins.map(([x, y]) => `<circle class="pin" cx="${x.toFixed(3)}" cy="${y.toFixed(3)}" r="0.034"/><circle class="glint" cx="${(x - 0.01).toFixed(3)}" cy="${(y - 0.012).toFixed(3)}" r="0.01"/>`).join('');
+  }
+  let rethread = true;
   function place() {
     const W = stage.clientWidth, H = stage.clientHeight;
     for (const k of cards) {
@@ -6095,9 +6102,11 @@ const Wall = (() => {
         : `translate3d(${(x - k.w / 2).toFixed(1)}px, ${(y - k.w * 0.6).toFixed(1)}px, 0) rotate(${k.rot.toFixed(1)}deg)`; k.x = x; k.y = y;
     }
     for (const { e, g, parent: k } of extras) {
-      if (g.w && !e.style.width) { e.style.width = `${Math.round(g.w * k.w)}px`; if (g.t === 'thread') e.style.height = e.style.width; }
+      if (g.w && !e.style.width) { e.style.width = `${Math.round(g.w * k.w)}px`; if (g.t === 'thread') e.style.height = e.style.width; e.style.setProperty('--u', `${k.w}px`); }
+      if (g.t === 'note' && !e.style.getPropertyValue('--u')) e.style.setProperty('--u', `${k.w}px`);
       e.style.transform = `translate3d(${(k.x + g.x * k.w).toFixed(1)}px, ${(k.y + g.y * k.w).toFixed(1)}px, 0) translate(${g.a === 'l' ? '0' : g.a === 'r' ? '-100%' : '-50%'}, -50%) rotate(${g.r || 0}deg)`;
     }
+    if (rethread) { rethread = false; cards.forEach((k) => { if (k.ring) threads(k); }); }
   }
   // a group's box on screen, where it is now
   const boxOn = (i) => { const k = cards[i], [bx, by, bw, bh] = bbOf(i); return [k.x + bx * k.w, k.y + by * k.w, bw * k.w, bh * k.w]; };
@@ -6107,66 +6116,13 @@ const Wall = (() => {
     vx = vy = 0; idle = 0; headEl.classList.add('gone');
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { ox += dx; oy += dy; return; }
     glide = { t0: performance.now(), dur: Math.min(1400, 600 + Math.hypot(dx, dy) * 0.35), ox: ox, oy: oy, dx, dy }; }
-  const Fly = (() => {
-    const f = document.createElement('div'); f.className = 'wa-fly'; f.setAttribute('role', 'button'); f.setAttribute('aria-label', 'butterfly');
-    f.innerHTML = `<svg viewBox="0 0 46 40" aria-hidden="true"><defs>
-      <linearGradient id="waw1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eaf3fd"/><stop offset=".45" stop-color="#9cc4ee"/><stop offset=".8" stop-color="#eebad5"/><stop offset="1" stop-color="#fbe6c4"/></linearGradient>
-      <linearGradient id="waw2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8eaf9"/><stop offset=".6" stop-color="#e9c0d9"/><stop offset="1" stop-color="#b6ddd0"/></linearGradient></defs>
-      <g class="wl"><path d="M22 18 C 16 4, 4 0, 2 8 C 0 15, 9 20, 22 20 Z" fill="url(#waw1)" stroke="#7f8aa0" stroke-width=".9"/>
-        <path d="M22 21 C 12 22, 6 30, 10 35 C 14 39, 20 31, 22 23 Z" fill="url(#waw2)" stroke="#7f8aa0" stroke-width=".9"/>
-        <path d="M21 18 L 8 7 M 21 19 L 5 13 M 21 22 L 11 31" stroke="#fff" stroke-width=".6" opacity=".8"/></g>
-      <g class="wr"><path d="M24 18 C 30 4, 42 0, 44 8 C 46 15, 37 20, 24 20 Z" fill="url(#waw1)" stroke="#7f8aa0" stroke-width=".9"/>
-        <path d="M24 21 C 34 22, 40 30, 36 35 C 32 39, 26 31, 24 23 Z" fill="url(#waw2)" stroke="#7f8aa0" stroke-width=".9"/>
-        <path d="M25 18 L 38 7 M 25 19 L 41 13 M 25 22 L 35 31" stroke="#fff" stroke-width=".6" opacity=".8"/></g>
-      <path d="M23 13 C 22 18, 22 26, 23 30 C 24 26, 24 18, 23 13 Z" fill="#cfd5df" stroke="#8d96a8" stroke-width=".5"/>
-      <path d="M22.6 13.5 C 21 9, 19 7, 17.5 6.5 M 23.4 13.5 C 25 9, 27 7, 28.5 6.5" stroke="#9aa3b5" stroke-width=".6" fill="none"/></svg>`;
-    const hint = document.createElement('div'); hint.className = 'wa-flyhint'; el.append(f, hint);   // (the words stay level while the butterfly turns)
-    let arrow = '→';
-    let x = -60, y = -60, ang = 0, mode = 'rest', aim = -1, emptyFor = 0, last = performance.now(), seen = false;
-    const word = () => { hint.textContent = (LANG === 'zh' ? '跟我來 ' : 'this way ') + arrow; };
-    f.addEventListener('pointerdown', (e) => e.stopPropagation());
-    f.addEventListener('click', () => { if (aim >= 0) goTo(aim); });
-    function step() {
-      const now = performance.now(), dt = Math.min(64, now - last); last = now;
-      const W = stage.clientWidth, H = stage.clientHeight, sr = stage.getBoundingClientRect(), er = el.getBoundingClientRect(), offY = sr.top - er.top;
-      // what is in sight, and which group is nearest the middle
-      let near = -1, nd = 1e9, inSight = false;
-      for (let i = 0; i < N; i++) { const [cx, cy, bw, bh] = boxOn(i), vis = Math.min(cx + bw / 2, W) - Math.max(cx - bw / 2, 0) > Math.min(bw, W) * 0.35 && Math.min(cy + bh / 2, H) - Math.max(cy - bh / 2, 0) > Math.min(bh, H) * 0.35;
-        if (vis) inSight = true; const d = Math.hypot((cx - W / 2) * 0.8, cy - H / 2); if (d < nd) { nd = d; near = i; } }
-      emptyFor = inSight || drag || glide ? 0 : emptyFor + dt;
-      mode = emptyFor > 900 ? 'guide' : 'rest'; aim = near;
-      let tx, ty;
-      if (mode === 'guide') {   // to the edge of the screen on the way to the nearest group, and wait there
-        const [cx, cy] = boxOn(near), a = Math.atan2(cy - H / 2, cx - W / 2), m = 74;
-        const r = Math.min((W / 2 - m) / Math.max(0.01, Math.abs(Math.cos(a))), (H / 2 - m) / Math.max(0.01, Math.abs(Math.sin(a))));
-        tx = W / 2 + Math.cos(a) * r; ty = H / 2 + Math.sin(a) * r;
-        const ar = '→↘↓↙←↖↑↗'[((Math.round(a / (Math.PI / 4)) % 8) + 8) % 8]; if (ar !== arrow) { arrow = ar; word(); }
-      } else {                  // on the corner of the nearest name card
-        const lab = extras.find((x) => x.g.t === 'label' && x.parent === cards[near]);
-        if (lab) { tx = cards[near].x + lab.e.offsetWidth / 2 - 4; ty = cards[near].y - lab.e.offsetHeight / 2 - 10; }
-        else { const [cx, cy, bw, bh] = boxOn(near); tx = cx + bw / 2 - 10; ty = cy - bh / 2; }
-      }
-      if (!seen) { x = tx - 220; y = ty - 160; seen = true; }
-      const t = now / 1000, k = mode === 'guide' || glide ? 0.07 : 0.05, dx = tx - x, dy = ty - y, far = Math.hypot(dx, dy);
-      const wob = reduce ? 0 : Math.min(1, far / 60) * 6 + (mode === 'guide' ? 5 : 1.2);
-      x += dx * k; y += dy * k;
-      const px = x + Math.sin(t * 2.3) * wob, py = y + Math.sin(t * 3.7) * wob * 0.7;
-      ang += ((far > 8 ? Math.atan2(dy, dx) * 180 / Math.PI + 90 : (mode === 'guide' ? Math.atan2(boxOn(near)[1] - y, boxOn(near)[0] - x) * 180 / Math.PI + 90 : 12)) - ang) * 0.08;
-      f.style.setProperty('--flap', far > 8 || mode === 'guide' ? '0.32s' : '1.8s');
-      f.classList.toggle('guide', mode === 'guide'); hint.classList.toggle('on', mode === 'guide');
-      if (mode === 'guide') { const hw = hint.offsetWidth, hx = Math.min(W - hw - 8, Math.max(8, px - hw / 2)), hy = py + (py > H / 2 ? -52 : 30);
-        hint.style.transform = `translate3d(${hx.toFixed(1)}px, ${(hy + offY).toFixed(1)}px, 0)`; }
-      f.style.transform = `translate3d(${px.toFixed(1)}px, ${(py + offY).toFixed(1)}px, 0) rotate(${ang.toFixed(1)}deg)`;
-    }
-    return { step, word };
-  })();
   function tick() {
     raf = on ? requestAnimationFrame(tick) : 0;
     if (glide) { const e = Math.min(1, (performance.now() - glide.t0) / glide.dur), s2 = e < 0.5 ? 4 * e * e * e : 1 - (-2 * e + 2) ** 3 / 2;
       ox = glide.ox + glide.dx * s2; oy = glide.oy + glide.dy * s2; if (e >= 1) glide = null; }
     else if (!drag) { if (Math.abs(vx) + Math.abs(vy) > 0.05) { ox += vx; oy += vy; vx *= 0.94; vy *= 0.94; idle = 0; }
       else { idle = Math.min(1, idle + 0.01); ox -= 0.14 * idle; oy -= 0.03 * idle; } }   // (left alone, the wall drifts slowly by)
-    place(); Fly.step();
+    place();
   }
   stage.addEventListener('pointerdown', (e) => { if (e.button) return; drag = { x: e.clientX, y: e.clientY, t: performance.now(), moved: 0, card: e.target.closest('.wp, .wx[data-i]') };
     vx = vy = 0; glide = null; stage.classList.add('drag'); stage.setPointerCapture(e.pointerId); });
@@ -6183,8 +6139,7 @@ const Wall = (() => {
       + '<svg viewBox="0 0 150 30"><path d="M4 18 C 26 4, 44 28, 70 16 S 112 6, 124 18 C 132 26, 118 30, 114 22 C 110 14, 132 10, 146 14"/></svg>'
       + `<p>${zh ? '拖動畫面，四處看看' : 'drag to look around'}</p>`;
     cards.forEach((k, i) => { k.c.querySelector('span').textContent = zh ? SMALL_WORKS[i][0] : SMALL_WORKS[i][1]; });
-    extras.forEach(({ e, g }) => { if (g.name) { e.querySelector('b').textContent = zh ? g.name[0] : g.name[1]; e.querySelector('i').textContent = zh ? g.sub[0] : g.sub[1]; } if (g.cap) e.querySelector('p span').textContent = zh ? g.cap[0] : g.cap[1]; if (g.text) e.textContent = zh ? g.text[0] : g.text[1]; });
-    Fly.word();
+    extras.forEach(({ e, g }) => { if (g.t === 'words') { const L = (v) => (zh ? v[0] : v[1]); e.querySelector('small').textContent = L(g.sub); e.querySelector('h3').textContent = L(g.name); e.querySelector('p').textContent = L(g.brief); e.querySelector('em').textContent = zh ? '看這個專案 →' : 'see the project →'; } if (g.cap) e.querySelector('p span').textContent = zh ? g.cap[0] : g.cap[1]; if (g.text) e.textContent = zh ? g.text[0] : g.text[1]; });
     document.getElementById('wa-index').textContent = zh ? 'BRANDS · 我服務過的品牌' : 'BRANDS I HAVE WORKED WITH';
     document.getElementById('wa-back').textContent = zh ? '回到溫室' : 'Back to the glasshouse';
   }
