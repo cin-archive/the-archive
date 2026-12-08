@@ -460,6 +460,11 @@ body.intro .lang.ico { opacity: 0; pointer-events: none; }
 .wx.thread .pin { fill: #c2412c; stroke: rgba(80, 20, 10, 0.35); stroke-width: 0.6px; vector-effect: non-scaling-stroke; }
 .wx.thread .glint { fill: rgba(255, 255, 255, 0.7); }
 .wa-head { transition: opacity .6s; } .wa-head.gone { opacity: 0; }
+.wall.editing .wx, .wall.editing .wp.pinned { cursor: move; } .wall.editing .wx.note { pointer-events: auto; }
+.wall.editing .wx:hover, .wall.editing .wp.pinned:hover { outline: 1.5px dashed #b5452f; outline-offset: 4px; }
+.wa-edit { position: absolute; z-index: 5; left: 16px; bottom: calc(var(--tick) + 12px); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; max-width: min(560px, calc(100% - 32px)); padding: 10px 14px; background: #fffdf8; box-shadow: 0 4px 16px rgba(40, 30, 20, 0.14); border-radius: 10px; font: 13px/1.4 system-ui, sans-serif; color: #3a322a; }
+.wa-edit b { color: #b5452f; } .wa-edit button { font: inherit; padding: 7px 12px; border-radius: 16px; border: 1px solid #d9cfc1; background: #f6f1e8; cursor: pointer; }
+.wa-edit textarea { width: 100%; height: 90px; font: 11px/1.3 ui-monospace, monospace; }
 .wx.note { pointer-events: none; z-index: 1; width: max-content; max-width: calc(var(--u) * 0.8); padding: calc(var(--u) * 0.022) calc(var(--u) * 0.05) calc(var(--u) * 0.026); background: #fffdf8; box-shadow: 0 1px 2px rgba(40, 30, 20, 0.12), 0 4px 10px rgba(40, 30, 20, 0.08); font: 400 calc(var(--u) * 0.07)/1.3 "Archive Hand", "Caveat", cursive; color: #3a322a; clip-path: polygon(0 3%, 6% 0, 14% 4%, 25% 1%, 37% 3%, 50% 0, 63% 3%, 76% 1%, 88% 4%, 100% 1%, 99% 96%, 90% 100%, 78% 97%, 64% 100%, 50% 97%, 36% 100%, 22% 96%, 10% 100%, 0 97%); }
 .wx.live .ph { background: #f6f2ea; position: relative; }
 .wx.live .ph svg .ln { fill: none; stroke: #1b1b1b; stroke-width: 7.11; stroke-linecap: round; stroke-linejoin: round; }
@@ -6022,7 +6027,7 @@ const Wall = (() => {
     const G = groupOf(i), P = PROJECTS[WALL_PROJECTS[i]];
     // the project's words, straight on the wall in the middle of its prints (they open the project too)
     const words = document.createElement('div'); words.className = 'wx words'; words.dataset.i = i; words.innerHTML = '<small></small><h3></h3><p></p><em></em>';
-    stage.appendChild(words); extras.push({ e: words, g: { t: 'words', x: 0, y: 0, w: 1.5, name: [P.zh.s, P.en.s], sub: [P.zh.ty.split('／').slice(0, 2).join(' · '), P.en.ty.split(' / ').slice(0, 2).join(' · ')], brief: [P.zh.b, P.en.b] }, parent });
+    stage.appendChild(words); G.words = G.words || [0, 0]; extras.push({ e: words, g: { t: 'words', get x() { return G.words[0]; }, set x(v) { G.words[0] = v; }, get y() { return G.words[1]; }, set y(v) { G.words[1] = v; }, w: 1.5, name: [P.zh.s, P.en.s], sub: [P.zh.ty.split('／').slice(0, 2).join(' · '), P.en.ty.split(' / ').slice(0, 2).join(' · ')], brief: [P.zh.b, P.en.b] }, parent });
     parent.off = G.cover; parent.cw = G.cw || 1; parent.c.classList.add('pinned');   // (pinned, not taped)
     G.items.forEach((g, n) => { const e = document.createElement('figure'), letter = 'bcdefghijk'[n] || 'z';
       e.className = `wx ${g.t === 'live' ? 'pol live' : g.t}${g.w && g.w < 0.5 ? ' narrow' : ''}`; if (g.t !== 'note') e.dataset.i = i; e.style.setProperty('--tape', `${(n % 2 ? 1 : -1) * (2 + n)}deg`);
@@ -6040,7 +6045,7 @@ const Wall = (() => {
     // red thread from pin to pin, over the prints, as on a board (in units of the card's width)
     const th = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); th.setAttribute('class', 'wx thread'); th.setAttribute('viewBox', '-3 -3 6 6');
     stage.appendChild(th); extras.push({ e: th, g: { t: 'thread', x: 0, y: 0, w: 6 }, parent });
-    parent.ring = [{ e: parent.c, x: G.cover[0], y: G.cover[1] }, ...extras.filter((x) => x.parent === parent && (x.g.t === 'pol' || x.g.t === 'live')).map((x) => ({ e: x.e, x: x.g.x, y: x.g.y }))];
+    parent.ring = [{ e: parent.c, g: { get x() { return G.cover[0]; }, get y() { return G.cover[1]; } } }, ...extras.filter((x) => x.parent === parent && (x.g.t === 'pol' || x.g.t === 'live')).map((x) => ({ e: x.e, g: x.g }))];
     parent.th = th;
   }
   function build() {
@@ -6084,7 +6089,7 @@ const Wall = (() => {
   const mod = (a, b) => ((a % b) + b) % b;
   // the red thread: pin to pin round the ring of prints, bowed out so it never crosses the words
   function threads(k) {
-    const u = k.w, pins = k.ring.map((r) => [r.x, r.y - r.e.offsetHeight / 2 / u + 0.035]);   // (in the order they were pinned: one thread strung through them)
+    const u = k.w, pins = k.ring.map((r) => [r.g.x, r.g.y - r.e.offsetHeight / 2 / u + 0.035]);   // (in the order they were pinned: one thread strung through them)
     const clear = (x1, y1, cx, cy, x2, y2) => { for (let t = 0; t <= 1; t += 0.025) { const x = (1 - t) ** 2 * x1 + 2 * (1 - t) * t * cx + t * t * x2, y = (1 - t) ** 2 * y1 + 2 * (1 - t) * t * cy + t * t * y2;
       if (Math.abs(x) < 0.82 && Math.abs(y) < 0.46) return false; } return true; };
     const segs = [], n = pins.length;
@@ -6121,21 +6126,46 @@ const Wall = (() => {
     if (glide) { const e = Math.min(1, (performance.now() - glide.t0) / glide.dur), s2 = e < 0.5 ? 4 * e * e * e : 1 - (-2 * e + 2) ** 3 / 2;
       ox = glide.ox + glide.dx * s2; oy = glide.oy + glide.dy * s2; if (e >= 1) glide = null; }
     else if (!drag) { if (Math.abs(vx) + Math.abs(vy) > 0.05) { ox += vx; oy += vy; vx *= 0.94; vy *= 0.94; idle = 0; }
-      else { idle = Math.min(1, idle + 0.01); ox -= 0.14 * idle; oy -= 0.03 * idle; } }   // (left alone, the wall drifts slowly by)
+      else if (!EDIT) { idle = Math.min(1, idle + 0.01); ox -= 0.14 * idle; oy -= 0.03 * idle; } }   // (left alone, the wall drifts slowly by)
     place();
   }
-  stage.addEventListener('pointerdown', (e) => { if (e.button) return; drag = { x: e.clientX, y: e.clientY, t: performance.now(), moved: 0, card: e.target.closest('.wp, .wx[data-i]') };
+  const EDIT = new URLSearchParams(location.search).has('edit');
+  let pdrag = null;
+  const pieceAt = (t) => { const w = t.closest('.wx:not(.thread), .wp'); if (!w) return null;
+    if (w.classList.contains('wp')) { const k = cards.find((c) => c.c === w); return k && k.off ? { kind: 'cover', k } : null; }
+    const x = extras.find((r) => r.e === w); return x ? { kind: 'piece', x } : null; };
+  if (EDIT) {
+    el.classList.add('editing');
+    const bar = document.createElement('div'); bar.className = 'wa-edit';
+    bar.innerHTML = '<b>編輯模式</b><span>拖動任何一張 · 按住 Shift 拖動可旋轉</span><button type="button" data-a="copy">複製位置</button><button type="button" data-a="reset">還原</button><textarea readonly hidden></textarea>';
+    el.appendChild(bar);
+    const dump = () => JSON.stringify(Object.fromEntries(Object.entries(WALL_GROUPS).map(([k, G]) => [k, { cover: G.cover.map((v) => +v.toFixed(3)), crot: +(cards.find((c) => groupOf(cards.indexOf(c)) === G) || { rot: 0 }).rot.toFixed(1),
+      words: G.words || [0, 0], items: G.items.map((g) => ({ t: g.t, id: g.src || (g.text && g.text[0]) || g.t, x: +g.x.toFixed(3), y: +g.y.toFixed(3), r: +(g.r || 0).toFixed(1) })) }])));
+    bar.addEventListener('pointerdown', (e) => e.stopPropagation());
+    bar.addEventListener('click', async (e) => { const a = e.target.dataset.a; if (!a) return;
+      if (a === 'reset') { location.reload(); return; }
+      const t = dump(), ta = bar.querySelector('textarea'); ta.value = t;
+      try { await navigator.clipboard.writeText(t); e.target.textContent = '已複製，貼給 Claude'; } catch (err) { ta.hidden = false; ta.select(); e.target.textContent = '請全選複製下面的文字'; } });
+  }
+  stage.addEventListener('pointerdown', (e) => { if (e.button) return;
+    if (EDIT) { const pc = pieceAt(e.target); if (pc) { pdrag = { pc, x: e.clientX, y: e.clientY, rot: e.shiftKey }; stage.setPointerCapture(e.pointerId); headEl.classList.add('gone'); return; } }
+    drag = { x: e.clientX, y: e.clientY, t: performance.now(), moved: 0, card: e.target.closest('.wp, .wx[data-i]') };
     vx = vy = 0; glide = null; stage.classList.add('drag'); stage.setPointerCapture(e.pointerId); });
-  stage.addEventListener('pointermove', (e) => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y, t = performance.now(), dt = Math.max(8, t - drag.t);
+  stage.addEventListener('pointermove', (e) => {
+    if (pdrag) { const dx = e.clientX - pdrag.x, dy = e.clientY - pdrag.y; pdrag.x = e.clientX; pdrag.y = e.clientY; const { pc } = pdrag;
+      if (pc.kind === 'cover') { const k = pc.k; if (pdrag.rot) k.rot += dx * 0.3; else { const G = groupOf(cards.indexOf(k)); G.cover[0] += dx / k.w; G.cover[1] += dy / k.w; } }
+      else { const g = pc.x.g, k = pc.x.parent; if (pdrag.rot) g.r = (g.r || 0) + dx * 0.3; else { g.x += dx / k.w; g.y += dy / k.w; } }
+      rethread = true; return; }
+    if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y, t = performance.now(), dt = Math.max(8, t - drag.t);
     ox += dx; oy += dy; drag.moved += Math.abs(dx) + Math.abs(dy); if (drag.moved > 30) headEl.classList.add('gone'); vx = dx * 16 / dt; vy = dy * 16 / dt; drag.x = e.clientX; drag.y = e.clientY; drag.t = t; idle = 0; });
-  const end = () => { if (!drag) return; const d = drag; drag = null; stage.classList.remove('drag');
+  const end = () => { if (pdrag) { pdrag = null; return; } if (!drag) return; if (EDIT) { drag = null; stage.classList.remove('drag'); return; } const d = drag; drag = null; stage.classList.remove('drag');
     if (d.moved < 6) { vx = vy = 0; if (d.card) openWork(+d.card.dataset.i); } else if (performance.now() - d.t > 90) vx = vy = 0; };
   stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
   stage.addEventListener('wheel', (e) => { e.preventDefault(); glide = null; ox -= e.deltaX; oy -= e.deltaY; idle = 0; headEl.classList.add('gone'); }, { passive: false });
   function paint() {
     if (!built) return;
     const zh = LANG === 'zh';
-    headEl.innerHTML = `<small>${zh ? 'THE POLAROID WALL · 拍立得牆' : 'THE POLAROID WALL'}</small><h2 class="${zh ? 'zh' : ''}">${zh ? '小東西，<br>隨手貼在牆上' : 'Small things,<br>pinned to the wall'}</h2>`
+    headEl.innerHTML = `<small>${zh ? 'THE POLAROID WALL · 拍立得牆' : 'THE POLAROID WALL'}</small><h2>Spark the clue</h2>`
       + '<svg viewBox="0 0 150 30"><path d="M4 18 C 26 4, 44 28, 70 16 S 112 6, 124 18 C 132 26, 118 30, 114 22 C 110 14, 132 10, 146 14"/></svg>'
       + `<p>${zh ? '拖動畫面，四處看看' : 'drag to look around'}</p>`;
     cards.forEach((k, i) => { k.c.querySelector('span').textContent = zh ? SMALL_WORKS[i][0] : SMALL_WORKS[i][1]; });
