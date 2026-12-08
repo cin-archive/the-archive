@@ -109,6 +109,14 @@
   .award span{display:flex;align-items:center;width:244px;height:29px;padding-left:11px;background:var(--ink);color:var(--paper);font-size:14.5px;letter-spacing:.04em}
   .void{background:var(--ink);transform-origin:top center;overflow:hidden}
   .void canvas{position:absolute;inset:0;width:100%;height:100%}
+  /* the void is a door: more work, out on the wall (in Dine with Cin it asks the room to take you there) */
+  .more{position:absolute;left:0;top:0;right:0;bottom:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding:0 18px 18px;
+        color:var(--paper);text-decoration:none;cursor:pointer}
+  .more-t{font-family:var(--display);font-weight:300;font-size:34px;line-height:1.02;letter-spacing:.01em}
+  html:not(.en) .more-t{font-family:var(--sans);font-weight:600;font-size:27px;line-height:1.25;letter-spacing:.08em}
+  .more-a{display:inline-block;margin-top:10px;font:400 22px/1 var(--sans);transition:transform .35s}
+  .more:hover .more-a,.more:focus-visible .more-a{transform:translateX(8px)}
+  .more:focus-visible{outline:1px solid var(--paper);outline-offset:-8px}
 
   /* ---------- P4 · capabilities ---------- */
   .cap-title{font-family:var(--display);font-weight:300;font-size:186px;line-height:1;white-space:nowrap;letter-spacing:-.005em}
@@ -185,7 +193,8 @@
     .proj .prole,.proj .en{font-size:15px}
     .proj .desc{font-size:15px;line-height:1.75;margin-top:8px}
     .award{margin-top:14px;gap:12px;flex-wrap:wrap}
-    #void{flex:0 0 auto!important;width:64px!important;height:77px!important;margin:48px 0 0 auto}
+    #void{flex:0 0 auto!important;width:150px!important;height:182px!important;margin:48px 0 0 auto}
+    .more{padding:0 14px 14px} .more-t{font-size:26px} html:not(.en) .more-t{font-size:21px}
 
     /* P4 */
     #band{position:relative!important;background:none;margin-top:4px}
@@ -210,7 +219,7 @@
     html.en .duty p{letter-spacing:.01em}
     html.en .proj .desc{white-space:normal;letter-spacing:.01em}
     html.en #projA .desc{width:540px} html.en #projB .desc{width:340px} html.en #projC .desc,html.en #projD .desc{width:336px}
-    html.en .award span{width:auto;padding-right:12px}
+    html.en .award span{width:auto;padding-right:12px;white-space:nowrap}
   }
 </style>
 </head>
@@ -342,7 +351,7 @@
       <div class="abs award" style="left:27px;top:405px"><img src="assets/tiger.png" alt="Tiger Roar"><span>2024年荣获虎啸奖 IP 打造银奖。</span></div>
     </div>
 
-    <div class="abs void" id="void" style="left:890px;top:1310px;width:190px;height:230px"><canvas></canvas></div>
+    <div class="abs void" id="void" style="left:890px;top:1310px;width:190px;height:230px"><canvas></canvas><a class="more" id="more" href="../" target="_top" aria-label="更多作品"><span class="more-t">更多<br>作品</span><span class="more-a">→</span></a></div>
   </div>
 </section>
 
@@ -403,11 +412,13 @@
     '#projC .desc': 'Renewing a traditional pharmacy’s flow, layout and displays, bringing a heritage brand into today’s retail.',
     '#projD .ttl': 'TCM Around You',
     '#projD .desc': 'Visual system and character IP for a TCM content platform, putting expert health knowledge in everyday terms.',
-    '.award span': '2024 Tiger Roar Awards · IP Silver',
+    '.award span': 'Tiger Roar 2024 · IP Silver',
+    '#more .more-t': 'MORE<br>WORK',
   };
   for (const k in T) document.querySelectorAll(k).forEach(el => { el.innerHTML = T[k]; });
   const tools = document.querySelectorAll('#tools > div');
   tools[0].dataset.final = 'TOOLS & TECHNOLOGIES'; tools[2].dataset.final = 'EDUCATION';
+  document.getElementById('more').setAttribute('aria-label', 'More work');
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -968,6 +979,8 @@ function PhotoAscii(box){
     setProgress(p){ manual = p <= 0 ? -1 : p * (maxDelay + .05); kick(); } };
 }
 
+// the black square's door: inside Dine with Cin it asks the room to show the wall of work; on its own it goes to the site
+document.getElementById('more').addEventListener('click', e => { if (window.parent !== window){ e.preventDefault(); window.parent.postMessage({ cin:'more-work' }, '*'); } });
 // the black square: an ink void that pours in from the top, with faint glyphs still forming inside
 function VoidGlyphs(el){
   const cv = el.querySelector('canvas'), ctx = cv.getContext('2d');
@@ -1059,6 +1072,7 @@ function buildP3(){
     .from(st3([[1080,1310]]), { scale:0, rotate:-90, duration:.2, ease:'back.out(2)' }, 0)
     .to(voidLine, { strokeDashoffset:0, duration:.5, ease:'none' }, 0)
     .from('#void', { scaleY:0, duration:.6, ease:'power2.inOut' }, .3)
+    .from('#more', { opacity:0, y:10, duration:.3 }, .85)
     .from(st3([[698,1540],[890,1540],[1080,1540]]), { scale:0, rotate:-90, duration:.2, ease:'back.out(2)', stagger:.06 }, .75);
 }
 
