@@ -6126,7 +6126,7 @@ const Wall = (() => {
   /* on phones a print's picture is fetched only when it first comes near the screen, and from works/wall-m/
      (640 px copies): all of them at full size at once was more than a phone's tab is allowed */
   const imgAt = (u) => (LITE ? `data-src="${u.startsWith('works/wall/') ? 'works/wall-m/' + u.slice(11) : u}"` : `src="${u}"`);
-  const wake = (e) => { if (e._awake) return; e._awake = true; e.querySelectorAll('img[data-src]').forEach((m) => { m.src = m.dataset.src; m.removeAttribute('data-src'); }); };
+  const wake = (e) => { if (e._awake) return; e._awake = true; e.querySelectorAll('img[data-src]').forEach((m) => { m.onerror = () => { m.onerror = null; if (m.src.includes('/wall-m/')) m.src = m.src.replace('/wall-m/', '/wall/'); }; m.src = m.dataset.src; m.removeAttribute('data-src'); }); };   // (a print added later without a small copy falls back to the full one)
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function livePlay(L) { liveStop(L); if (reduce || !on) { L.path.style.strokeDashoffset = 0; L.dot.style.opacity = 1; return; }
     const draw = L.path.animate([{ strokeDashoffset: L.len }, { strokeDashoffset: 0 }], { duration: 4000, easing: 'linear', fill: 'forwards' });
