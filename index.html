@@ -457,7 +457,7 @@ body.intro .lang.ico { opacity: 0; pointer-events: none; }
 .wx.words:hover em { text-decoration: underline; text-underline-offset: 4px; }
 .wx.thread { pointer-events: none; overflow: visible; z-index: 2; filter: drop-shadow(1.5px 4px 2.5px rgba(40, 25, 15, 0.32)); }
 .wx.thread path { fill: none; stroke: #b33a2a; stroke-width: 1.2px; vector-effect: non-scaling-stroke; opacity: 0.85; }
-.wx.thread .pin { fill: #c2412c; stroke: #c2412c; stroke-width: 0.8px; stroke-linejoin: round; vector-effect: non-scaling-stroke; opacity: 1; transform-box: fill-box; transform-origin: 50% 50%; animation: wa-twinkle 4s ease-in-out infinite; }
+.wx.thread .pin { fill: #c9a24a; stroke: #b8913c; stroke-width: 0.6px; stroke-linejoin: round; vector-effect: non-scaling-stroke; opacity: 1; transform-box: fill-box; transform-origin: 50% 50%; animation: wa-twinkle 4s ease-in-out infinite; }
 @keyframes wa-twinkle { 0%, 70%, 100% { transform: scale(1) rotate(0deg); } 80% { transform: scale(1.28) rotate(8deg); } 88% { transform: scale(0.92) rotate(0deg); } }
 @media (prefers-reduced-motion: reduce) { .wx.thread .pin { animation: none; } }
 .wa-head { transition: opacity .6s; } .wa-head.gone { opacity: 0; }
@@ -470,7 +470,7 @@ body.intro .lang.ico { opacity: 0; pointer-events: none; }
 .wa-load h2 { margin: 10px 0 0; font: 400 clamp(30px, 4.4vw, 54px)/1.04 "Bodoni Moda", Didot, serif; color: #2a241d; }
 .wa-load svg { display: block; width: 100%; height: 34px; margin: 14px 0 4px; overflow: visible; }
 .wa-load svg path { fill: none; stroke: #b5452f; stroke-width: 1.4; stroke-linecap: round; filter: drop-shadow(1px 3px 2px rgba(40, 25, 15, 0.28)); }
-.wa-load svg .pin1, .wa-load svg .pin2 { fill: #b5452f; stroke: none; } .wa-load svg .pin2 { opacity: 0; transition: opacity .3s; } .wa-load.full svg .pin2 { opacity: 1; }
+.wa-load svg .pin1, .wa-load svg .pin2 { fill: #c9a24a; stroke: none; } .wa-load svg .pin2 { opacity: 0; transition: opacity .3s; } .wa-load.full svg .pin2 { opacity: 1; }
 .wa-load p { margin: 0; font: 400 18px "Archive Hand", "Caveat", cursive; color: #6b5e4f; } .wa-load p b { font-weight: 400; color: #b5452f; margin-left: .4em; }
 .wa-stage.arrive .wp, .wa-stage.arrive .wx:not(.thread) { animation: wa-pin .6s cubic-bezier(.2, .7, .3, 1.25) both; animation-delay: var(--d, 0s); }
 .wa-stage.arrive .wx.thread { animation: wa-fade .9s ease-out both; animation-delay: .9s; }
@@ -6143,7 +6143,7 @@ const Wall = (() => {
         .concat([[mx, -1.1], [mx, -1.4], [mx, 1.2], [mx, 1.5], [x2, y1 - 0.4], [x1, y2 - 0.4]]);
       const c = cands.find(([cx, cy]) => clear(x1, y1, cx, cy, x2, y2)); if (c) segs.push(`<path d="M${(x1 + wx).toFixed(3)},${(y1 + wy).toFixed(3)} Q${(c[0] + wx).toFixed(3)},${(c[1] + wy).toFixed(3)} ${(x2 + wx).toFixed(3)},${(y2 + wy).toFixed(3)}"/>`); }
     pins = pins.map(([x, y]) => [x + wx, y + wy]);
-    k.th.innerHTML = segs.join('') + pins.map(([x, y], i) => `<path class="pin" style="animation-delay:${(-i * 1.37 % 4).toFixed(2)}s" d="${star(x, y, 0.062)}"/>`).join('');   // (pinned with the house's four-pointed star, not a round pin)
+    k.th.innerHTML = segs.join('') + pins.map(([x, y], i) => `<path class="pin" style="animation-delay:${(-i * 1.37 % 4).toFixed(2)}s" d="${star(x, y, 0.042)}"/>`).join('');   // (pinned with the house's four-pointed star, not a round pin)
   }
   let rethread = true;
   function place() {
@@ -6253,7 +6253,7 @@ const Wall = (() => {
   }
   // the first time in, wait for every print to arrive behind a loading card, then pin them all up from the middle out
   const loadEl = document.createElement('div'); loadEl.className = 'wa-load';
-  loadEl.innerHTML = '<div><small></small><h2>Spark the clue</h2><svg viewBox="0 0 400 34" preserveAspectRatio="none"><path d="M8,12 Q200,30 392,12" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path class="pin1" d="M8,4 Q8,12 16,12 Q8,12 8,20 Q8,12 0,12 Q8,12 8,4Z"/><path class="pin2" d="M392,4 Q392,12 400,12 Q392,12 392,20 Q392,12 384,12 Q392,12 392,4Z"/></svg><p><span></span><b>0%</b></p></div>';
+  loadEl.innerHTML = '<div><small></small><h2>Spark the clue</h2><svg viewBox="0 0 400 34" preserveAspectRatio="none"><path d="M8,12 Q200,30 392,12" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path class="pin1" d="M8,6.5 Q8,12 13.5,12 Q8,12 8,17.5 Q8,12 2.5,12 Q8,12 8,6.5Z"/><path class="pin2" d="M392,6.5 Q392,12 397.5,12 Q392,12 392,17.5 Q392,12 386.5,12 Q392,12 392,6.5Z"/></svg><p><span></span><b>0%</b></p></div>';
   el.appendChild(loadEl); let loaded = false, loading = null;
   function load() {
     if (loaded) return Promise.resolve(); if (loading) return loading;
