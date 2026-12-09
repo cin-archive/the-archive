@@ -1,6 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dine with Cin</title>
+<script src="lib/zh-hans.js"></script><!-- (Simplified Chinese: converts the page as it is drawn; set before anything is painted) -->
 <!-- the import map comes before every module, preloads included -->
 <script type="importmap">
 { "imports": {
@@ -36,7 +37,7 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js">
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three-gpu-pathtracer@0.0.23/build/index.module.js">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600&family=Federo&family=Marcellus&family=Share+Tech+Mono&family=Noto+Sans+TC:wght@400;500&family=Bodoni+Moda:opsz,wght@6..96,400&family=Pinyon+Script&family=Caveat:wght@500&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&family=Noto+Sans+SC:wght@400;500&family=Federo&family=Marcellus&family=Share+Tech+Mono&family=Noto+Sans+TC:wght@400;500&family=Bodoni+Moda:opsz,wght@6..96,400&family=Pinyon+Script&family=Caveat:wght@500&display=swap" media="print" onload="this.media='all'">
 <style>
 /* Layout: full-bleed WebGL canvas, quiet translucent HUD in two corners */
 :root {
@@ -46,8 +47,8 @@
   --panel: rgba(232, 231, 220, 0.72);
   --line: rgba(44, 43, 37, 0.14);
   --accent: #6b2a22;
-  --display: "Noto Serif TC", "Songti TC", serif;
-  --body: "Noto Sans TC", "PingFang TC", system-ui, sans-serif;
+  --display: "Noto Serif TC", "Noto Serif SC", "Songti TC", serif;
+  --body: "Noto Sans TC", "Noto Sans SC", "PingFang TC", system-ui, sans-serif;
   color-scheme: light;
 }
 html, body { height: 100%; overflow: hidden; }
@@ -119,7 +120,7 @@ body.outside .out-hint { opacity: 1; } body.over .out-hint { opacity: 0; }
 .mail-toast .row { display: flex; gap: 8px; }
 /* the fortune slip's message, set above the opened cookie */
 .fortune { position: fixed; left: 0; top: 0; z-index: 4; pointer-events: none; max-width: min(420px, 86vw); padding: 12px 20px;
-  background: #fbf7ee; color: #b3261e; font: 500 17px "Noto Serif TC", "Songti TC", serif; letter-spacing: 0.04em; text-align: center;
+  background: #fbf7ee; color: #b3261e; font: 500 17px "Noto Serif TC", "Noto Serif SC", "Songti TC", serif; letter-spacing: 0.04em; text-align: center;
   box-shadow: 0 6px 18px rgba(30, 20, 10, 0.18); border-radius: 2px; opacity: 0; transition: opacity .45s ease; }
 .fortune.on { opacity: 1; }
 /* Handwritten course title that appears over the food on hover, lines stepping down to the right */
@@ -163,14 +164,15 @@ body:has(.cv.open) .places button[data-place]::after { content: none; }
 .wander.on .wander-m { opacity: 1; visibility: visible; transform: none; transition: opacity .25s, transform .25s; }
 .wander-m button { padding: 8px 16px; border-radius: 12px; font-size: 12px; letter-spacing: 0.08em; white-space: nowrap; }
 .wander-m button[aria-current="true"] { background: rgba(255, 255, 255, 0.7); } #wander-b[aria-current="true"] { box-shadow: inset 0 0 0 1.5px currentColor; }
-body.inspecting .wander-m, body.paged .wander-m, body.intro .wander-m { display: none; }
+body.inspecting .wander-m, body.paged .wander-m, body.intro .wander-m:not(.lang-m) { display: none; }
+.lang-m button { font-family: "Noto Serif TC", "Noto Serif SC", serif; text-align: left; } body.intro .lang-m { background: rgba(30, 24, 18, 0.55); } body.intro .lang-m button { color: #f8f2e7; } body.intro .lang-m button[aria-current="true"] { background: rgba(248, 242, 231, 0.16); }
 @media (max-width: 640px) { .wander-m { top: calc(100% + 78px); } html:lang(en) .places button { padding: 6px 6px; letter-spacing: 0; } }
 .narr { position: fixed; z-index: 5; left: 50%; bottom: calc(100px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: max-content; max-width: min(600px, calc(100vw - 48px)); margin: 0;
-  text-align: center; font: 400 14.5px/1.85 "Noto Serif TC", "Songti TC", serif; letter-spacing: 0.08em; color: var(--ink); pointer-events: none;
+  text-align: center; font: 400 14.5px/1.85 "Noto Serif TC", "Noto Serif SC", "Songti TC", serif; letter-spacing: 0.08em; color: var(--ink); pointer-events: none;
   background: var(--panel); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 22px; box-shadow: 0 6px 24px rgba(30, 26, 20, 0.12); opacity: 0; transition: opacity .9s ease; padding: 9px 24px; }
 /* (a strip of frosted glass, the same as the bar of places at the top: dark words, readable over linen, grass or the wall) */
 .narr.on { opacity: 1; }
-.narr-go { pointer-events: auto; margin-left: 10px; padding: 0 10px; border-radius: 999px; font: 500 15px/1.6 "Noto Sans TC", sans-serif; color: var(--ink); background: rgba(255, 255, 255, 0.6); cursor: pointer; vertical-align: 1px; opacity: 0; transition: opacity .5s ease, background .2s; }
+.narr-go { pointer-events: auto; margin-left: 10px; padding: 0 10px; border-radius: 999px; font: 500 15px/1.6 "Noto Sans TC", "Noto Sans SC", sans-serif; color: var(--ink); background: rgba(255, 255, 255, 0.6); cursor: pointer; vertical-align: 1px; opacity: 0; transition: opacity .5s ease, background .2s; }
 .narr.on .narr-go { opacity: 1; transition-delay: calc(var(--i) * 45ms), 0s; } .narr-go:hover { background: rgba(255, 255, 255, 0.95); }
 body.narr-on .out-hint { opacity: 0; }
 .narr span { opacity: 0; filter: blur(3px); transition: opacity .5s ease, filter .5s ease; }
@@ -246,9 +248,9 @@ html:lang(en) .narr { font: italic 400 16px/1.8 "Bodoni Moda", Didot, Georgia, s
 .gb-list { list-style: none; margin: 0; padding: 0; overflow: auto; display: grid; gap: 12px; align-content: start; min-height: 80px; }
 .gb-list li { border-bottom: 1px dashed rgba(90, 70, 50, 0.25); padding-bottom: 10px; }
 .gb-list .who { font: 400 20px "Archive Hand", "Caveat", cursive; color: #6b2a22; }
-.gb-list .what { font: 400 14px/1.7 "Noto Serif TC", serif; white-space: pre-wrap; overflow-wrap: anywhere; }
+.gb-list .what { font: 400 14px/1.7 "Noto Serif TC", "Noto Serif SC", serif; white-space: pre-wrap; overflow-wrap: anywhere; }
 .gb-form { display: grid; gap: 8px; }
-.gb-form input, .gb-form textarea { font: 400 15px "Noto Serif TC", serif; color: #2a211a; background: #fffdf8; border: none; border-bottom: 1px solid rgba(90, 70, 50, 0.3);
+.gb-form input, .gb-form textarea { font: 400 15px "Noto Serif TC", "Noto Serif SC", serif; color: #2a211a; background: #fffdf8; border: none; border-bottom: 1px solid rgba(90, 70, 50, 0.3);
   border-radius: 4px 4px 0 0; padding: 8px 10px; outline: none; resize: vertical; }
 .gb-form textarea { min-height: 64px; }
 .gb-form .row { display: flex; gap: 8px; justify-content: flex-end; align-items: center; }
@@ -262,14 +264,14 @@ html:lang(en) .narr { font: italic 400 16px/1.8 "Bodoni Moda", Didot, Georgia, s
 .cv.peek:hover { transform: translate(-50%, -50%) rotate(-4deg); }
 .cv.open { transform: translate(0, -50%) rotate(-1deg); cursor: default; }
 .cv-sheet { background: #fdfcf9; color: #2a241d; border-radius: 2px; box-shadow: 0 22px 50px rgba(30, 24, 16, 0.3), 0 2px 6px rgba(30, 24, 16, 0.1);
-  padding: 34px 32px 28px; max-height: 82vh; overflow: auto; font: 400 12.5px/1.75 "Noto Serif TC", serif; }
+  padding: 34px 32px 28px; max-height: 82vh; overflow: auto; font: 400 12.5px/1.75 "Noto Serif TC", "Noto Serif SC", serif; }
 .cv-sheet header { padding-bottom: 14px; margin-bottom: 4px; border-bottom: 1px solid rgba(60, 50, 40, 0.14); }
 .cv-sheet h2 { margin: 0; font: 400 30px/1.1 "Bodoni Moda", Didot, serif; letter-spacing: 0.08em; }
 .cv-sheet .cv-role { margin: 6px 0 0; font-size: 12.5px; letter-spacing: 0.02em; }
 .cv-sheet .cv-fields { margin: 2px 0 0; font-size: 11px; color: #8a7f72; }
 .cv-sheet .cv-motto { margin: 10px 0 0; font-style: italic; color: #6b2a22; }
 .cv-sheet .cv-contact { margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11px; color: #5d544a; }
-.cv-sheet h3 { margin: 20px 0 8px; font: 600 10.5px/1.4 "Noto Serif TC", serif; letter-spacing: 0.18em; color: #6b2a22; text-transform: uppercase; }
+.cv-sheet h3 { margin: 20px 0 8px; font: 600 10.5px/1.4 "Noto Serif TC", "Noto Serif SC", serif; letter-spacing: 0.18em; color: #6b2a22; text-transform: uppercase; }
 .cv-sheet h3 span { margin-left: 8px; letter-spacing: 0.1em; color: #a39a8c; font-weight: 400; }
 .cv-sheet p { margin: 0 0 6px; }
 .cv-sheet .cv-item { margin: 0 0 12px; }
@@ -295,7 +297,7 @@ html:lang(en) .narr { font: italic 400 16px/1.8 "Bodoni Moda", Didot, Georgia, s
 .cvm-cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #1d1b19; transition: opacity .6s; pointer-events: none; }
 .cvm.ready .cvm-cover { opacity: 0; }
 .cvm-cover b { font: 400 min(18vw, 210px)/0.9 "Marcellus", serif; letter-spacing: 0.04em; }
-.cvm-cover span { margin-top: 20px; font: 400 14px "Marcellus", "Noto Sans TC", serif; letter-spacing: 0.22em; }
+.cvm-cover span { margin-top: 20px; font: 400 14px "Marcellus", "Noto Sans TC", "Noto Sans SC", serif; letter-spacing: 0.22em; }
 .cvm-cover i { position: absolute; right: 70px; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; font: 400 15px "Marcellus", serif; font-style: normal; letter-spacing: 0.34em; }
 .np-nav { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 12px; } .cv:not(.open) .np-nav { visibility: hidden; }
 .np-nav .np-put { height: 34px; padding: 0 16px; border-radius: 999px; background: rgba(244, 239, 230, 0.92) !important; color: #1f1b16; cursor: pointer; font: 400 15px "Archive Hand", "Caveat", cursive; }
@@ -316,33 +318,33 @@ body.intro .lang.ico { opacity: 0; pointer-events: none; }
 .inspect { color: #2a211a; }
 .inspect-close { color: #2a211a !important; background: rgba(42, 33, 26, 0.06) !important; }
 .inspect-close:hover { background: rgba(42, 33, 26, 0.12) !important; }
-.dc { position: absolute; inset: 0; opacity: 0; transition: opacity .7s .25s; font-family: "Noto Serif TC", serif; }
+.dc { position: absolute; inset: 0; opacity: 0; transition: opacity .7s .25s; font-family: "Noto Serif TC", "Noto Serif SC", serif; }
 .inspect.on .dc { opacity: 1; }
 .inspect:not(.on) .dc-card { pointer-events: none; }   /* (hidden, the card must not catch clicks meant for the room: the CV on its table sits just there) */
 /* the words: one quiet column, as a menu card is set (a serif name, grey sans notes, hairlines between) */
 .dc-card { position: absolute; pointer-events: auto; left: calc(8vw - 26px + env(safe-area-inset-left, 0px)); top: 50%; transform: translateY(-50%); width: clamp(230px, 22vw, 310px); max-height: 70vh; display: flex; flex-direction: column;
   padding: 28px 26px; background: rgba(244, 239, 231, 0.62); border-radius: 3px; box-shadow: 0 0 40px 22px rgba(244, 239, 231, 0.5); }   /* (a pale sheet of the same paper under the words, its edge feathered into the blur) */
-.dc-name { margin: 0; flex: none; font: 600 clamp(18px, 1.55vw, 23px)/1.3 "Noto Serif TC", serif; color: #2f2922; letter-spacing: 0.01em; }
-.dc-sub { margin: 6px 0 0; flex: none; font: 400 12px/1.55 "Helvetica Neue", Helvetica, Arial, "Noto Sans TC", sans-serif; color: #9a9289; }
-.dc-no { margin: 14px 0 0; flex: none; text-align: right; font: 600 12.5px/1 "Noto Serif TC", serif; letter-spacing: 0.08em; color: var(--dc-accent, #6b2430); }
+.dc-name { margin: 0; flex: none; font: 600 clamp(18px, 1.55vw, 23px)/1.3 "Noto Serif TC", "Noto Serif SC", serif; color: #2f2922; letter-spacing: 0.01em; }
+.dc-sub { margin: 6px 0 0; flex: none; font: 400 12px/1.55 "Helvetica Neue", Helvetica, Arial, "Noto Sans TC", "Noto Sans SC", sans-serif; color: #9a9289; }
+.dc-no { margin: 14px 0 0; flex: none; text-align: right; font: 600 12.5px/1 "Noto Serif TC", "Noto Serif SC", serif; letter-spacing: 0.08em; color: var(--dc-accent, #6b2430); }
 .dc-card hr { flex: none; width: 100%; margin: 14px 0; border: 0; border-top: 1px solid rgba(60, 50, 40, 0.16); }
-.dc-card h4 { margin: 0 0 7px; flex: none; font: 500 14px/1.3 "Noto Serif TC", serif; color: #8a8279; }
+.dc-card h4 { margin: 0 0 7px; flex: none; font: 500 14px/1.3 "Noto Serif TC", "Noto Serif SC", serif; color: #8a8279; }
 #dc-body { overflow: auto; min-height: 0; scrollbar-width: thin; }
-#dc-body p { margin: 0 0 8px; font: 400 12px/1.7 "Helvetica Neue", Helvetica, Arial, "Noto Sans TC", sans-serif; color: #8c847a; }
-.dc-more { flex: none; align-self: flex-start; padding: 0; background: none !important; font: 500 12px/1.4 "Helvetica Neue", Helvetica, Arial, "Noto Sans TC", sans-serif; letter-spacing: 0.04em; color: #3a332b; cursor: pointer; }
+#dc-body p { margin: 0 0 8px; font: 400 12px/1.7 "Helvetica Neue", Helvetica, Arial, "Noto Sans TC", "Noto Sans SC", sans-serif; color: #8c847a; }
+.dc-more { flex: none; align-self: flex-start; padding: 0; background: none !important; font: 500 12px/1.4 "Helvetica Neue", Helvetica, Arial, "Noto Sans TC", "Noto Sans SC", sans-serif; letter-spacing: 0.04em; color: #3a332b; cursor: pointer; }
 .dc-more::after { content: "  →"; }
 .dc-more:hover { color: var(--dc-accent, #6b2430); }
 .dc-list { flex: none; margin: 0; padding: 0; list-style: none; }
-.dc-list li { display: flex; gap: 10px; align-items: baseline; font: 400 12px/1.85 "Helvetica Neue", Helvetica, Arial, "Noto Sans TC", sans-serif; color: #4a4238; }
-.dc-list small { flex: none; width: 1.6em; font: 600 9.5px/1 "Noto Serif TC", serif; letter-spacing: 0.08em; color: #aaa196; }
+.dc-list li { display: flex; gap: 10px; align-items: baseline; font: 400 12px/1.85 "Helvetica Neue", Helvetica, Arial, "Noto Sans TC", "Noto Sans SC", sans-serif; color: #4a4238; }
+.dc-list small { flex: none; width: 1.6em; font: 600 9.5px/1 "Noto Serif TC", "Noto Serif SC", serif; letter-spacing: 0.08em; color: #aaa196; }
 .dc-card .dc-more { margin-top: 2px; }
 .dc-para { display: none; }
 @media (max-aspect-ratio: 1/1) {
   .dc-card { left: calc(24px + env(safe-area-inset-left, 0px)); right: calc(24px + env(safe-area-inset-right, 0px)); top: calc(8vh - 16px + env(safe-area-inset-top, 0px)); transform: none; width: auto; max-width: 420px; max-height: 32vh; padding: 16px 18px; margin: 0 -18px; box-shadow: 0 0 24px 12px rgba(244, 239, 231, 0.55); }
   .dc-card .dc-list, .dc-card .dc-list-hr { display: none; }
   .dc-para { display: block; position: absolute; left: calc(24px + env(safe-area-inset-left, 0px)); right: calc(24px + env(safe-area-inset-right, 0px)); bottom: calc(5vh + env(safe-area-inset-bottom, 0px));
-    margin: 0 -14px; padding: 12px 14px 10px; background: rgba(244, 239, 231, 0.62); border-radius: 3px; box-shadow: 0 0 24px 12px rgba(244, 239, 231, 0.55); font: 400 11.5px/1.75 "Helvetica Neue", Helvetica, Arial, "Noto Sans TC", sans-serif; color: #5a5147; }
-  .dc-para small { font: 600 9px/1 "Noto Serif TC", serif; letter-spacing: 0.06em; color: #aaa196; margin-right: 4px; }
+    margin: 0 -14px; padding: 12px 14px 10px; background: rgba(244, 239, 231, 0.62); border-radius: 3px; box-shadow: 0 0 24px 12px rgba(244, 239, 231, 0.55); font: 400 11.5px/1.75 "Helvetica Neue", Helvetica, Arial, "Noto Sans TC", "Noto Sans SC", sans-serif; color: #5a5147; }
+  .dc-para small { font: 600 9px/1 "Noto Serif TC", "Noto Serif SC", serif; letter-spacing: 0.06em; color: #aaa196; margin-right: 4px; }
   .dc-para span { white-space: nowrap; } .dc-para span:not(:last-child)::after { content: "·"; margin: 0 2px 0 7px; color: #c2b9ad; }
 }
 /* ---- a course with a site of its own: the dish floats at the left, a tall screen beside it carries the site
@@ -356,7 +358,7 @@ body.intro .lang.ico { opacity: 0; pointer-events: none; }
 .inspect.screen.on .dscreen { opacity: 1; transform: none; pointer-events: auto; transition-delay: .45s; }
 .ds-top { flex: none; display: flex; align-items: baseline; gap: 12px; padding: 2px 4px 10px; border-bottom: 1px solid rgba(42, 36, 29, 0.14); }
 .ds-no { flex: none; font: 500 10px/1 "Bodoni Moda", serif; letter-spacing: 0.22em; color: var(--dc-accent, #6b2430); text-transform: uppercase; }
-.ds-name { flex: 1; min-width: 0; font: 600 15px/1.3 "Noto Serif TC", serif; color: #2f2922; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ds-name { flex: 1; min-width: 0; font: 600 15px/1.3 "Noto Serif TC", "Noto Serif SC", serif; color: #2f2922; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ds-ext { flex: none; font: 400 16px "Archive Hand", "Caveat", cursive; color: #6b5e4f; text-decoration: none; white-space: nowrap; }
 .ds-ext:hover { color: #2a241d; }
 .ds-frame { position: relative; flex: 1; min-height: 0; margin-top: 10px; background: #faf8f3; overflow: hidden; }
@@ -373,7 +375,7 @@ body.intro .lang.ico { opacity: 0; pointer-events: none; }
   .ds-frame { margin-top: 7px; }
 }
 /* ---- a project, page by page: a banner of plates that swipes sideways, the words below follow ---- */
-.folio, .wall { position: fixed; inset: 0; z-index: 9; background: #f6f3ec; color: #2a241d; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s; font-family: "Noto Serif TC", serif; }
+.folio, .wall { position: fixed; inset: 0; z-index: 9; background: #f6f3ec; color: #2a241d; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity .5s, visibility 0s .5s; font-family: "Noto Serif TC", "Noto Serif SC", serif; }
 .folio.on, .wall.on { opacity: 1; visibility: visible; transition: opacity .5s; }
 .folio { z-index: 10; display: flex; flex-direction: column; }
 .fo-top, .wa-top { display: flex; align-items: center; gap: 16px; padding: calc(16px + env(safe-area-inset-top, 0px)) calc(80px + env(safe-area-inset-right, 0px)) 10px calc(20px + env(safe-area-inset-left, 0px)); }
@@ -397,7 +399,7 @@ body.intro .lang.ico { opacity: 0; pointer-events: none; }
 .fo-note.b { right: -3vw; bottom: -34px; text-align: right; transform: rotate(2deg); } .fo-note.b svg { right: 30%; bottom: 100%; transform: scaleY(-1); }
 .fo-text { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 4px 6vw; align-content: start; padding: 6px 17vw calc(24px + env(safe-area-inset-bottom, 0px)); transition: opacity .3s; }
 .fo-text.fade { opacity: 0; }
-.fo-text h3 { margin: 0; font: 400 clamp(18px, 2vw, 24px)/1.3 "Noto Serif TC", serif; }
+.fo-text h3 { margin: 0; font: 400 clamp(18px, 2vw, 24px)/1.3 "Noto Serif TC", "Noto Serif SC", serif; }
 .fo-text h3 span { display: block; margin-bottom: 6px; font: 500 10px/1.4 "Bodoni Moda", serif; letter-spacing: 0.24em; color: #9a8d7c; }
 .fo-text p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.9; color: #3f352b; }
 .fo-text p.fo-intro { color: #8a7f72; font-size: 12.5px; }
@@ -429,7 +431,7 @@ body.intro .lang.ico { opacity: 0; pointer-events: none; }
 .wa-head { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; pointer-events: none; width: min(720px, 86vw); z-index: 0; text-shadow: 0 0 18px #f4f0e8, 0 0 6px #f4f0e8; }   /* (under the prints; it fades once the wall is moved) */
 .wa-head small { display: block; font: 500 10px/1.6 "Bodoni Moda", serif; letter-spacing: 0.3em; color: #9a8d7c; }
 .wa-head h2 { margin: 10px 0 0; font: 400 clamp(34px, 5.6vw, 72px)/1.04 "Bodoni Moda", Didot, serif; letter-spacing: 0.01em; color: #2a241d; }
-.wa-head h2.zh { font-family: "Noto Serif TC", serif; font-weight: 400; letter-spacing: 0.06em; }
+.wa-head h2.zh { font-family: "Noto Serif TC", "Noto Serif SC", serif; font-weight: 400; letter-spacing: 0.06em; }
 .wa-head svg { display: block; width: 150px; height: 30px; margin: 6px auto 0; overflow: visible; }
 .wa-head svg path { fill: none; stroke: #b5452f; stroke-width: 1.5; stroke-linecap: round; }
 .wa-head p { margin: 8px 0 0; font: 400 18px "Archive Hand", "Caveat", cursive; color: #6b5e4f; }
@@ -450,9 +452,9 @@ body.intro .lang.ico { opacity: 0; pointer-events: none; }
 .wx.stk { cursor: pointer; } .wx.stk img { filter: drop-shadow(0 3px 4px rgba(40, 30, 20, 0.08)); }
 .wx.pol:hover, .wx.stk:hover { z-index: 2; }
 .wx.words { z-index: 1; cursor: pointer; text-align: center; padding: 0 calc(var(--u) * 0.06); }
-.wx.words small { display: block; font: 500 calc(var(--u) * 0.042)/1.4 "Bodoni Moda", "Noto Serif TC", serif; letter-spacing: 0.24em; color: #9a8d7c; }
-.wx.words h3 { margin: calc(var(--u) * 0.03) 0 0; font: 500 calc(var(--u) * 0.11)/1.18 "Noto Serif TC", "Bodoni Moda", serif; letter-spacing: 0.03em; color: #2a241d; text-wrap: balance; }
-.wx.words p { margin: calc(var(--u) * 0.05) auto 0; max-width: 92%; font: 400 calc(var(--u) * 0.056)/1.6 "Noto Serif TC", serif; color: #5e5246; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.wx.words small { display: block; font: 500 calc(var(--u) * 0.042)/1.4 "Bodoni Moda", "Noto Serif TC", "Noto Serif SC", serif; letter-spacing: 0.24em; color: #9a8d7c; }
+.wx.words h3 { margin: calc(var(--u) * 0.03) 0 0; font: 500 calc(var(--u) * 0.11)/1.18 "Noto Serif TC", "Noto Serif SC", "Bodoni Moda", serif; letter-spacing: 0.03em; color: #2a241d; text-wrap: balance; }
+.wx.words p { margin: calc(var(--u) * 0.05) auto 0; max-width: 92%; font: 400 calc(var(--u) * 0.056)/1.6 "Noto Serif TC", "Noto Serif SC", serif; color: #5e5246; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .wx.words em { display: inline-block; margin-top: calc(var(--u) * 0.04); font: 400 calc(var(--u) * 0.068)/1 "Archive Hand", "Caveat", cursive; font-style: normal; color: #b5452f; }
 .wx.words:hover em { text-decoration: underline; text-underline-offset: 4px; }
 .wx.thread { pointer-events: none; overflow: visible; z-index: 2; filter: drop-shadow(1.5px 4px 2.5px rgba(40, 25, 15, 0.32)); }
@@ -543,7 +545,7 @@ body.case-on .topbar { visibility: hidden; }   /* (the page has its own bar alon
 </style>
 
 <canvas id="c"></canvas>
-<div class="topbar"><div class="wander" id="wander"><button id="wander-b" class="lang ico" type="button" aria-expanded="false" aria-controls="wander-m"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.8 8.2l-2.2 5.4-5.4 2.2 2.2-5.4z"/></svg></button><div class="wander-m" id="wander-m"><button type="button" data-v="1" data-i18n="vOut">戶外</button><button type="button" data-v="3" data-i18n="vLamp">星燈</button></div></div><button id="w-tog" class="lang ico" type="button" aria-label="晴天 / 雨天" title="晴天 / 雨天" aria-pressed="false"><svg class="i-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="i-rain" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15.5h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.1 9 3.3 3.3 0 0 0 7 15.5z"/><path d="M9 18.5l-1 2.5M13 18.5l-1 2.5M17 18.5l-1 2.5"/></svg></button><button id="snd" class="lang ico" type="button" aria-label="聲音" title="聲音" aria-pressed="true"><svg class="i-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="i-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button id="lang" class="lang" type="button">EN</button></div>
+<div class="topbar"><div class="wander" id="wander"><button id="wander-b" class="lang ico" type="button" aria-expanded="false" aria-controls="wander-m"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.8 8.2l-2.2 5.4-5.4 2.2 2.2-5.4z"/></svg></button><div class="wander-m" id="wander-m"><button type="button" data-v="1" data-i18n="vOut">戶外</button><button type="button" data-v="3" data-i18n="vLamp">星燈</button></div></div><button id="w-tog" class="lang ico" type="button" aria-label="晴天 / 雨天" title="晴天 / 雨天" aria-pressed="false"><svg class="i-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="i-rain" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15.5h10a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.1 9 3.3 3.3 0 0 0 7 15.5z"/><path d="M9 18.5l-1 2.5M13 18.5l-1 2.5M17 18.5l-1 2.5"/></svg></button><button id="snd" class="lang ico" type="button" aria-label="聲音" title="聲音" aria-pressed="true"><svg class="i-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="i-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><div class="wander lang-w" id="lang-w"><button id="lang" class="lang" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lang-m">繁</button><div class="wander-m lang-m" id="lang-m" data-no-sc><button type="button" data-l="tc" lang="zh-Hant">繁體中文</button><button type="button" data-l="sc" lang="zh-Hans">简体中文</button><button type="button" data-l="en" lang="en">English</button></div></div></div>
 <script>document.body.classList.add("intro");</script>
 <div class="vignette"></div>
 <div class="hud title">
@@ -1041,7 +1043,7 @@ const I18N = {
     docTitle: 'Dine with Cin · 晨光餐桌', hudSub: '五件作品 · 五道菜 · 晨光餐桌', expo: '曝光', pt: '高品質（路徑追蹤）',
     hint: '拖曳旋轉 · 滾輪縮放 · 右鍵平移<br>WASD／方向鍵走動 · Q／E 升降<br>按住杯子拿起 · 點菜端詳 · 點菜單閱讀<br>點窗外的椅子，去草地上坐坐', sndOn: '聲音 開', sndOff: '聲音 關', reset: '重置',
     putBack: '放回', bookHint: '點菜名端詳那道菜 · 點菜單外回到餐桌', enter: '入座', loading: '正在整理桌面',
-    ready: '輕觸入座 · 建議開啟聲音', land: '最佳觀賞為橫屏', noWebgl: '此瀏覽器無法啟用 WebGL', noLink: '這件作品的連結還沒設定', lang: 'EN', langLabel: 'Switch to English',
+    ready: '輕觸入座 · 建議開啟聲音', land: '最佳觀賞為橫屏', noWebgl: '此瀏覽器無法啟用 WebGL', noLink: '這件作品的連結還沒設定', lang: 'EN', langLabel: '語言 · Language',
     stLive: '即時預覽', stWait: '停下後開始路徑追蹤', stBuild: '建立路徑追蹤…', stPt: (n, m) => `路徑追蹤 ${n} / ${m}`, stDone: (m) => `路徑追蹤完成 · ${m} 樣本`,
     gbTitle: '留言簿', gbHint: '留下你的名字和一句話，大家都看得到', gbName: '你的名字', gbText: '想說的話…', gbSign: '簽名', gbClose: '關閉', gbEmpty: '還沒有人留言，成為第一個吧', gbLocal: '預覽模式：留言只存在你的瀏覽器', gbMail: '留下你的名字和一句話，會直接寄給我', gbSaved: '簽好了，謝謝你', gbFail: '沒有送出，請稍後再試', gbNoWrite: '這裡只能閱讀留言', gbLoading: '正在翻開留言簿…', gbBook: '留言簿', gbBookSub: '簽下你的名字', gbAnon: '一位客人',
     namePh: '你的名字', guideGlass: (n) => `${n ? n + '，' : ''}先拿一杯酒吧`, wallOut: ['窗外有一片草地', '去戶外坐坐  →'], wallGb: ['留言簿就在桌上 · 簽下名字', '摘回的花會紮成花束放在這裡'], posyTitle: '摘下的花', posyBack: '回到室內，花會紮成一束', bqReady: '你摘的花束好了，就在留言台上', bqSave: '把花束帶走 · 存成桌布', bqSaved: '桌布存好了', bqFail: '這裡無法下載，試試在瀏覽器中開啟',
@@ -1054,7 +1056,7 @@ const I18N = {
     docTitle: 'Dine with Cin', hudSub: 'Five works · five courses · a morning table', expo: 'Exposure', pt: 'High quality (path traced)',
     hint: 'Drag to look · scroll to zoom · right-drag to pan<br>WASD / arrow keys to walk · Q / E up and down<br>Hold a glass to lift it · click a dish · read the menu<br>Click a chair past the window to sit outside', sndOn: 'Sound on', sndOff: 'Sound off', reset: 'Reset',
     putBack: 'Put back', bookHint: 'Click a course to hold it up · click off the menu to return', enter: 'Take a seat', loading: 'Preparing the table',
-    ready: 'Tap to be seated · best with sound on', land: 'Best viewed in landscape', noWebgl: 'This browser cannot start WebGL', noLink: 'This work has no link yet', lang: '中', langLabel: '切換為中文',
+    ready: 'Tap to be seated · best with sound on', land: 'Best viewed in landscape', noWebgl: 'This browser cannot start WebGL', noLink: 'This work has no link yet', lang: '中', langLabel: 'Language · 語言',
     stLive: 'Live view', stWait: 'Path tracing starts when you pause', stBuild: 'Preparing the path tracer…', stPt: (n, m) => `Path tracing ${n} / ${m}`, stDone: (m) => `Path traced · ${m} samples`,
     gbTitle: 'Guestbook', gbHint: 'Leave your name and a line; everyone can read it', gbName: 'Your name', gbText: 'A few words…', gbSign: 'Sign', gbClose: 'Close', gbEmpty: 'No one has signed yet. Be the first', gbLocal: 'Preview: your note stays in this browser only', gbMail: 'Leave your name and a line; it comes straight to me', gbSaved: 'Signed. Thank you', gbFail: 'Not sent. Please try again', gbNoWrite: 'You can read the notes here', gbLoading: 'Opening the guestbook…', gbBook: 'Guestbook', gbBookSub: 'sign your name', gbAnon: 'A guest',
     namePh: 'Your name', guideGlass: (n) => `${n ? n + ', ' : ''}take a glass first`, wallOut: ['A MEADOW PAST THE WINDOW', 'GO AND SIT OUTSIDE  →'], wallGb: ['THE GUESTBOOK IS ON THE TABLE', 'PICKED FLOWERS ARE TIED HERE'], posyTitle: 'Picked', posyBack: 'Go back inside and they become a bouquet', bqReady: 'Your bouquet is ready, on the guestbook stand', bqSave: 'Take the bouquet · save as wallpaper', bqSaved: 'Wallpaper saved', bqFail: 'Downloads are blocked here; try opening the page in a browser',
@@ -1064,22 +1066,38 @@ const I18N = {
     bookSix: 'five works · five courses', bookFlip: 'turn the page for each course', bookView: 'View the work  →', bookMore: 'More works  →', bookThanks: 'Thank you for dining',
   },
 };
-let LANG = (() => { try { const v = localStorage.getItem('dwc-lang'); if (v === 'zh' || v === 'en') return v; } catch (e) {} return /^zh/i.test(navigator.language || '') ? 'zh' : 'en'; })();
+// three languages: 繁體 (LANG 'zh'), 简体 (LANG 'zh' with SC: the same Chinese text, converted as it is drawn) and English
+let SC = false, LANG = (() => { let v = null; try { v = localStorage.getItem('dwc-lang'); } catch (e) {}
+  if (v === 'sc') { SC = true; return 'zh'; } if (v === 'zh' || v === 'en') return v;
+  const n = navigator.language || ''; if (/^zh/i.test(n)) { SC = /^zh-(cn|sg|my|hans)/i.test(n); return 'zh'; } return 'en'; })();
+const scHand = document.createElement('style');   // (the handwriting face has no Simplified forms: those notes are written in Long Cang instead)
+scHand.textContent = '@font-face { font-family: "Archive Hand"; src: url("fonts/archive-hand-sc.woff2") format("woff2"); font-display: swap; size-adjust: 88%; unicode-range: U+2018-2019, U+201C-201D, U+3000-303F, U+3400-9FFF, U+FF00-FFEF; }';
+function setSC(on) { SC = on; if (on && !scHand.isConnected) document.head.appendChild(scHand); if (!on) scHand.remove(); if (window.ZHS) ZHS.set(on); }
+setSC(SC);
 const tr = (k, ...a) => { const v = I18N[LANG][k]; return typeof v === 'function' ? v(...a) : v; };
 const langListeners = [];
 function applyLang() {
-  document.documentElement.lang = LANG === 'zh' ? 'zh-Hant' : 'en';
+  document.documentElement.lang = LANG === 'zh' ? (SC ? 'zh-Hans' : 'zh-Hant') : 'en';
   document.title = tr('docTitle');
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = tr(el.dataset.i18n); });
   document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = tr(el.dataset.i18nHtml); });
   document.querySelectorAll('[data-i18n-ph]').forEach((el) => { el.placeholder = tr(el.dataset.i18nPh); el.setAttribute('aria-label', tr(el.dataset.i18nPh)); });
-  const b = document.getElementById('lang'); b.textContent = tr('lang'); b.setAttribute('aria-label', tr('langLabel'));
-  langListeners.forEach((f) => f());
+  const code = LANG === 'en' ? 'en' : SC ? 'sc' : 'tc', b = document.getElementById('lang');
+  b.textContent = { tc: '繁', sc: '简', en: 'EN' }[code]; b.setAttribute('aria-label', tr('langLabel')); b.title = tr('langLabel');
+  document.querySelectorAll('#lang-m button').forEach((x) => x.setAttribute('aria-current', String(x.dataset.l === code)));
+  langListeners.forEach((f) => { try { f(); } catch (e) { console.error('language refresh', e); } });   // (one that fails must not keep the rest in the old language)
+  const en = document.getElementById('enter'); if (en) en.setAttribute('aria-label', LANG === 'en' ? 'Take a seat' : '入座');
 }
-document.getElementById('lang').addEventListener('click', () => {
-  LANG = LANG === 'zh' ? 'en' : 'zh'; try { localStorage.setItem('dwc-lang', LANG); } catch (e) {}
+function setLang(code) {   // 'tc' | 'sc' | 'en'
+  const L = code === 'en' ? 'en' : 'zh'; if (L === LANG && (code === 'sc') === SC) return;
+  LANG = L; setSC(code === 'sc'); try { localStorage.setItem('dwc-lang', code === 'tc' ? 'zh' : code); } catch (e) {}
   applyLang();
-});
+}
+{ const w = document.getElementById('lang-w'), b = document.getElementById('lang'), to = (on) => { w.classList.toggle('on', on); b.setAttribute('aria-expanded', String(on)); };
+  b.addEventListener('click', () => to(!w.classList.contains('on')));
+  document.getElementById('lang-m').addEventListener('click', (e) => { const x = e.target.closest('button'); if (x) { setLang(x.dataset.l); to(false); } });
+  document.addEventListener('pointerdown', (e) => { if (!w.contains(e.target)) to(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') to(false); }); }
 applyLang();
 
 /* Lathe with per-vertex transform. profile: [[r,y], ...] from axis-bottom, outward, up, then inner back down. */
@@ -2120,11 +2138,11 @@ const FORTUNE = { cookies: [], active: false };
       g.strokeStyle = 'rgba(179,38,30,0.55)'; g.lineWidth = 5; g.strokeRect(26, 26, W - 52, H - 52);
       g.fillStyle = '#b3261e'; g.textAlign = 'center'; g.textBaseline = 'middle';
       const big = zh ? '幸運籤' : 'LUCKY DRAW', small = zh ? 'LUCKY DRAW' : 'pick a cookie';
-      g.font = zh ? `600 168px "Noto Serif TC", "Songti TC", serif` : `500 150px "Bodoni Moda", Didot, serif`;
+      g.font = zh ? `600 168px "Noto Serif TC", "Noto Serif SC", "Songti TC", serif` : `500 150px "Bodoni Moda", Didot, serif`;
       if (!zh) g.letterSpacing = '10px';
       g.fillText(big, W / 2, H * 0.44, W - 120);
       g.letterSpacing = zh ? '14px' : '2px';
-      g.fillStyle = '#7a6a5a'; g.font = zh ? `400 58px "Bodoni Moda", Didot, serif` : `italic 400 64px "Noto Serif TC", serif`;
+      g.fillStyle = '#7a6a5a'; g.font = zh ? `400 58px "Bodoni Moda", Didot, serif` : `italic 400 64px "Noto Serif TC", "Noto Serif SC", serif`;
       g.fillText(small, W / 2, H * 0.76, W - 120); g.letterSpacing = '0px';
       tex.needsUpdate = true;
     };
@@ -2368,7 +2386,7 @@ const footedBowl = (r) => lathe(shell([[0, 0], [r * 0.55, 0], [r * 0.56, 0.003],
   const fill = () => { const zh = LANG === 'zh'; card.querySelector('h3').textContent = zh ? '寶石聖誕樹' : 'Glamorous Gem';
     card.querySelector('p').textContent = zh ? '即將在新分頁打開一個小遊戲：挑選寶石、裝飾聖誕樹，做成一顆雪景球送給重要的人。' : 'A small game opens in a new tab: pick gems, dress a Christmas tree, and seal it in a snow globe for someone dear.';
     open.textContent = zh ? '在新分頁打開' : 'Open in a new tab'; document.getElementById('globe-stay').textContent = zh ? '留在這裡' : 'Stay here';
-    open.href = `christmas/index.html?lang=${LANG}`; };
+    open.href = withLang('christmas/index.html'); };
   const close = () => { card.classList.remove('on'); setTimeout(() => { card.hidden = true; }, 300); };
   const go = () => { shakeUp(); fill(); setTimeout(() => { card.hidden = false; void card.offsetWidth; card.classList.add('on'); }, 650); };
   open.addEventListener('click', () => setTimeout(close, 200));
@@ -5239,7 +5257,7 @@ function captureRoom() {
    lags a little behind the spine's, so the free edge trails and the page curls as it travels. */
 const WORKS = [                      // fill in titles, notes and links as the works are ready; a url opens that work's own site (works/…) in the folio
   { title: '承古', en: 'Heritage', note: '青花高足杯盛陳皮梨凍，山楂與茶凍。', noteEn: 'Pear jelly with tangerine peel in a blue-and-white stem cup; hawthorns, tea jelly.', url: 'works/yuyao/',
-    site: ['同仁堂｜御藥傳奇－故宮特展', 'Tong Ren Tang: Imperial Legend, the Palace Museum exhibition'] },
+    site: ['同仁堂｜御藥傳奇－故宮特展', 'Tong Ren Tang: Legends of Imperial Medicine, the Palace Museum exhibition'] },
   { title: '沉靜', en: 'Stillness', note: '水晶冥想的體驗網站。', noteEn: 'An experience of crystal meditation.', url: '', off: true },   // (off: not on the menu, its dish not touchable, for now)
   { title: '候香', en: 'Waiting', note: '讓等待成為一段可被設計的體驗。', noteEn: 'Waiting, made into an experience worth attention.', url: 'works/jinchu/',
     site: ['津楚香舖', 'Jinchu Incense House'] },
@@ -5263,7 +5281,7 @@ const Book = (() => {
   const CW = 640, CH = Math.round(640 * ML / MW);
   const cv = document.createElement('canvas'); cv.width = CW; cv.height = CH;
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
-  const serif = '"Noto Serif TC", "Songti TC", serif', didone = '"Bodoni Moda", Didot, serif', script = '"Pinyon Script", cursive';
+  const serif = '"Noto Serif TC", "Noto Serif SC", "Songti TC", serif', didone = '"Bodoni Moda", Didot, serif', script = '"Pinyon Script", cursive';
   const rows = [];                                           // clickable lines: { y0, y1, i } in canvas px; i = course index or 'more'
   function paint() {
     const g = cv.getContext('2d'), zh = LANG === 'zh';
@@ -5463,7 +5481,7 @@ const Fortune = (() => {
     g.clearRect(0, 0, W, H); g.fillStyle = '#fbf8f0'; g.fillRect(0, 0, W, H);
     g.strokeStyle = 'rgba(179,38,30,0.5)'; g.lineWidth = 3; g.strokeRect(18, 18, W - 36, H - 36);
     g.fillStyle = '#b3261e'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    const txt = LANG === 'zh' ? zh : en, font = (sz) => `500 ${sz}px "Noto Serif TC", "Songti TC", serif`;
+    const txt = LANG === 'zh' ? zh : en, font = (sz) => `500 ${sz}px "Noto Serif TC", "Noto Serif SC", "Songti TC", serif`;
     let sz = LANG === 'zh' ? 60 : 54; g.font = font(sz); while (g.measureText(txt).width > W - 110 && sz > 24) { sz -= 2; g.font = font(sz); }
     g.fillText(txt, W / 2, H / 2 + 2);
     c.slipTex.needsUpdate = true;
@@ -5623,7 +5641,7 @@ const Inspect = (() => {
     card.rotation.set(Math.sin(time * 0.62) * 0.035, Math.sin(time * 0.47 + 1) * 0.05, Math.sin(time * 0.53) * 0.006);
   }
 
-  const FONTS = ['400 40px "Bodoni Moda"', '400 40px "Pinyon Script"', '400 40px "Archive Hand"', '400 40px "Noto Serif TC"', '600 40px "Noto Serif TC"'];
+  const FONTS = ['400 40px "Bodoni Moda"', '400 40px "Pinyon Script"', '400 40px "Archive Hand"', '400 40px "Noto Serif TC", "Noto Serif SC"', '600 40px "Noto Serif TC", "Noto Serif SC"'];
   function layoutCard() {
     const h = half(), L = LAYOUT();
     cur.Dc = dist() + cur.R * 1.25;
@@ -5877,8 +5895,8 @@ const PROJECTS = [
   {"zh": {"t": "ANCHOR BAR", "s": "ANCHOR BAR", "role": "平面設計", "ty": "夜生活品牌內容／活動主視覺／系列海報", "b": "酒吧活動與主題海報設計", "sec": [["核心理念", "讓每一場酒吧活動都擁有獨立氣氛，同時維繫場地的長期辨識。"], ["專案分析", "酒吧活動更新頻繁，主題海報需要快速傳達音樂、氛圍與時間資訊，也須保持品牌一貫的語氣。ANCHOR BAR 以活動與節日內容為素材，發展可隨主題調整的平面視覺，考慮線上傳播和現場張貼的閱讀差異。"], ["實作拆解", "主題拆解：分析不同活動的情緒、受眾與資訊需求。\n主視覺設計：以字體、畫面節奏及圖形風格建立活動差異。\n載體適配：延伸至社群海報與場內宣傳尺寸。"], ["項目價值", "展示高頻活動內容的視覺轉譯能力，並考量在多次更新中維持品牌辨識與資訊清晰度。"]]}, "en": {"t": "ANCHOR BAR", "s": "ANCHOR BAR", "role": "Graphic design", "ty": "Nightlife content / event key visuals / poster series", "b": "Event and theme posters for a bar.", "sec": [["Concept", "Giving every night at the bar its own mood, while the place stays recognisable over time."], ["Analysis", "Bar events change often; posters must quickly carry music, mood and time while keeping one voice. The visuals adjust to each event and festival, considering both online sharing and posters on the wall."], ["Execution", "Themes: each event's mood, audience and information.\nKey visuals: type, rhythm and graphic style set each event apart.\nFormats: social posters and in-venue sizes."], ["Value", "Translating frequent events into visuals while keeping the brand recognisable and the information clear."]]}},
   {"zh": {"t": "MINI・經典郵局", "s": "MINI 經典郵局", "role": "平面設計與空間畫面設計支持", "ty": "汽車品牌快閃／節慶敘事／空間平面整合", "b": "MINI cooper汽車在the box的郵局主題活動與節慶平面設計，橫跨三個節點：聖誕、跨年、新年", "sec": [["核心理念", "以經典郵局為故事舞台，讓 MINI 的節慶活動串起聖誕、跨年與新年的連續體驗。"], ["專案分析", "跨越多個節點的品牌活動，需要變換內容而不失去整體性。MINI 經典郵局以郵件、寄送與節日問候為敘事母題，在 The Box 活動空間中建立共同的視覺場景。平面與空間畫面應彼此呼應，讓三個節日既各有氣氛，也能形成單一活動系列。"], ["實作拆解", "節慶架構：以郵局敘事串聯聖誕、跨年、新年三個階段。\n平面設計：發展節點主視覺、圖形與訊息版式。\n空間支持：配合現場介面調整畫面尺寸、展示節奏與整體氛圍。"], ["項目價值", "呈現跨時間節點的主題系統與場景整合能力，強調品牌故事在活動物料及實體空間中的連續性。"]]}, "en": {"t": "MINI · The Classic Post Office", "s": "MINI post office", "role": "Graphic and spatial image support", "ty": "Car brand pop-up / festive story / space and print", "b": "Post-office-themed festive graphics for MINI at The Box, across Christmas, New Year's Eve and the New Year.", "sec": [["Concept", "A classic post office as the stage, linking MINI's Christmas, New Year's Eve and New Year into one continuous experience."], ["Analysis", "An event across several dates must change its content without losing the whole. Letters, sending and seasonal greetings are the motif, building a shared scene in The Box; print and spatial images echo each other, each festival with its own mood within one series."], ["Execution", "Structure: the post office story across three moments.\nPrint: key visuals, graphics and message layouts for each.\nSpace: images adjusted to the venue's surfaces and rhythm."], ["Value", "A themed system over time, and a brand story continuous across event materials and the physical space."]]}},
   {"zh": {"t": "POCARI SWEAT", "s": "POCARI SWEAT", "role": "平面設計與空間畫面支持", "ty": "運動賽事活動／現場視覺／資訊傳達", "b": "寶礦力水特與國家體育管理局合辦的精英體能挑戰", "sec": [["核心理念", "用清晰、具有動能的視覺節奏支援精英體能挑戰，讓賽事識別在不同場景保持一致。"], ["專案分析", "運動活動的視覺需要同時傳遞品牌精神、賽事資訊與現場能量。POCARI SWEAT 專案以精英體能挑戰為背景，在既有品牌框架下安排活動平面與空間畫面。多種介面對訊息大小、閱讀距離及畫面節奏有不同要求，因而需要一致但靈活的設計。"], ["實作拆解", "訊息整理：辨識賽事名稱、合作資訊與現場訊息的層級。\n活動視覺：設計具動態感的平面構圖與品牌組合。\n空間應用：支援大型畫面、現場展示及其他活動視覺尺寸。"], ["項目價值", "體現大型品牌活動的視覺執行與場域適配能力。"]]}, "en": {"t": "POCARI SWEAT", "s": "POCARI SWEAT", "role": "Graphic and spatial image support", "ty": "Sports event / on-site visuals / information", "b": "An elite fitness challenge co-hosted by Pocari Sweat and the national sports authority.", "sec": [["Concept", "Clear, energetic visual rhythm for an elite fitness challenge, with one event identity across every setting."], ["Analysis", "Sports visuals carry brand spirit, event information and the energy of the day. Within the existing brand frame I arranged event print and spatial images, each surface with its own size, reading distance and rhythm, consistent yet flexible."], ["Execution", "Information: event name, partners and on-site messages in order.\nVisuals: dynamic compositions and brand lock-ups.\nSpace: large-format and on-site displays in many sizes."], ["Value", "Visual execution and site fit for a large brand event, in a supporting design role."]]}},
-  {"zh": {"t": "同仁堂｜故宮御藥文化歷史展", "s": "故宮御藥文化展", "role": "空間策展與內容佈局", "ty": "文化展覽策劃／歷史敘事／參觀體驗設計", "b": "為同仁堂策劃於北京故宮的歷史文化展，為其策劃空間佈局、內容策展", "sec": [["核心理念", "以故宮作為文化場域，將同仁堂的御藥歷史整理成能被走進、觀看與理解的展覽故事。"], ["原始思考", "我關心的是觀眾如何在有限時間裡走進一段歷史。策展工作需要決定先講什麼、哪些故事能代表核心主題，以及什麼內容適合留在延伸閱讀。對我來說，空間動線和內容編輯必須一起發展，才能讓歷史資訊逐層展開，而不會因大量圖文同時出現而降低理解效率。"], ["設計取捨", "我以章節化的敘事方式思考展覽：先建立時代與品牌背景，再逐步進入人物、御藥製作及工藝傳承等主題。展區中的主視覺、說明文字和展示物件應有不同閱讀層級，讓觀眾能自由選擇觀看深度。上述為依現有概念整理的策展方向；實際展區章節和取捨理由，必須用原始策展大綱及動線圖校正。"], ["專案分析", "歷史文化展需同時處理史料真實性、敘事清晰度與參觀者的現場感受。同仁堂御藥文化主題具有豐富內容，若僅堆疊文獻與器物，理解門檻會偏高。此案從展覽章節、空間佈局與內容策展切入，考慮觀眾如何沿動線由歷史背景走向製藥工藝與品牌傳承。"], ["實作拆解", "策展框架：拆解御藥文化的歷史脈絡、人物與工藝故事。\n參觀路徑：規劃展區順序、閱讀節點與空間內容密度。\n展示語言：協調展板、圖文、器物敘事及現場導覽的層級。"], ["項目價值", "提出將歷史資產轉化為公共文化體驗的展覽方法，展現內容策展與空間敘事的整合能力。"]]}, "en": {"t": "Tong Ren Tang: Imperial Medicine at the Palace Museum", "s": "Imperial Medicine exhibition", "role": "Spatial curation and content layout", "ty": "Cultural exhibition / historical story / visitor experience", "b": "A history exhibition for Tong Ren Tang at the Palace Museum in Beijing: spatial layout and curation.", "sec": [["Concept", "With the Palace Museum as the setting, Tong Ren Tang's imperial-medicine history arranged into a story visitors can walk into, look at and understand."], ["Original thinking", "I cared about how visitors step into a history in limited time. Curating means deciding what comes first, which stories stand for the theme, and what belongs in further reading. For me the route and the content had to grow together, so history unfolds layer by layer instead of everything appearing at once."], ["Design decisions", "I thought of the exhibition in chapters: first the period and the brand's background, then people, the making of imperial medicine and the passing on of craft. Key visuals, texts and objects each have their own reading level, so visitors choose how deep to go."], ["Analysis", "A history exhibition must hold accuracy, clear narrative and the visitor's experience together. Piling up documents and objects would make it hard to follow, so the work starts from chapters, layout and curation: a route from historical background to the craft of medicine and its inheritance."], ["Execution", "Framework: the history, people and craft stories of imperial medicine.\nRoute: order of galleries, reading points and content density.\nDisplay: panels, text, objects and guiding in levels."], ["Value", "An exhibition approach that turns historical assets into a public cultural experience: curation joined with spatial storytelling."]]}},
-  {"zh": {"t": "同仁堂｜御藥傳奇2.0視覺升級", "s": "御藥傳奇 2.0", "role": "品牌策劃", "ty": "既有品牌升級／視覺簡化／跨場景適配", "b": "在原有基礎上，做簡化讓視覺更乾淨也適配更多場景。", "sec": [["核心理念", "以減法提升品牌系統的清晰度，讓「御藥傳奇」在更多接觸點保持一致而易讀。"], ["專案分析", "既有視覺升級的難點在於保留熟悉印象，同時回應更新的使用環境。御藥傳奇 2.0 透過簡化圖形、調整資訊結構和畫面密度，降低不同尺寸與載體的適配成本。設計策略著重識別延續和使用效率，而非單純追求風格翻新。"], ["實作拆解", "既有資產梳理：區分需保留的識別與可精簡的裝飾元素。\n系統優化：調整構圖、字體層級與圖文比例。\n場景適配：檢視不同媒介及尺寸下的清晰度與一致性。"], ["項目價值", "展現透過設計取捨提升既有品牌可用性的能力，呼應當代品牌系統對清晰、彈性與維護效率的需求。"]]}, "en": {"t": "Tong Ren Tang: Imperial Legend 2.0", "s": "Imperial Legend 2.0", "role": "Brand planning", "ty": "Brand upgrade / simplification / fit across settings", "b": "Simplifying the existing visuals: cleaner, and fit for more settings.", "sec": [["Concept", "Sharpening the brand system by subtraction, so 'Imperial Legend' stays consistent and legible at more touchpoints."], ["Analysis", "Upgrading an existing look means keeping what is familiar while meeting new uses. Version 2.0 simplifies graphics, restructures information and lightens density, lowering the cost of adapting to sizes and media: continuity and efficiency over a new style."], ["Execution", "Assets: what identity to keep, what decoration to drop.\nSystem: composition, type hierarchy and image-to-text ratio.\nFit: clarity and consistency across media and sizes."], ["Value", "Making an existing brand more usable through design choices: clarity, flexibility and easier upkeep."]]}},
+  {"zh": {"t": "同仁堂｜故宮御藥文化歷史展", "s": "故宮御藥文化展", "role": "空間策展與內容佈局", "ty": "文化展覽策劃／歷史敘事／參觀體驗設計", "b": "為同仁堂策劃於北京故宮的歷史文化展，為其策劃空間佈局、內容策展", "sec": [["核心理念", "以故宮作為文化場域，將同仁堂的御藥歷史整理成能被走進、觀看與理解的展覽故事。"], ["原始思考", "我關心的是觀眾如何在有限時間裡走進一段歷史。策展工作需要決定先講什麼、哪些故事能代表核心主題，以及什麼內容適合留在延伸閱讀。對我來說，空間動線和內容編輯必須一起發展，才能讓歷史資訊逐層展開，而不會因大量圖文同時出現而降低理解效率。"], ["設計取捨", "我以章節化的敘事方式思考展覽：先建立時代與品牌背景，再逐步進入人物、御藥製作及工藝傳承等主題。展區中的主視覺、說明文字和展示物件應有不同閱讀層級，讓觀眾能自由選擇觀看深度。上述為依現有概念整理的策展方向；實際展區章節和取捨理由，必須用原始策展大綱及動線圖校正。"], ["專案分析", "歷史文化展需同時處理史料真實性、敘事清晰度與參觀者的現場感受。同仁堂御藥文化主題具有豐富內容，若僅堆疊文獻與器物，理解門檻會偏高。此案從展覽章節、空間佈局與內容策展切入，考慮觀眾如何沿動線由歷史背景走向製藥工藝與品牌傳承。"], ["實作拆解", "策展框架：拆解御藥文化的歷史脈絡、人物與工藝故事。\n參觀路徑：規劃展區順序、閱讀節點與空間內容密度。\n展示語言：協調展板、圖文、器物敘事及現場導覽的層級。"], ["項目價值", "提出將歷史資產轉化為公共文化體驗的展覽方法，展現內容策展與空間敘事的整合能力。"]]}, "en": {"t": "Tong Ren Tang: Legends of Imperial Medicine at the Palace Museum", "s": "Legends of Imperial Medicine exhibition", "role": "Spatial curation and content layout", "ty": "Cultural exhibition / historical story / visitor experience", "b": "A history exhibition for Tong Ren Tang at the Palace Museum in Beijing: spatial layout and curation.", "sec": [["Concept", "With the Palace Museum as the setting, Tong Ren Tang's imperial-medicine history arranged into a story visitors can walk into, look at and understand."], ["Original thinking", "I cared about how visitors step into a history in limited time. Curating means deciding what comes first, which stories stand for the theme, and what belongs in further reading. For me the route and the content had to grow together, so history unfolds layer by layer instead of everything appearing at once."], ["Design decisions", "I thought of the exhibition in chapters: first the period and the brand's background, then people, the making of imperial medicine and the passing on of craft. Key visuals, texts and objects each have their own reading level, so visitors choose how deep to go."], ["Analysis", "A history exhibition must hold accuracy, clear narrative and the visitor's experience together. Piling up documents and objects would make it hard to follow, so the work starts from chapters, layout and curation: a route from historical background to the craft of medicine and its inheritance."], ["Execution", "Framework: the history, people and craft stories of imperial medicine.\nRoute: order of galleries, reading points and content density.\nDisplay: panels, text, objects and guiding in levels."], ["Value", "An exhibition approach that turns historical assets into a public cultural experience: curation joined with spatial storytelling."]]}},
+  {"zh": {"t": "同仁堂｜御藥傳奇2.0視覺升級", "s": "御藥傳奇 2.0", "role": "品牌策劃", "ty": "既有品牌升級／視覺簡化／跨場景適配", "b": "在原有基礎上，做簡化讓視覺更乾淨也適配更多場景。", "sec": [["核心理念", "以減法提升品牌系統的清晰度，讓「御藥傳奇」在更多接觸點保持一致而易讀。"], ["專案分析", "既有視覺升級的難點在於保留熟悉印象，同時回應更新的使用環境。御藥傳奇 2.0 透過簡化圖形、調整資訊結構和畫面密度，降低不同尺寸與載體的適配成本。設計策略著重識別延續和使用效率，而非單純追求風格翻新。"], ["實作拆解", "既有資產梳理：區分需保留的識別與可精簡的裝飾元素。\n系統優化：調整構圖、字體層級與圖文比例。\n場景適配：檢視不同媒介及尺寸下的清晰度與一致性。"], ["項目價值", "展現透過設計取捨提升既有品牌可用性的能力，呼應當代品牌系統對清晰、彈性與維護效率的需求。"]]}, "en": {"t": "Tong Ren Tang: Legends of Imperial Medicine 2.0", "s": "Legends of Imperial Medicine 2.0", "role": "Brand planning", "ty": "Brand upgrade / simplification / fit across settings", "b": "Simplifying the existing visuals: cleaner, and fit for more settings.", "sec": [["Concept", "Sharpening the brand system by subtraction, so 'Legends of Imperial Medicine' stays consistent and legible at more touchpoints."], ["Analysis", "Upgrading an existing look means keeping what is familiar while meeting new uses. Version 2.0 simplifies graphics, restructures information and lightens density, lowering the cost of adapting to sizes and media: continuity and efficiency over a new style."], ["Execution", "Assets: what identity to keep, what decoration to drop.\nSystem: composition, type hierarchy and image-to-text ratio.\nFit: clarity and consistency across media and sizes."], ["Value", "Making an existing brand more usable through design choices: clarity, flexibility and easier upkeep."]]}},
   {"zh": {"t": "望春山 mountree st.", "s": "望春山", "role": "視覺設計", "ty": "生活風格品牌／編輯視覺／開幕傳播", "b": "品牌雜誌封面設計與開幕物料支持", "sec": [["核心理念", "以雜誌封面式的視覺敘事，為新品牌的首次亮相建立清晰的審美語氣。"], ["專案分析", "品牌開幕的第一波內容既要讓人認出品牌，也要傳達值得進一步探索的個性。望春山 mountree st. 透過品牌雜誌封面與開幕物料，將文字、影像及版面節奏整合成編輯式語言，兼顧作品觀感與實際傳播載體的使用需求。"], ["實作拆解", "編輯定調：設定封面的主題氣質、排版節奏與內容優先序。\n主視覺設計：處理字體、影像與留白的整體關係。\n開幕延伸：將封面語言轉化為不同尺寸的宣傳物料。"], ["項目價值", "體現以 Editorial Design 建立品牌初始印象的能力，並將美學判斷落到真實傳播接觸點。"]]}, "en": {"t": "mountree st.", "s": "mountree st.", "role": "Visual design", "ty": "Lifestyle brand / editorial visuals / launch", "b": "A brand magazine cover and opening materials.", "sec": [["Concept", "A magazine-cover story setting a clear aesthetic tone for a new brand's first appearance."], ["Analysis", "A launch must make the brand recognisable and suggest a personality worth exploring. Through a magazine cover and opening materials, type, image and layout rhythm form an editorial language, for both the look and the real carriers."], ["Execution", "Editorial tone: the cover's mood, rhythm and priorities.\nKey visual: type, image and white space together.\nLaunch: the cover's language in other sizes."], ["Value", "Editorial design setting a brand's first impression, carried into real points of contact."]]}},
   {"zh": {"t": "同仁堂｜大柵欄藥店內部改造策劃", "s": "大柵欄藥店改造", "role": "空間優化與展陳設計", "ty": "傳統零售更新／顧客動線／藥店空間體驗", "b": "延續傳統信任感，重構現代體驗感。透過收集真實的線下需求為整個空間進行升級優化。重新設計陳列、商品佈局，動線規劃。", "sec": [["核心理念", "延續老藥店的信任感，同時重新安排人、商品與服務的關係，讓傳統空間更容易使用。"], ["原始思考", "我從真實線下需求切入，把顧客行為與店內陳列當成同一個問題。歷史感是空間已有的資產，過度追求新鮮感可能削弱熟悉的信任線索；但如果完全沿用舊有展示方式，商品辨識與服務效率又可能受到限制。我希望在兩者之間建立清楚的使用邏輯，讓顧客即使第一次到店，也能較容易理解不同區域的功能。"], ["設計取捨", "方案以商品佈局、行走動線與陳列層級為主要操作面向。我關注的是哪些展示需要被看見、哪些資訊適合靠近商品、哪些傳統元素值得保留作為空間識別。"], ["專案分析", "同仁堂大柵欄藥店擁有歷史感與既有使用習慣，改造不能只看表面美化。專案從真實線下需求出發，檢視顧客進店、尋找商品、觀看陳列與接受服務時可能遇到的問題，再以動線、商品佈局及展示方式進行優化，讓傳統氣質與當代零售效率在同一空間中共存。"], ["實作拆解", "現場需求：整理顧客行為、商品展示與既有空間的使用限制。\n體驗規劃：調整進店動線、商品分區與關鍵展示位置。\n空間設計：優化陳列語言、導視資訊及整體視覺一致性，保留藥店歷史特徵。"], ["項目價值", "以人與服務為起點提出實體零售改造方案，呈現由觀察、佈局到展陳的系統思考；客流及銷售改善需另以營運數據驗證。"]]}, "en": {"t": "Tong Ren Tang: Dashilan pharmacy renewal", "s": "Dashilan pharmacy renewal", "role": "Spatial optimisation and display design", "ty": "Traditional retail renewal / customer flow / pharmacy experience", "b": "Keeping the old trust, rebuilding a modern experience: displays, product layout and routes reworked from real needs in the shop.", "sec": [["Concept", "Keeping the old pharmacy's trust while rearranging people, products and service, so a traditional space is easier to use."], ["Original thinking", "I started from real needs in the shop, treating customer behaviour and display as one problem. History is an asset the space already has, and chasing novelty can erode familiar signs of trust; but keeping the old displays entirely limits how easily products are found and served. I wanted a clear logic between the two, so even a first-time visitor understands each area."], ["Design decisions", "The plan works through product layout, walking routes and display levels: which displays must be seen, which information belongs next to the products, which traditional elements are worth keeping as the shop's identity."], ["Analysis", "The Dashilan pharmacy carries history and long habits; renewal could not stop at looks. Starting from real needs, I looked at the problems customers meet entering, finding products, viewing displays and being served, then reworked routes, layout and display so tradition and modern retail share one space."], ["Execution", "Needs: customer behaviour, product display and the space's limits.\nExperience: entry route, product zones and key display points.\nSpace: display language, wayfinding and one visual whole, keeping the shop's historic character."], ["Value", "A retail renewal starting from people and service, from observation to layout to display; changes in footfall or sales would need operating data."]]}},
   {"zh": {"t": "北京the tube 酒吧設計", "s": "The Tube 酒吧", "role": "視覺設計", "ty": "酒吧品牌場景／空間概念／整合視覺設計", "b": "以倫敦地鐵為設計核心設計整個酒吧，包涵空間、視覺海報與節日內如", "sec": [["核心理念", "把倫敦地鐵的城市符號變成酒吧的空間語言，串起場域、海報與節慶內容。"], ["原始思考", "酒吧的辨識度不只出現在 LOGO 上，也發生在顧客走進場域、看到活動資訊或再次收到節慶邀請的每個瞬間。倫敦地鐵提供了一套已具公共記憶的視覺秩序：路線、站名、方向與轉乘。我希望把這些語彙轉譯成酒吧的品牌氛圍，讓主題可以延續到不同活動，而不在開幕後迅速耗盡新鮮感。"], ["設計取捨", "我把地鐵元素拆成可組合的視覺部件，而非將單一標誌重複貼滿空間。固定的識別元素負責維持熟悉感，活動標題、日期、節日主題則容許更自由的編排。這樣的系統可以兼顧場地的一致性與夜生活內容更新的速度。"], ["專案分析", "The Tube 以倫敦地鐵作為核心概念，具有直接可辨識的符號與路線文化。專案需要避免停留在表面裝飾，因此將地鐵系統的色彩、標記、站點與旅程聯想重新組織成酒吧空間及宣傳語言。現場氛圍、活動海報與節日視覺共用同一個主題世界。"], ["實作拆解", "概念定義：從地鐵站牌、路線和城市夜生活提取設計元素。\n場景視覺：規劃空間中的圖形、牆面與品牌識別關係。\n內容延展：設計活動海報與節慶主題，讓視覺可隨營運更新。"], ["項目價值", "建立具有鮮明故事世界的夜生活品牌場景，展現從空間概念到高頻宣傳內容的整合設計能力。"]]}, "en": {"t": "The Tube, Beijing", "s": "The Tube", "role": "Visual design", "ty": "Bar brand scene / spatial concept / integrated visuals", "b": "A whole bar designed around the London Underground: space, posters and festive content.", "sec": [["Concept", "Turning the London Underground's city symbols into the bar's spatial language, linking the room, posters and festive content."], ["Original thinking", "A bar's identity lives not only in its logo but in every moment: walking in, seeing an event, receiving the next festive invitation. The Underground offers a visual order already in public memory: lines, station names, directions, interchanges. I wanted to translate that into the bar's atmosphere, so the theme carries through every event instead of wearing thin after opening."], ["Design decisions", "I broke the Underground into combinable parts rather than repeating one sign everywhere. Fixed identity elements keep it familiar; event titles, dates and festive themes are freer. The system holds the venue together while keeping pace with nightlife."], ["Analysis", "The Underground offers instantly recognisable symbols and route culture. To avoid surface decoration, its colours, markings, stations and sense of journey were reorganised into the bar's space and promotion: atmosphere, event posters and festive visuals in one world."], ["Execution", "Concept: elements from station signs, lines and city nightlife.\nScene: graphics, walls and identity in the space.\nContent: event posters and festive themes that renew with operations."], ["Value", "A nightlife brand scene with a vivid story world: from spatial concept to frequent promotional content."]]}},
@@ -5899,7 +5917,7 @@ Object.assign(PROJECTS[28], {"key": "anchor", "cover": "works/wall/anchor/cover.
 const COURSE_PROJECT = { 3: 4, 5: 35, 6: 6 };   // which project each course on the table stands for (1 and 2 keep their own words)
 // the polaroid wall: every other project; the featured ones first, the unbuilt Kunbao Pill system last
 const TUBE_PROJECT = 35;   // (THE TUBE: course 05 on the table, and on the wall too; both open works/tube/)
-function withLang(u) { return u + (u.includes('?') ? '&' : '?') + 'lang=' + LANG; }   // (a work's own site is told the reader's language; THE TUBE has an English edition)
+function withLang(u) { return u + (u.includes('?') ? '&' : '?') + 'lang=' + LANG + (SC ? '&sc=1' : ''); }   // (a work's own site is told the reader's language; THE TUBE has an English edition)
 // (the brands pinned as a whole group: a cover with more prints, stickers and notes around it; see WALL_GROUPS)
 const GROUP_ORDER = ["mobios", "esky", "mini", "tcm", "mountree", "yili", "oldtower", "illu", "posters", "anchor", "weiyi"];
 const GROUP_PROJECTS = GROUP_ORDER.map((k) => PROJECTS.findIndex((P) => P && P.key === k)).filter((i) => i >= 0);
@@ -6008,7 +6026,7 @@ const Case = (() => {
   frame.addEventListener('load', () => { try { frame.contentWindow.addEventListener('keydown', (e) => {   // (Esc inside the page too, unless it is closing its own enlarged picture)
     if (e.key === 'Escape' && on && !frame.contentDocument.querySelector('dialog[open]')) close(); }); } catch (e) {} });
   const paint = () => { back.textContent = LANG === 'zh' ? '← 回到拍立得牆' : '← Back to the wall';
-    const src = frame.getAttribute('src'); if (src) frame.src = src.replace(/\?.*$/, '') + '?lang=' + LANG; };   // (the page inside follows the language too)
+    const src = frame.getAttribute('src'); if (src) frame.src = withLang(src.replace(/\?.*$/, '')); };   // (the page inside follows the language too)
   paint(); langListeners.push(paint);
   return { open, close, get active() { return on; } };
 })();
@@ -6676,11 +6694,11 @@ const Guestbook = (() => {
     const sh = g.createLinearGradient(W / 2 - 60, 0, W / 2 + 60, 0); sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(0.5, 'rgba(70,50,30,0.18)'); sh.addColorStop(1, 'rgba(0,0,0,0)');
     g.fillStyle = sh; g.fillRect(W / 2 - 60, 0, 120, H);
     g.textAlign = 'center'; g.fillStyle = '#6b2a22'; g.font = `400 ${zh ? 120 : 110}px "Archive Hand", "Pinyon Script", cursive`; g.fillText(tr('gbBook'), W / 4, H * 0.42);
-    g.fillStyle = '#7a7064'; g.font = '400 40px "Noto Serif TC", serif'; g.fillText(tr('gbBookSub'), W / 4, H * 0.55);
+    g.fillStyle = '#7a7064'; g.font = '400 40px "Noto Serif TC", "Noto Serif SC", serif'; g.fillText(tr('gbBookSub'), W / 4, H * 0.55);
     g.textAlign = 'left'; let y = 120;
     for (const e of entries.slice(0, 6)) {
       g.fillStyle = '#6b2a22'; g.font = '400 54px "Archive Hand", "Caveat", "Kaiti TC", cursive'; g.fillText(String(e.name || tr('gbAnon')).slice(0, 24), W / 2 + 70, y);
-      g.fillStyle = '#3a3028'; g.font = '400 34px "Noto Serif TC", serif'; g.fillText(String(e.text || '').replace(/\s+/g, ' ').slice(0, 30), W / 2 + 70, y + 50); y += 150;
+      g.fillStyle = '#3a3028'; g.font = '400 34px "Noto Serif TC", "Noto Serif SC", serif'; g.fillText(String(e.text || '').replace(/\s+/g, ' ').slice(0, 30), W / 2 + 70, y + 50); y += 150;
     }
     tex.needsUpdate = true; touch();
   }
@@ -7009,10 +7027,10 @@ const Outdoors = (() => {
   const cloudTex = new THREE.CanvasTexture(cloudCanvas); cloudTex.colorSpace = THREE.SRGBColorSpace;
   const EMAIL = 'arcyui@gmail.com';
   async function paintCloud() {
-    await document.fonts.load('600 200px "Noto Sans TC"').catch(() => {});
+    await document.fonts.load('600 200px "Noto Sans TC", "Noto Sans SC"').catch(() => {});
     const W = 2048, H = 512, m = document.createElement('canvas'); m.width = W; m.height = H; const mg = m.getContext('2d');
-    mg.fillStyle = '#fff'; mg.textAlign = 'center'; mg.textBaseline = 'middle'; let fs = 230; mg.font = `600 ${fs}px "Noto Sans TC", sans-serif`;
-    while (mg.measureText(EMAIL).width > W * 0.9) { fs -= 6; mg.font = `600 ${fs}px "Noto Sans TC", sans-serif`; }
+    mg.fillStyle = '#fff'; mg.textAlign = 'center'; mg.textBaseline = 'middle'; let fs = 230; mg.font = `600 ${fs}px "Noto Sans TC", "Noto Sans SC", sans-serif`;
+    while (mg.measureText(EMAIL).width > W * 0.9) { fs -= 6; mg.font = `600 ${fs}px "Noto Sans TC", "Noto Sans SC", sans-serif`; }
     mg.fillText(EMAIL, W / 2, H / 2 + 10);
     const data = mg.getImageData(0, 0, W, H).data, g = cloudCanvas.getContext('2d'), q = mulberry32(77);
     g.clearRect(0, 0, W, H);
@@ -7084,13 +7102,13 @@ const Outdoors = (() => {
       const q = mulberry32(9); for (let i = 0; i < 900; i++) { const y = q() * H; g.strokeStyle = `rgba(${q() > 0.5 ? '255,236,190' : '120,85,30'},${0.05 + q() * 0.08})`; g.lineWidth = 1; g.beginPath(); g.moveTo(0, y); g.lineTo(W, y + (q() - 0.5) * 3); g.stroke(); }
       b.fillStyle = '#808080'; b.fillRect(0, 0, W, H);
       for (const c of [g, b]) { c.strokeStyle = c === g ? 'rgba(90,62,22,0.75)' : '#000'; c.lineWidth = 4; c.strokeRect(34, 34, W - 68, H - 68); }
-      const [l1, l2] = tr(key), font = (px) => `${zh ? 500 : 400} ${px}px Copperplate, "Copperplate Gothic Light", "Copperplate Gothic", "Noto Serif TC", "Bodoni Moda", serif`;
+      const [l1, l2] = tr(key), font = (px) => `${zh ? 500 : 400} ${px}px Copperplate, "Copperplate Gothic Light", "Copperplate Gothic", "Noto Serif TC", "Noto Serif SC", "Bodoni Moda", serif`;
       let px = zh ? 112 : 84; g.font = font(px); while (Math.max(g.measureText(l1).width, g.measureText(l2).width) > W - 150 && px > 30) { px -= 2; g.font = font(px); }
       for (const c of [g, b]) { c.font = font(px); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = c === g ? '#2e1d06' : '#000'; c.letterSpacing = zh ? '0.14em' : '0.1em';
         c.fillText(l1, W / 2, H * 0.37); c.fillText(l2, W / 2, H * 0.66); c.letterSpacing = '0px'; }
       tex.needsUpdate = true; bump.needsUpdate = true; touch();
     };
-    paint(); document.fonts.load('500 60px "Noto Serif TC"').then(paint).catch(() => {});
+    paint(); document.fonts.load('500 60px "Noto Serif TC", "Noto Serif SC"').then(paint).catch(() => {});
     return { mesh, paint };
   }
   const paintSign = () => {};          // (the wall plaques were retired; the chairs outside glint instead)
@@ -7344,7 +7362,7 @@ const Outdoors = (() => {
     g2.putImageData(img, 0, 0);
     g2.fillStyle = 'rgba(245, 243, 238, 0.85)'; g2.textAlign = 'center';
     g2.font = `400 ${Math.round(W * 0.07)}px "Pinyon Script", cursive`; g2.fillText('Dine with Cin', W / 2, H * 0.1);
-    g2.font = `400 ${Math.round(W * 0.024)}px "Noto Serif TC", serif`;
+    g2.font = `400 ${Math.round(W * 0.024)}px "Noto Serif TC", "Noto Serif SC", serif`;
     g2.fillText(`${GUEST.name ? GUEST.name + ' · ' : ''}${new Date().toLocaleDateString(LANG === 'zh' ? 'zh-TW' : 'en-GB')}`, W / 2, H * 0.128);
     return cv;
   }
@@ -7363,7 +7381,7 @@ const Outdoors = (() => {
       const cv = document.createElement('canvas'), N = FLORA.length, cols = 5, S = 220; cv.width = cols * S; cv.height = Math.ceil(N / cols) * (S + 30); const g = cv.getContext('2d');
       g.fillStyle = '#efece6'; g.fillRect(0, 0, cv.width, cv.height); icons.clear();
       return Promise.all(FLORA.map((f, i) => new Promise((r) => { const im = new Image(); im.onload = () => { const x = (i % cols) * S, y = Math.floor(i / cols) * (S + 30); g.drawImage(im, x + 10, y + 6, S - 20, S - 20);
-        g.fillStyle = '#3a3028'; g.font = '16px "Noto Serif TC", serif'; g.textAlign = 'center'; g.fillText(`${f.zh}  ${f.en}`, x + S / 2, y + S + 16); r(); }; im.src = iconOf(f); }))).then(() => cv); }, setKinds: (n) => { bouquetKinds = FLORA.slice(0, n); picked.length = 0; FLORA.slice(0, n).forEach((k) => picked.push(k)); makeBouquet(); } };
+        g.fillStyle = '#3a3028'; g.font = '16px "Noto Serif TC", "Noto Serif SC", serif'; g.textAlign = 'center'; g.fillText(`${f.zh}  ${f.en}`, x + S / 2, y + S + 16); r(); }; im.src = iconOf(f); }))).then(() => cv); }, setKinds: (n) => { bouquetKinds = FLORA.slice(0, n); picked.length = 0; FLORA.slice(0, n).forEach((k) => picked.push(k)); makeBouquet(); } };
   document.getElementById('bq-save').addEventListener('click', saveWallpaper);
   document.getElementById('bq-close').addEventListener('click', () => bqToast.classList.remove('on'));
   const ray = new THREE.Raycaster(), hits = chairs.map((c) => c.hit);
@@ -7999,15 +8017,15 @@ const Decor = (() => {
         for (let i = 0; i < cols * rows; i++) { const d = Math.max(0, Math.min(1, (1 - px[i * 4] / 255 - 0.06) * 1.9)), chr = RAMP[Math.min(RAMP.length - 1, Math.floor(d * RAMP.length))];
           if (chr !== ' ') g.fillText(chr, 698 + (i % cols + 0.5) * cw, 158 + (((i / cols) | 0) + 0.5) * ch); } }
       g.textBaseline = 'alphabetic';
-      g.font = '400 26px "Noto Sans TC", sans-serif'; g.textAlign = 'left'; g.fillText('arcyui@gmail.com', 102, 120); g.textAlign = 'right'; g.fillText('/portfolio', 1095, 120);
+      g.font = '400 26px "Noto Sans TC", "Noto Sans SC", sans-serif'; g.textAlign = 'left'; g.fillText('arcyui@gmail.com', 102, 120); g.textAlign = 'right'; g.fillText('/portfolio', 1095, 120);
       g.textAlign = 'center'; g.font = '400 158px Marcellus, serif'; g.fillText('CIN', 600, 300);
-      g.font = '600 22px "Noto Sans TC", sans-serif'; g.fillText('CINDY LAI 賴鈺昕', 600, 388);
-      g.font = '400 26px "Noto Sans TC", sans-serif'; g.fillText('Creative Director / Concept & Experience Designer', 600, 434);
-      if (zh) { g.font = '600 24px "Noto Sans TC", sans-serif'; g.fillText('創意總監｜概念與體驗設計', 600, 478); }
-      g.font = '400 19px "Noto Sans TC", sans-serif'; BIO[zh ? 'zh' : 'en'].forEach((t, i) => g.fillText(t, 600, 558 + i * 40, 1100));
+      g.font = '600 22px "Noto Sans TC", "Noto Sans SC", sans-serif'; g.fillText('CINDY LAI 賴鈺昕', 600, 388);
+      g.font = '400 26px "Noto Sans TC", "Noto Sans SC", sans-serif'; g.fillText('Creative Director / Concept & Experience Designer', 600, 434);
+      if (zh) { g.font = '600 24px "Noto Sans TC", "Noto Sans SC", sans-serif'; g.fillText('創意總監｜概念與體驗設計', 600, 478); }
+      g.font = '400 19px "Noto Sans TC", "Noto Sans SC", sans-serif'; BIO[zh ? 'zh' : 'en'].forEach((t, i) => g.fillText(t, 600, 558 + i * 40, 1100));
       g.setTransform(1, 0, 0, 1, 0, 0); tex.needsUpdate = true; if (typeof touch === 'function') touch(); };
     paint(); langListeners.push(paint); portrait.decode().then(paint).catch(() => {});
-    document.fonts.load('400 158px Marcellus').then(paint).catch(() => {}); document.fonts.load('600 22px "Noto Sans TC"', '賴鈺昕創意').then(paint).catch(() => {});
+    document.fonts.load('400 158px Marcellus').then(paint).catch(() => {}); document.fonts.load('600 22px "Noto Sans TC", "Noto Sans SC"', '賴鈺昕創意').then(paint).catch(() => {});
     const edge = new THREE.MeshStandardMaterial({ color: 0xe2d8ca, roughness: 0.95 });
     const m = new THREE.Mesh(new THREE.BoxGeometry(0.29, 0.003, 0.2), [edge, edge, new THREE.MeshStandardMaterial({ map: tex, roughness: 0.92 }), edge, edge, edge]);   // (one sheet folded once: two leaves thick)
     m.position.set(0.0, 0.5415, 0.0); m.rotation.y = 0.86; /* (the masthead reads the right way up from across the room) */ m.castShadow = true; m.receiveShadow = true; ST.add(m); return m; })();
@@ -8082,7 +8100,7 @@ const Decor = (() => {
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   /* the CV is the motion CV, cv-motion/index.html, a page of its own; it is loaded into the sheet the first time the sheet
      is opened (so its opening plays as it is read), and scrolled there. Until then the sheet shows its cover. */
-  let cvFrame = null; const cvSrc = () => `cv-motion/index.html?lang=${LANG}`;
+  let cvFrame = null; const cvSrc = () => withLang('cv-motion/index.html');
   function paintCV() { const zh = LANG === 'zh';
     if (cvFrame && !cvFrame.src.endsWith(cvSrc())) { cvSheet.querySelector('.cvm').classList.remove('ready'); cvFrame.src = cvSrc(); }   // (the CV is set again in the other language)
     if (!cvSheet.querySelector('.cvm')) cvSheet.innerHTML = '<div class="cvm"><div class="cvm-cover" aria-hidden="true"><b>CIN</b><span>CINDY LAI 賴鈺昕</span><i>CV · CINDY LAI</i></div></div><nav class="np-nav"><button type="button" class="np-put"></button></nav>';
@@ -8436,6 +8454,7 @@ const Weather = (() => {
     touch();
   }
   btnW.addEventListener('click', () => set(!isRain));
+  { const f = () => { btnW.title = btnW.ariaLabel = isRain ? tr('wRain') : tr('wSun'); }; f(); langListeners.push(f); }
   function tick(now, dt) {
     const moving = Math.abs(goal - v) > 0.001;
     if (moving) v += (goal - v) * (1 - Math.exp(-dt * 0.9));
@@ -8475,6 +8494,7 @@ sndBtn.addEventListener('click', () => {
   const on = Sound.toggle();
   sndBtn.title = sndBtn.ariaLabel = tr(on ? 'sndOn' : 'sndOff'); sndBtn.setAttribute('aria-pressed', String(on));
 });
+{ const f = () => { sndBtn.title = sndBtn.ariaLabel = tr(sndBtn.getAttribute('aria-pressed') === 'false' ? 'sndOff' : 'sndOn'); }; f(); langListeners.push(f); }
 
 /* ---------- narration: a line at the bottom of the window for a place ----------
    Each place in the bar may have a line, spoken once the eye has arrived there (letters coming in one after another,

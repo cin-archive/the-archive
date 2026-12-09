@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<script src="../lib/zh-hans.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>寶石聖誕樹 · Glamorous Gem</title>
 <meta name="description" content="挑選寶石、掛上枝頭，把一棵會下雪的聖誕樹送給重要的人。">
@@ -2199,6 +2200,9 @@ const syncLang = () => {
   $('lang').textContent = lang === 'en' ? 'EN' : '中'; $('lang').setAttribute('aria-label', tr('切換成英文', 'Switch to Chinese'));
   $('music').setAttribute('aria-label', tr('背景音樂', 'Music')); $('undo').setAttribute('aria-label', tr('復原', 'Undo')); $('clear').setAttribute('aria-label', tr('清空', 'Clear')); $('shake').setAttribute('aria-label', tr('轉一圈', 'Spin'));
   $('done').textContent = tr('完成', 'Done'); $('geTitle').textContent = tr('寫一張小卡', 'Write a gift tag'); $('geToL').textContent = tr('給', 'To'); $('geFromL').textContent = tr('來自', 'From'); $('geCancel').textContent = tr('取消', 'Cancel'); $('geOk').textContent = tr('包起來', 'Wrap it'); dial.setAttribute('aria-label', tr('工具羅盤', 'Tool dial'));
+  $('shareLink').textContent = tr('複製連結', 'Copy link'); $('shareImg').textContent = tr('分享卡片', 'Share card'); $('wishShuffle').textContent = tr('隨機替換', 'Shuffle'); $('wishOk').textContent = tr('完成', 'Done');
+  $('cvClose').textContent = tr('關閉', 'Close'); $('cvSave').textContent = tr('儲存卡片', 'Save card'); $('err').textContent = tr('3D 場景載入不了，請換用支援 WebGL 的瀏覽器再試。', 'The 3D scene could not load. Please try a browser that supports WebGL.');
+  $('wishTa').setAttribute('aria-label', tr('祝福語', 'Wish')); $('cvMsg').setAttribute('aria-label', tr('卡片上的話', 'Words on the card')); document.title = tr('寶石聖誕樹 · Glamorous Gem', 'A Tree of Gems · Glamorous Gem');   // (everything with words in it follows the language from the start, not only after a switch)
   syncUI(); if (dialReady) renderDial();
 };
 $('lang').addEventListener('click', () => { setTimeout(() => { $('shareLink').textContent = tr('複製連結', 'Copy link'); $('shareImg').textContent = tr('分享卡片', 'Share card'); if (GLOBE.on) $('done').textContent = VIEW ? tr('我也要做一棵', 'Make my own') : tr('繼續裝飾', 'Keep decorating'); }, 0); lang = lang === 'en' ? 'zh' : 'en'; store.set('gem-lang', lang); syncLang(); });
