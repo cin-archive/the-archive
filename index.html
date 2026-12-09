@@ -6123,6 +6123,10 @@ const Wall = (() => {
     return out; })();
   const extras = [];   // (the pieces of each group, each with its cover card)
   const lives = [];    // (one-line drawings: drawn when they come into view, paused out of it)
+  /* on phones a print's picture is fetched only when it first comes near the screen, and from works/wall-m/
+     (640 px copies): all of them at full size at once was more than a phone's tab is allowed */
+  const imgAt = (u) => (LITE ? `data-src="${u.startsWith('works/wall/') ? 'works/wall-m/' + u.slice(11) : u}"` : `src="${u}"`);
+  const wake = (e) => { if (e._awake) return; e._awake = true; e.querySelectorAll('img[data-src]').forEach((m) => { m.src = m.dataset.src; m.removeAttribute('data-src'); }); };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function livePlay(L) { liveStop(L); if (reduce || !on) { L.path.style.strokeDashoffset = 0; L.dot.style.opacity = 1; return; }
     const draw = L.path.animate([{ strokeDashoffset: L.len }, { strokeDashoffset: 0 }], { duration: 4000, easing: 'linear', fill: 'forwards' });
@@ -6139,8 +6143,8 @@ const Wall = (() => {
     parent.off = G.cover; parent.words = G.words; parent.cw = G.cw || 1; parent.c.classList.add(G.loose ? 'loose' : 'pinned'); if (G.bare) parent.c.classList.add('bare'); if (G.loose && !G.bare) parent.c.dataset.zoom = G.zoom; if (G.bare) delete parent.c.dataset.i;   // (the line drawing just hangs there and sways: nothing to open)   // (pinned, not taped)
     G.items.forEach((g, n) => { const e = document.createElement('figure'), letter = 'bcdefghijk'[n] || 'z';
       e.className = `wx ${g.t === 'live' ? 'pol live' : g.t}${g.w && g.w < 0.5 ? ' narrow' : ''}`; if (g.t !== 'note') e.dataset.i = i; e.style.setProperty('--tape', `${(n % 2 ? 1 : -1) * (2 + n)}deg`);
-      if (g.t === 'pol') e.innerHTML = `<img alt="" draggable="false" src="${g.src}"><p><span></span><small>FIG. ${String(i + 1).padStart(2, '0')}${letter}</small></p>`;
-      else if (g.t === 'stk' || g.t === 'cut' || g.t === 'doodle' || g.t === 'herb') e.innerHTML = `<img alt="" draggable="false" src="${g.src}">`;
+      if (g.t === 'pol') e.innerHTML = `<img alt="" draggable="false" ${imgAt(g.src)}><p><span></span><small>FIG. ${String(i + 1).padStart(2, '0')}${letter}</small></p>`;
+      else if (g.t === 'stk' || g.t === 'cut' || g.t === 'doodle' || g.t === 'herb') e.innerHTML = `<img alt="" draggable="false" ${imgAt(g.src)}>`;
       if (G.loose && g.t !== 'note') { delete e.dataset.i; e.dataset.zoom = g.zoom || g.src; if (g.name) { e.dataset.zh = g.name[0]; e.dataset.en = g.name[1]; } }
       else if (g.t === 'live') {
         e.innerHTML = `<div class="ph"><svg viewBox="-14 -12 362 378" aria-hidden="true"><circle class="dot" cx="183" cy="193" r="149"/><path class="ln" d="${ESKY_LINE}"/></svg><span class="badge">LIVE</span></div><p><span></span><small>FIG. ${String(i + 1).padStart(2, '0')}${letter}</small></p>`;
@@ -6163,7 +6167,7 @@ const Wall = (() => {
     stage.querySelectorAll('.wp, .wx').forEach((c) => c.remove()); cards.length = 0; extras.length = 0; lives.forEach((L) => { liveStop(L); liveIO.unobserve(L.el); }); lives.length = 0;
     for (let i = 0; i < N; i++) { const [fx, fy, rot, tape, sz] = spots[i], c = document.createElement('figure');
       c.className = 'wp'; c.dataset.i = i; c.style.setProperty('--tape', `${tape}deg`);
-      c.innerHTML = `<img alt="" draggable="false" src="${cover(i)}"><p><span></span><small>FIG. ${String(i + 1).padStart(2, '0')}</small></p>`;
+      c.innerHTML = `<img alt="" draggable="false" ${imgAt(cover(i))}><p><span></span><small>FIG. ${String(i + 1).padStart(2, '0')}</small></p>`;
       stage.appendChild(c); const card = { c, fx, fy, rot: groupOf(i) && groupOf(i).crot != null ? groupOf(i).crot : rot, sz: WALL_PROJECTS[i] === TUBE_PROJECT || groupOf(i) ? 1.35 : sz }; cards.push(card);   // (THE TUBE, a whole case, and the brand groups are pinned a little larger)
       if (groupOf(i)) buildGroup(i, card); }
     // the foot of the wall: the brands, one row running right
@@ -6227,12 +6231,13 @@ const Wall = (() => {
     }
     for (const { e, g, parent: k } of extras) {
       if (!rethread && e.classList.contains('cull') === k.vis) e.classList.toggle('cull', !k.vis);
+      if (k.vis) wake(e);
       if (g.w && !e.style.width) { e.style.width = `${Math.round(g.w * k.w)}px`; if (g.t === 'thread') e.style.height = e.style.width; e.style.setProperty('--u', `${k.w}px`); }
       if (g.t === 'note' && !e.style.getPropertyValue('--u')) e.style.setProperty('--u', `${k.w}px`);
       e.style.transform = `translate3d(${(k.x + g.x * k.w).toFixed(1)}px, ${(k.y + g.y * k.w).toFixed(1)}px, 0) translate(${g.a === 'l' ? '0' : g.a === 'r' ? '-100%' : '-50%'}, -50%) rotate(${g.r || 0}deg)${g.s ? ` scale(${g.s})` : ''}`;
     }
     if (rethread) { rethread = false; cards.forEach((k) => { if (k.ring) threads(k); }); place(); return; }
-    for (const k of cards) if (k.c.classList.contains('cull') === k.vis) k.c.classList.toggle('cull', !k.vis);
+    for (const k of cards) { if (k.c.classList.contains('cull') === k.vis) k.c.classList.toggle('cull', !k.vis); if (k.vis) wake(k.c); }
   }
   // a group's box on screen, where it is now
   const boxOn = (i) => { const k = cards[i], [bx, by, bw, bh] = bbOf(i); return [k.x + bx * k.w, k.y + by * k.w, bw * k.w, bh * k.w]; };
@@ -6336,7 +6341,7 @@ const Wall = (() => {
     const imgs = [...el.querySelectorAll('img')].filter((m) => m.getAttribute('src')), path = loadEl.querySelector('path'), pct = loadEl.querySelector('b'), t0 = performance.now();
     let done = 0; const step = () => { done++; const f = done / imgs.length; path.setAttribute('stroke-dashoffset', (1 - f).toFixed(3)); pct.textContent = `${Math.round(f * 100)}%`; };
     const one = (m) => (m.complete && m.naturalWidth ? Promise.resolve() : new Promise((r) => { m.addEventListener('load', r, { once: true }); m.addEventListener('error', r, { once: true }); })).then(step);
-    const all = Promise.all(imgs.map(one)).then(() => Promise.all(imgs.slice(0, 80).map((m) => (m.decode ? m.decode().catch(() => {}) : 0))));
+    const all = Promise.all(imgs.map(one)).then(() => Promise.all(imgs.slice(0, LITE ? 0 : 80).map((m) => (m.decode ? m.decode().catch(() => {}) : 0))));
     return (loading = Promise.race([all.then(() => (document.fonts ? document.fonts.ready : 0)), new Promise((r) => setTimeout(r, 12000))])   // (never kept waiting past 12 s)
       .then(() => new Promise((r) => setTimeout(r, Math.max(0, 900 - (performance.now() - t0)))))   // (long enough to read, never a flash)
       .then(() => { loadEl.classList.add('full'); path.setAttribute('stroke-dashoffset', '0'); pct.textContent = ''; loadEl.querySelector('span').textContent = zh ? '好了，拖動畫面四處看看' : 'all up: drag to look around'; return new Promise((r) => setTimeout(r, 1100)); })
