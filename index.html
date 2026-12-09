@@ -1043,7 +1043,7 @@ const I18N = {
     docTitle: 'Dine with Cin · 晨光餐桌', hudSub: '五件作品 · 五道菜 · 晨光餐桌', expo: '曝光', pt: '高品質（路徑追蹤）',
     hint: '拖曳旋轉 · 滾輪縮放 · 右鍵平移<br>WASD／方向鍵走動 · Q／E 升降<br>按住杯子拿起 · 點菜端詳 · 點菜單閱讀<br>點窗外的椅子，去草地上坐坐', sndOn: '聲音 開', sndOff: '聲音 關', reset: '重置',
     putBack: '放回', bookHint: '點菜名端詳那道菜 · 點菜單外回到餐桌', enter: '入座', loading: '正在整理桌面',
-    ready: '輕觸入座 · 建議開啟聲音', land: '最佳觀賞為橫屏', noWebgl: '此瀏覽器無法啟用 WebGL', noLink: '這件作品的連結還沒設定', lang: 'EN', langLabel: 'Switch to English',
+    ready: '輕觸入座 · 建議開啟聲音', land: '最佳觀賞為橫屏', noWebgl: '此瀏覽器無法啟用 WebGL', noLink: '這件作品的連結還沒設定', lang: 'EN', langLabel: '語言 · Language',
     stLive: '即時預覽', stWait: '停下後開始路徑追蹤', stBuild: '建立路徑追蹤…', stPt: (n, m) => `路徑追蹤 ${n} / ${m}`, stDone: (m) => `路徑追蹤完成 · ${m} 樣本`,
     gbTitle: '留言簿', gbHint: '留下你的名字和一句話，大家都看得到', gbName: '你的名字', gbText: '想說的話…', gbSign: '簽名', gbClose: '關閉', gbEmpty: '還沒有人留言，成為第一個吧', gbLocal: '預覽模式：留言只存在你的瀏覽器', gbMail: '留下你的名字和一句話，會直接寄給我', gbSaved: '簽好了，謝謝你', gbFail: '沒有送出，請稍後再試', gbNoWrite: '這裡只能閱讀留言', gbLoading: '正在翻開留言簿…', gbBook: '留言簿', gbBookSub: '簽下你的名字', gbAnon: '一位客人',
     namePh: '你的名字', guideGlass: (n) => `${n ? n + '，' : ''}先拿一杯酒吧`, wallOut: ['窗外有一片草地', '去戶外坐坐  →'], wallGb: ['留言簿就在桌上 · 簽下名字', '摘回的花會紮成花束放在這裡'], posyTitle: '摘下的花', posyBack: '回到室內，花會紮成一束', bqReady: '你摘的花束好了，就在留言台上', bqSave: '把花束帶走 · 存成桌布', bqSaved: '桌布存好了', bqFail: '這裡無法下載，試試在瀏覽器中開啟',
@@ -1056,7 +1056,7 @@ const I18N = {
     docTitle: 'Dine with Cin', hudSub: 'Five works · five courses · a morning table', expo: 'Exposure', pt: 'High quality (path traced)',
     hint: 'Drag to look · scroll to zoom · right-drag to pan<br>WASD / arrow keys to walk · Q / E up and down<br>Hold a glass to lift it · click a dish · read the menu<br>Click a chair past the window to sit outside', sndOn: 'Sound on', sndOff: 'Sound off', reset: 'Reset',
     putBack: 'Put back', bookHint: 'Click a course to hold it up · click off the menu to return', enter: 'Take a seat', loading: 'Preparing the table',
-    ready: 'Tap to be seated · best with sound on', land: 'Best viewed in landscape', noWebgl: 'This browser cannot start WebGL', noLink: 'This work has no link yet', lang: '中', langLabel: '切換為中文',
+    ready: 'Tap to be seated · best with sound on', land: 'Best viewed in landscape', noWebgl: 'This browser cannot start WebGL', noLink: 'This work has no link yet', lang: '中', langLabel: 'Language · 語言',
     stLive: 'Live view', stWait: 'Path tracing starts when you pause', stBuild: 'Preparing the path tracer…', stPt: (n, m) => `Path tracing ${n} / ${m}`, stDone: (m) => `Path traced · ${m} samples`,
     gbTitle: 'Guestbook', gbHint: 'Leave your name and a line; everyone can read it', gbName: 'Your name', gbText: 'A few words…', gbSign: 'Sign', gbClose: 'Close', gbEmpty: 'No one has signed yet. Be the first', gbLocal: 'Preview: your note stays in this browser only', gbMail: 'Leave your name and a line; it comes straight to me', gbSaved: 'Signed. Thank you', gbFail: 'Not sent. Please try again', gbNoWrite: 'You can read the notes here', gbLoading: 'Opening the guestbook…', gbBook: 'Guestbook', gbBookSub: 'sign your name', gbAnon: 'A guest',
     namePh: 'Your name', guideGlass: (n) => `${n ? n + ', ' : ''}take a glass first`, wallOut: ['A MEADOW PAST THE WINDOW', 'GO AND SIT OUTSIDE  →'], wallGb: ['THE GUESTBOOK IS ON THE TABLE', 'PICKED FLOWERS ARE TIED HERE'], posyTitle: 'Picked', posyBack: 'Go back inside and they become a bouquet', bqReady: 'Your bouquet is ready, on the guestbook stand', bqSave: 'Take the bouquet · save as wallpaper', bqSaved: 'Wallpaper saved', bqFail: 'Downloads are blocked here; try opening the page in a browser',
@@ -1085,7 +1085,8 @@ function applyLang() {
   const code = LANG === 'en' ? 'en' : SC ? 'sc' : 'tc', b = document.getElementById('lang');
   b.textContent = { tc: '繁', sc: '简', en: 'EN' }[code]; b.setAttribute('aria-label', tr('langLabel')); b.title = tr('langLabel');
   document.querySelectorAll('#lang-m button').forEach((x) => x.setAttribute('aria-current', String(x.dataset.l === code)));
-  langListeners.forEach((f) => f());
+  langListeners.forEach((f) => { try { f(); } catch (e) { console.error('language refresh', e); } });   // (one that fails must not keep the rest in the old language)
+  const en = document.getElementById('enter'); if (en) en.setAttribute('aria-label', LANG === 'en' ? 'Take a seat' : '入座');
 }
 function setLang(code) {   // 'tc' | 'sc' | 'en'
   const L = code === 'en' ? 'en' : 'zh'; if (L === LANG && (code === 'sc') === SC) return;
@@ -8453,6 +8454,7 @@ const Weather = (() => {
     touch();
   }
   btnW.addEventListener('click', () => set(!isRain));
+  { const f = () => { btnW.title = btnW.ariaLabel = isRain ? tr('wRain') : tr('wSun'); }; f(); langListeners.push(f); }
   function tick(now, dt) {
     const moving = Math.abs(goal - v) > 0.001;
     if (moving) v += (goal - v) * (1 - Math.exp(-dt * 0.9));
@@ -8492,6 +8494,7 @@ sndBtn.addEventListener('click', () => {
   const on = Sound.toggle();
   sndBtn.title = sndBtn.ariaLabel = tr(on ? 'sndOn' : 'sndOff'); sndBtn.setAttribute('aria-pressed', String(on));
 });
+{ const f = () => { sndBtn.title = sndBtn.ariaLabel = tr(sndBtn.getAttribute('aria-pressed') === 'false' ? 'sndOff' : 'sndOn'); }; f(); langListeners.push(f); }
 
 /* ---------- narration: a line at the bottom of the window for a place ----------
    Each place in the bar may have a line, spoken once the eye has arrived there (letters coming in one after another,
