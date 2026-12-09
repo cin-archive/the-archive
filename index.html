@@ -176,7 +176,7 @@ body.narr-on .out-hint { opacity: 0; }
 .narr span { opacity: 0; filter: blur(3px); transition: opacity .5s ease, filter .5s ease; }
 .narr.on span { opacity: 1; filter: none; transition-delay: calc(var(--i) * 45ms); }
 html:lang(en) .narr { font: italic 400 16px/1.8 "Bodoni Moda", Didot, Georgia, serif; letter-spacing: 0.02em; }
-@media (max-width: 640px) { .narr { font-size: 14px; } }
+@media (max-width: 640px) { .narr { font-size: 14px; left: 22px; right: 22px; width: auto; max-width: 440px; margin: 0 auto; transform: none; bottom: calc(34px + env(safe-area-inset-bottom, 0px)); padding: 10px 20px; line-height: 1.75; letter-spacing: 0.05em; } }
 @media (prefers-reduced-motion: reduce) { .narr span { transition: none; filter: none; } }
 .mark-sub { margin: 26px 0 0; display: grid; gap: 7px; justify-items: center; text-align: center; font-size: 13px; line-height: 1.5; letter-spacing: 0.16em; color: rgba(248, 242, 231, 0.92); text-shadow: 0 1px 10px rgba(30, 26, 20, 0.5); }
 .mark-sub b { font-weight: 400; letter-spacing: 0.3em; margin-right: -0.3em; }
@@ -424,7 +424,7 @@ body.intro .lang.ico { opacity: 0; pointer-events: none; }
 }
 /* ---- the polaroid wall, opened out: prints pinned all over a wall that you drag to look around; an index runs along the foot ---- */
 .wall { --tick: 112px; background: #f4f0e8; }
-.wa-stage { position: absolute; left: 0; right: 0; top: 0; bottom: var(--tick); overflow: hidden; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.wa-stage { position: absolute; left: 0; right: 0; top: 0; bottom: var(--tick); overflow: hidden; clip-path: inset(0); isolation: isolate; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
 .wa-stage.drag { cursor: grabbing; }
 .wa-head { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; pointer-events: none; width: min(720px, 86vw); z-index: 0; text-shadow: 0 0 18px #f4f0e8, 0 0 6px #f4f0e8; }   /* (under the prints; it fades once the wall is moved) */
 .wa-head small { display: block; font: 500 10px/1.6 "Bodoni Moda", serif; letter-spacing: 0.3em; color: #9a8d7c; }
@@ -440,6 +440,8 @@ body.intro .lang.ico { opacity: 0; pointer-events: none; }
 .wp p small { font: 500 8px/1 "Bodoni Moda", serif; letter-spacing: 0.16em; color: #9a8d7c; white-space: nowrap; }
 /* a brand's group on the wall: more prints, stickers, colour chips and notes in hand pinned around its cover */
 .wx { position: absolute; left: 0; top: 0; will-change: transform; }
+.wp.cull, .wx.cull { display: none; }
+@media (pointer: coarse) { .wx.thread { filter: none; } .wx.stk img, .wx.herb img { filter: none; } }
 .wx.pol { padding: 6px 6px 0; background: #fdfcf9; box-shadow: 0 1px 2px rgba(40, 30, 20, 0.1), 0 8px 20px rgba(40, 30, 20, 0.1); cursor: pointer; }
 .wp.pinned::before, .wx.pol::before { display: none; }
 .wx.pol::after { content: ""; position: absolute; left: 50%; top: -8px; width: 42%; height: 16px; transform: translateX(-50%) rotate(var(--tape, 2deg)); background: rgba(226, 214, 186, 0.72); }
@@ -511,8 +513,8 @@ body.intro .lang.ico { opacity: 0; pointer-events: none; }
 @media (max-width: 700px) { .wx.pol p { font-size: 11px; } .wx.pol p small { display: none; } }
 .wp .in { transition: transform .35s; } .wp:hover { z-index: 2; box-shadow: 0 2px 4px rgba(40, 30, 20, 0.12), 0 18px 36px rgba(40, 30, 20, 0.16); }
 .wp.loose:hover { box-shadow: none; } .wp.loose.bare:hover { z-index: auto; }   /* (a drawing straight on the wall: no paper edge shows up under the mouse) */
-.wa-back { position: absolute; z-index: 3; top: calc(16px + env(safe-area-inset-top, 0px)); right: calc(76px + env(safe-area-inset-right, 0px)); }
-.wa-ticker { position: absolute; left: 0; right: 0; bottom: 0; height: var(--tick); border-top: 1px solid rgba(42, 36, 29, 0.12); overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 0.5em; font-size: clamp(19px, 2.4vw, 31px); background: #f4f0e8; padding: 14px 0 env(safe-area-inset-bottom, 0px); }
+.wa-back { position: absolute; z-index: 3; background: rgba(244, 240, 232, 0.92); box-shadow: 0 2px 10px rgba(40, 30, 20, 0.08); top: calc(16px + env(safe-area-inset-top, 0px)); right: calc(76px + env(safe-area-inset-right, 0px)); }
+.wa-ticker { position: absolute; z-index: 4; background: #f4f0e8; left: 0; right: 0; bottom: 0; height: var(--tick); border-top: 1px solid rgba(42, 36, 29, 0.12); overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 0.5em; font-size: clamp(19px, 2.4vw, 31px); background: #f4f0e8; padding: 14px 0 env(safe-area-inset-bottom, 0px); }
 .wa-rows { display: contents; }
 .wa-ticker > small { position: absolute; left: 20px; top: 9px; font: 500 9px/1 "Bodoni Moda", serif; letter-spacing: 0.26em; color: #9a8d7c; }
 .wa-run { display: flex; flex: none; align-self: flex-start; align-items: center; white-space: nowrap; animation: waRun 110s linear infinite; }
@@ -1152,7 +1154,7 @@ const canvas = document.getElementById('c');
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: !LITE, powerPreference: LITE ? 'default' : 'high-performance' }); }
 catch (e) { document.getElementById('intro-note').textContent = tr('noWebgl'); throw e; }
-renderer.setPixelRatio(Math.min(devicePixelRatio, LITE ? 1 : 1.25));   // (adaptRes lowers this while frames are slow)
+renderer.setPixelRatio(Math.min(devicePixelRatio, LITE ? 1.6 : 1.25));   // (a phone's CSS pixel is small: it needs more of them to look sharp)   // (adaptRes lowers this while frames are slow)
 /* if the browser takes the GPU away (memory pressure, a long time in the background), reload into LITE instead of
    leaving a frozen, black table; a second loss within a minute stops reloading and just says so */
 canvas.addEventListener('webglcontextlost', (e) => {
@@ -4778,7 +4780,7 @@ addEventListener('resize', resize); resize();
 }
 /* adaptive resolution: while frames come back slow (a big screen, a modest GPU, the meadow in view), draw with
    fewer pixels; as soon as there is headroom, climb back to full sharpness */
-const BASE_DPR = Math.min(devicePixelRatio, 1.25);
+const BASE_DPR = Math.min(devicePixelRatio, LITE ? 1.6 : 1.25), RES_MIN = LITE ? 0.7 : 0.55;
 let resScale = 1, emaDt = 16, lastRenderT = 0, lastResChange = 0, rafN = 0, lastRenderRaf = -9;
 const farewellFlying = () => { try { return Farewell.active; } catch { return false; } };
 function adaptRes(now) {
@@ -4787,7 +4789,7 @@ function adaptRes(now) {
   if (now - lastResChange < 700) return;
   let s = resScale;
   if (ptToggle.checked) s = 1;
-  else if (emaDt > 22 && s > (camTween || farewellFlying() ? 0.9 : 0.55) && now - lastChange < 1200) s = Math.max(camTween || farewellFlying() ? 0.9 : 0.55, s * 0.85);   // (the paper dart's thin edges need the pixels)   // (only while moving; a glide between views stays nearly sharp)
+  else if (emaDt > 22 && s > (camTween || farewellFlying() ? 0.9 : RES_MIN) && now - lastChange < 1200) s = Math.max(camTween || farewellFlying() ? 0.9 : RES_MIN, s * 0.85);   // (the paper dart's thin edges need the pixels)   // (only while moving; a glide between views stays nearly sharp)
   else if (s < 1 && now - lastChange > 1200) s = 1;   // still: straight back to full sharpness (the still frames are few, and they refine)
   else if (emaDt < 18.5 && s < 1) s = Math.min(1, s * 1.08);
   if (Math.abs(s - resScale) < 0.01) return;
@@ -6214,18 +6216,23 @@ const Wall = (() => {
   }
   let rethread = true;
   function place() {
-    const W = stage.clientWidth, H = stage.clientHeight;
-    for (const k of cards) {
+    const W = stage.clientWidth, H = stage.clientHeight, MX = W * 0.2, MY = H * 0.2;
+    if (rethread) stage.querySelectorAll('.cull').forEach((e) => e.classList.remove('cull'));   // (the threads measure the prints: all of them in the page for that)
+    for (const [i, k] of cards.entries()) {
       const x = W / 2 + mod(k.fx * TW - TW / 2 + ox + TW / 2, TW) - TW / 2, y = H / 2 + mod(k.fy * TH - TH / 2 + oy + TH / 2, TH) - TH / 2;
       k.c.style.transform = k.off ? `translate3d(${(x + k.off[0] * k.w).toFixed(1)}px, ${(y + k.off[1] * k.w).toFixed(1)}px, 0) translate(-50%, -50%) rotate(${k.rot.toFixed(1)}deg)`
         : `translate3d(${(x - k.w / 2).toFixed(1)}px, ${(y - k.w * 0.6).toFixed(1)}px, 0) rotate(${k.rot.toFixed(1)}deg)`; k.x = x; k.y = y;
+      const [bx, by, bw, bh] = bbOf(i), L = x + bx * k.w, T = y + by * k.w;
+      k.vis = L < W + MX && L + bw * k.w > -MX && T < H + MY && T + bh * k.w > -MY;
     }
     for (const { e, g, parent: k } of extras) {
+      if (!rethread && e.classList.contains('cull') === k.vis) e.classList.toggle('cull', !k.vis);
       if (g.w && !e.style.width) { e.style.width = `${Math.round(g.w * k.w)}px`; if (g.t === 'thread') e.style.height = e.style.width; e.style.setProperty('--u', `${k.w}px`); }
       if (g.t === 'note' && !e.style.getPropertyValue('--u')) e.style.setProperty('--u', `${k.w}px`);
       e.style.transform = `translate3d(${(k.x + g.x * k.w).toFixed(1)}px, ${(k.y + g.y * k.w).toFixed(1)}px, 0) translate(${g.a === 'l' ? '0' : g.a === 'r' ? '-100%' : '-50%'}, -50%) rotate(${g.r || 0}deg)${g.s ? ` scale(${g.s})` : ''}`;
     }
-    if (rethread) { rethread = false; cards.forEach((k) => { if (k.ring) threads(k); }); }
+    if (rethread) { rethread = false; cards.forEach((k) => { if (k.ring) threads(k); }); place(); return; }
+    for (const k of cards) if (k.c.classList.contains('cull') === k.vis) k.c.classList.toggle('cull', !k.vis);
   }
   // a group's box on screen, where it is now
   const boxOn = (i) => { const k = cards[i], [bx, by, bw, bh] = bbOf(i); return [k.x + bx * k.w, k.y + by * k.w, bw * k.w, bh * k.w]; };
@@ -8616,11 +8623,14 @@ function lens(still) {
 const VOL_K = 0.9;
 
 const _lensV = new THREE.Vector2(), DOF_K = 5.5;
-let first = true, lastT = performance.now();
+let first = true, lastT = performance.now(), wasPaged = false;
 function frame() {
   requestAnimationFrame(frame); rafN++;
   const now = performance.now(), dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
   if (!ready) return;
+  // a full page (the wall, a project, a case) covers the table: stop drawing it until the page closes
+  if (document.body.classList.contains('paged')) { wasPaged = true; return; }
+  if (wasPaged) { wasPaged = false; touch(); }
   if (!Outdoors.away && stepZoom(dt)) touch();
   if (!Outdoors.away && stepWalk(dt)) touch();
   if ((!Outdoors.away || (Outdoors.over && Outdoors.active)) && !Farewell.active) controls.update();   // (outside, the orbit limits would drag the eye toward what it looks at)
