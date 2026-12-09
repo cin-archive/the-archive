@@ -456,8 +456,8 @@ body.intro .lang.ico { opacity: 0; pointer-events: none; }
 .wx.words em { display: inline-block; margin-top: calc(var(--u) * 0.04); font: 400 calc(var(--u) * 0.068)/1 "Archive Hand", "Caveat", cursive; font-style: normal; color: #b5452f; }
 .wx.words:hover em { text-decoration: underline; text-underline-offset: 4px; }
 .wx.thread { pointer-events: none; overflow: visible; z-index: 2; filter: drop-shadow(1.5px 4px 2.5px rgba(40, 25, 15, 0.32)); }
-.wx.thread path { fill: none; stroke: #b33a2a; stroke-width: 1.2px; vector-effect: non-scaling-stroke; opacity: 0.85; }
-.wx.thread .pin { fill: #c9a24a; stroke: #b8913c; stroke-width: 0.6px; stroke-linejoin: round; vector-effect: non-scaling-stroke; opacity: 1; transform-box: fill-box; transform-origin: 50% 50%; animation: wa-twinkle 4s ease-in-out infinite; }
+.wx.thread > path { fill: none; stroke: #b33a2a; stroke-width: 1.2px; vector-effect: non-scaling-stroke; opacity: 0.85; }
+.wx.thread .pin { opacity: 1; transform-box: fill-box; transform-origin: 50% 50%; animation: wa-twinkle 4s ease-in-out infinite; }
 @keyframes wa-twinkle { 0%, 70%, 100% { transform: scale(1) rotate(0deg); } 80% { transform: scale(1.28) rotate(8deg); } 88% { transform: scale(0.92) rotate(0deg); } }
 @media (prefers-reduced-motion: reduce) { .wx.thread .pin { animation: none; } }
 .wa-head { transition: opacity .6s; } .wa-head.gone { opacity: 0; }
@@ -469,8 +469,9 @@ body.intro .lang.ico { opacity: 0; pointer-events: none; }
 .wa-load small { display: block; font: 500 10px/1.6 "Bodoni Moda", serif; letter-spacing: 0.3em; color: #9a8d7c; }
 .wa-load h2 { margin: 10px 0 0; font: 400 clamp(30px, 4.4vw, 54px)/1.04 "Bodoni Moda", Didot, serif; color: #2a241d; }
 .wa-load svg { display: block; width: 100%; height: 34px; margin: 14px 0 4px; overflow: visible; }
-.wa-load svg path { fill: none; stroke: #b5452f; stroke-width: 1.4; stroke-linecap: round; filter: drop-shadow(1px 3px 2px rgba(40, 25, 15, 0.28)); }
-.wa-load svg .pin1, .wa-load svg .pin2 { fill: #c9a24a; stroke: none; } .wa-load svg .pin2 { opacity: 0; transition: opacity .3s; } .wa-load.full svg .pin2 { opacity: 1; }
+.wa-load .ln > svg:first-child path { fill: none; stroke: #b5452f; stroke-width: 1.4; stroke-linecap: round; filter: drop-shadow(1px 3px 2px rgba(40, 25, 15, 0.28)); }
+.wa-load .ln { position: relative; margin: 14px 0 4px; } .wa-load .ln svg { margin: 0; } .wa-load svg.pin1, .wa-load svg.pin2 { position: absolute; top: -13px; width: 50px; height: 50px; left: -23px; filter: drop-shadow(1px 3px 2px rgba(40, 25, 15, 0.3)); }
+.wa-load svg.pin2 { left: auto; right: -12px; top: -1px; width: 26px; height: 26px; opacity: 0; transform: scale(.4); transition: opacity .3s, transform .4s cubic-bezier(.3, 1.6, .5, 1); } .wa-load.full svg.pin2 { opacity: 1; transform: none; }
 .wa-load p { margin: 0; font: 400 18px "Archive Hand", "Caveat", cursive; color: #6b5e4f; } .wa-load p b { font-weight: 400; color: #b5452f; margin-left: .4em; }
 .wa-stage.arrive .wp, .wa-stage.arrive .wx:not(.thread) { animation: wa-pin .6s cubic-bezier(.2, .7, .3, 1.25) both; animation-delay: var(--d, 0s); }
 .wa-stage.arrive .wx.thread { animation: wa-fade .9s ease-out both; animation-delay: .9s; }
@@ -6035,6 +6036,30 @@ const WALL_GROUPS = {   // (a board per project: the words in the middle, the pr
   weiyi: {"cover": [-1.648, -0.779], "cw": 0.685, "crot": 2.1, "words": [-0.317, -0.367], "bb": [-0.779, -0.727, 2.423, 1.62], "items": [{"t": "pol", "x": -1.108, "y": -1.113, "w": 0.44, "r": -2.1, "src": "works/wall/weiyi/letter.jpg", "cap": ["給新年的一封信", "a letter to the new year"]}, {"t": "note", "x": -0.511, "y": -1.032, "r": -3.9, "text": ["紅包信封拆開，是品牌的故事", "open the red envelope: the story"]}]},
 };
 
+// a cast-metal star to pin with, drawn as SVG facets lit from the upper left: each arm a ridge, one side catching the light,
+// the other in shade, its edges drawn in so the points come out sharp. main = the big eight-pointed one, in deep yellow gold;
+// the others are four-pointed, slightly uneven, in pale champagne gold.
+function pinStar(x, y, R, main) {
+  const f = (v) => v.toFixed(3), L = [-0.6, -0.8];
+  const ramp = main ? [[110, 74, 10], [196, 146, 34], [248, 214, 110], [255, 246, 205]] : [[132, 106, 62], [198, 168, 112], [233, 214, 170], [252, 244, 222]];
+  const col = (b) => { b = Math.max(0, Math.min(1, b)); const i = Math.min(2, Math.floor(b * 3)), t = b * 3 - i, a = ramp[i], c = ramp[i + 1];
+    return `rgb(${a.map((v, j) => Math.round(v + (c[j] - v) * t)).join(',')})`; };
+  const arms = main ? [[-90, 1], [0, 0.86], [90, 1.02], [180, 0.84], [-45, 0.44], [45, 0.42], [135, 0.44], [225, 0.42]]
+                    : [[-92, 1], [-2, 0.74], [87, 1.06], [178, 0.7]];
+  const W = R * (main ? 0.2 : 0.27), out = [];
+  for (const [deg, len] of [...arms].sort((p, q) => p[1] - q[1])) {   // (the short spikes go behind the long arms)
+    const a = deg * Math.PI / 180, tx = x + Math.cos(a) * R * len, ty = y + Math.sin(a) * R * len, w = len < 0.6 ? W * 0.62 : W;
+    for (const sd of [-1, 1]) {
+      const b = a + sd * Math.PI / 4, wx = x + Math.cos(b) * w, wy = y + Math.sin(b) * w,
+            n = [Math.cos(a + sd * Math.PI / 2), Math.sin(a + sd * Math.PI / 2)], lit = 0.5 + 0.5 * (n[0] * L[0] + n[1] * L[1]) * 0.95,
+            qx = (tx + wx) / 2 + (x - (tx + wx) / 2) * 0.22, qy = (ty + wy) / 2 + (y - (ty + wy) / 2) * 0.22;   // (edge drawn in a little: a tapering point)
+      out.push(`<path fill="${col((lit - 0.5) * 1.4 + 0.52)}" d="M${f(x)},${f(y)} L${f(wx)},${f(wy)} Q${f(qx)},${f(qy)} ${f(tx)},${f(ty)}Z"/>`);
+    }
+    out.push(`<path fill="none" stroke="rgba(${main ? '255,248,215' : '255,250,235'},0.55)" stroke-width="${f(R * 0.035)}" stroke-linecap="round" d="M${f(x + Math.cos(a) * W * 0.6)},${f(y + Math.sin(a) * W * 0.6)} L${f(x + Math.cos(a) * R * len * 0.72)},${f(y + Math.sin(a) * R * len * 0.72)}"/>`);   // (light running down the ridge)
+  }
+  out.push(`<circle cx="${f(x - R * 0.03)}" cy="${f(y - R * 0.03)}" r="${f(R * 0.035)}" fill="rgba(255,252,235,0.8)"/>`);   // (the bright point where the arms meet)
+  return out.join('');
+}
 const Wall = (() => {
   const el = document.getElementById('wall'), stage = document.getElementById('wa-stage'), headEl = document.getElementById('wa-head'), run = document.getElementById('wa-run');
   const N = SMALL_WORKS.length, cards = [];
@@ -6129,9 +6154,8 @@ const Wall = (() => {
   const mod = (a, b) => ((a % b) + b) % b;
   // the red thread: pin to pin round the ring of prints, bowed out so it never crosses the words
   function threads(k) {
-    const star = (x, y, R) => { const f = (v) => v.toFixed(3); return `M${f(x)},${f(y - R)} Q${f(x)},${f(y)} ${f(x + R)},${f(y)} Q${f(x)},${f(y)} ${f(x)},${f(y + R)} Q${f(x)},${f(y)} ${f(x - R)},${f(y)} Q${f(x)},${f(y)} ${f(x)},${f(y - R)}Z`; };
     const u = k.w, [wx, wy] = k.words || [0, 0];   // (worked out round the words, wherever they were put)
-    let pins = k.ring.map((r) => [r.g.x - wx, r.g.y - r.e.offsetHeight / 2 / u + 0.035 - wy]);
+    let pins = k.ring.map((r, i) => [r.g.x - wx, r.g.y - r.e.offsetHeight / 2 / u + 0.035 - wy, !i]);   // (the first, on the cover, is the big main pin)
     // one thread strung round the prints in the order they sit about the words, starting after the widest gap so it never doubles back across
     if (pins.length > 2) { pins.sort((p, q) => Math.atan2(p[1], p[0]) - Math.atan2(q[1], q[0])); const an = pins.map((p) => Math.atan2(p[1], p[0]));
       let gi = 0, gap = -1; an.forEach((v, i) => { const d = i ? v - an[i - 1] : v + 2 * Math.PI - an[an.length - 1]; if (d > gap) { gap = d; gi = i; } }); pins = pins.slice(gi).concat(pins.slice(0, gi)); }
@@ -6142,8 +6166,8 @@ const Wall = (() => {
       const cands = [[mx, my]].concat([0.25, 0.5, 0.8, 1.1, 1.5].map((f) => [mx + mx / L * f, my + my / L * f]))   // (straight where it can be; bowed out only round the words)
         .concat([[mx, -1.1], [mx, -1.4], [mx, 1.2], [mx, 1.5], [x2, y1 - 0.4], [x1, y2 - 0.4]]);
       const c = cands.find(([cx, cy]) => clear(x1, y1, cx, cy, x2, y2)); if (c) segs.push(`<path d="M${(x1 + wx).toFixed(3)},${(y1 + wy).toFixed(3)} Q${(c[0] + wx).toFixed(3)},${(c[1] + wy).toFixed(3)} ${(x2 + wx).toFixed(3)},${(y2 + wy).toFixed(3)}"/>`); }
-    pins = pins.map(([x, y]) => [x + wx, y + wy]);
-    k.th.innerHTML = segs.join('') + pins.map(([x, y], i) => `<path class="pin" style="animation-delay:${(-i * 1.37 % 4).toFixed(2)}s" d="${star(x, y, 0.042)}"/>`).join('');   // (pinned with the house's four-pointed star, not a round pin)
+    pins = pins.map(([x, y, m]) => [x + wx, y + wy, m]);
+    k.th.innerHTML = segs.join('') + pins.sort((p, q) => p[2] - q[2]).map(([x, y, m], i) => `<g class="pin${m ? ' main' : ''}" style="animation-delay:${(-i * 1.37 % 4).toFixed(2)}s">${pinStar(x, y, m ? 0.1 : 0.056, m)}</g>`).join('');   // (pinned with the house's four-pointed star, not a round pin)
   }
   let rethread = true;
   function place() {
@@ -6253,7 +6277,7 @@ const Wall = (() => {
   }
   // the first time in, wait for every print to arrive behind a loading card, then pin them all up from the middle out
   const loadEl = document.createElement('div'); loadEl.className = 'wa-load';
-  loadEl.innerHTML = '<div><small></small><h2>Spark the clue</h2><svg viewBox="0 0 400 34" preserveAspectRatio="none"><path d="M8,12 Q200,30 392,12" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path class="pin1" d="M8,6.5 Q8,12 13.5,12 Q8,12 8,17.5 Q8,12 2.5,12 Q8,12 8,6.5Z"/><path class="pin2" d="M392,6.5 Q392,12 397.5,12 Q392,12 392,17.5 Q392,12 386.5,12 Q392,12 392,6.5Z"/></svg><p><span></span><b>0%</b></p></div>';
+  loadEl.innerHTML = '<div><small></small><h2>Spark the clue</h2><div class="ln"><svg viewBox="0 0 400 34" preserveAspectRatio="none"><path d="M8,12 Q200,30 392,12" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></svg><svg class="pin1" viewBox="-1 -1 2 2">' + pinStar(0, 0, 0.95, true) + '</svg><svg class="pin2" viewBox="-1 -1 2 2">' + pinStar(0, 0, 0.95, false) + '</svg></div><p><span></span><b>0%</b></p></div>';
   el.appendChild(loadEl); let loaded = false, loading = null;
   function load() {
     if (loaded) return Promise.resolve(); if (loading) return loading;
