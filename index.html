@@ -8,8 +8,8 @@
   "three": "./lib/three/three.module.min.js",
   "three/addons/": "./lib/three/addons/",
   "three/examples/jsm/": "./lib/three/addons/",
-  "three-mesh-bvh": "https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js",
-  "three-gpu-pathtracer": "https://cdn.jsdelivr.net/npm/three-gpu-pathtracer@0.0.23/build/index.module.js"
+  "three-mesh-bvh": "./lib/vendor/three-mesh-bvh.module.js",
+  "three-gpu-pathtracer": "./lib/vendor/three-gpu-pathtracer.module.js"
 } }
 </script>
 <link rel="modulepreload" href="lib/three/three.module.min.js">
@@ -28,14 +28,12 @@
 <link rel="preload" href="lib/three/draco/draco_decoder.wasm" as="fetch" crossorigin>
 <link rel="preload" href="bake/lm_atlas_R.png" as="image" crossorigin>
 <link rel="preload" href="bake/lm_atlas_S.png" as="image" crossorigin>
-<link rel="preload" href="bake/lm_atlas_T.png" as="image" crossorigin>
-<link rel="preload" href="bake/lm_cloth_0.png" as="image" crossorigin>
+<script>/* the two big lightmaps: phones and tablets get half-size copies (see LITE) */
+{ const q = new URLSearchParams(location.search), lite = !q.has('hq') && (q.has('lite') || matchMedia('(pointer: coarse)').matches || (navigator.deviceMemory || 8) <= 4);
+  for (const f of ['lm_atlas_T.png', 'lm_cloth_0.png']) document.write('<link rel="preload" href="bake/' + (lite ? 'lite/' : '') + f + '" as="image" crossorigin>'); }</script>
 <link rel="preload" href="bake/lm_floor_0.png" as="image" crossorigin>
 <link rel="preload" href="bake/lm_stand_0.png" as="image" crossorigin>
 <link rel="preload" href="bake/sky_1k.txt" as="fetch" crossorigin>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three-gpu-pathtracer@0.0.23/build/index.module.js">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&family=Noto+Sans+SC:wght@400;500&family=Federo&family=Marcellus&family=Share+Tech+Mono&family=Noto+Sans+TC:wght@400;500&family=Bodoni+Moda:opsz,wght@6..96,400&family=Pinyon+Script&family=Caveat:wght@500&display=swap" media="print" onload="this.media='all'">
 <style>
@@ -974,7 +972,17 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
-import { WebGLPathTracer, GradientEquirectTexture } from 'three-gpu-pathtracer';
+// (the path tracer is loaded only when the visitor turns it on: see loadPathTracer)
+
+/* LITE: phones and tablets (and any device that has already lost its GPU once this visit). Their browsers allow a
+   tab only a few hundred MB of graphics memory before they kill it, so the same table is laid with smaller
+   textures, shadows and reflections. ?hq forces the full set, ?lite the light one. */
+const LITE = (() => { const q = new URLSearchParams(location.search);
+  if (q.has('hq')) return false; if (q.has('lite')) return true;
+  let lost = false; try { lost = sessionStorage.getItem('cin-gl-lost') === '1'; } catch {}
+  return lost || matchMedia('(pointer: coarse)').matches || (navigator.deviceMemory || 8) <= 4; })();
+const TEX_MAX = LITE ? 512 : 4096;
+const LM_LITE = new Set(['lm_atlas_T.png', 'lm_cloth_0.png']);   // (half-size copies in bake/lite/)
 
 const TOP = 0.75;               // table-top height (m)
 const TAU = Math.PI * 2;
@@ -998,6 +1006,7 @@ function fbm(x, y, seed = 1, oct = 4, p = 1 << 20) {
   return s / n;
 }
 function canvasTex(size, draw, srgb = true, repeat = [1, 1]) {
+  size = Math.min(size, TEX_MAX);
   const c = document.createElement('canvas'); c.width = c.height = size;
   draw(c.getContext('2d'), size);
   const t = new THREE.CanvasTexture(c);
@@ -1141,9 +1150,20 @@ function liquid(inner, fill, shrink = 0.0007) {
 /* ---------- renderer / scene ---------- */
 const canvas = document.getElementById('c');
 let renderer;
-try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); }
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: !LITE, powerPreference: LITE ? 'default' : 'high-performance' }); }
 catch (e) { document.getElementById('intro-note').textContent = tr('noWebgl'); throw e; }
-renderer.setPixelRatio(Math.min(devicePixelRatio, 1.25));   // (adaptRes lowers this while frames are slow)
+renderer.setPixelRatio(Math.min(devicePixelRatio, LITE ? 1 : 1.25));   // (adaptRes lowers this while frames are slow)
+/* if the browser takes the GPU away (memory pressure, a long time in the background), reload into LITE instead of
+   leaving a frozen, black table; a second loss within a minute stops reloading and just says so */
+canvas.addEventListener('webglcontextlost', (e) => {
+  e.preventDefault();
+  let last = 0; try { last = +sessionStorage.getItem('cin-gl-lost-t') || 0; sessionStorage.setItem('cin-gl-lost', '1'); sessionStorage.setItem('cin-gl-lost-t', Date.now()); } catch {}
+  const note = document.createElement('div'); note.id = 'gl-lost';
+  note.style.cssText = 'position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(242,241,236,.92);font:15px/1.6 serif;color:#333;text-align:center;padding:24px';
+  note.textContent = LANG === 'en' ? 'The table needs a moment to be laid again — tap to reload.' : '餐桌需要重新擺放 — 輕觸重新載入';
+  note.onclick = () => location.reload(); document.body.appendChild(note);
+  if (Date.now() - last > 60000) { const go = () => { if (!document.hidden) location.reload(); }; setTimeout(go, 800); document.addEventListener('visibilitychange', go); }
+}, false);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.VSMShadowMap;
 renderer.shadowMap.autoUpdate = false;   // the sun only moves when the slider moves; re-render shadows then
@@ -1190,7 +1210,7 @@ controls.rotateSpeed = 0.5; controls.zoomSpeed = 0.8; controls.panSpeed = 0.5;
   wallGlow.position.set(0.5, 1, -4.9); g.add(wallGlow);
   const table = new THREE.Mesh(new THREE.CircleGeometry(2.2, 48), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.5, 0.43, 0.35) }));
   table.position.y = -1.2; table.rotation.x = -Math.PI / 2; g.add(table);
-  var glassEnv = pm.fromScene(g, 0).texture;
+  var glassEnv = pm.fromScene(g, 0).texture; pm.dispose();
   // the same studio as a plain cube map, rendered once, for the lightweight glass shader
   const cubeRT = new THREE.WebGLCubeRenderTarget(128, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
   new THREE.CubeCamera(0.1, 20, cubeRT).update(renderer, g);
@@ -2197,7 +2217,7 @@ const FORTUNE = { cookies: [], active: false };
   block.renderOrder = 3;
   // the polished face toward the guest is a real mirror: it re-renders what stands in front of it (the jellies on the
   // cloth, the table) from the mirrored eye, tinted like steel
-  const mirror = new Reflector(new THREE.PlaneGeometry(BL - 0.002, BH - 0.002), { textureWidth: 1024, textureHeight: 512, color: 0xa9adb4, clipBias: 0.002 });
+  const mirror = new Reflector(new THREE.PlaneGeometry(BL - 0.002, BH - 0.002), { textureWidth: LITE ? 512 : 1024, textureHeight: LITE ? 256 : 512, color: 0xa9adb4, clipBias: 0.002, multisample: LITE ? 0 : 4 });
   mirror.position.set(0, BH / 2, BW / 2 + 0.0004); mirror.camera.layers.enable(1); dish.add(mirror);
   const cherryGeo = new THREE.SphereGeometry(0.0105, 40, 24);
   { const p = cherryGeo.attributes.position; for (let i = 0; i < p.count; i++) { const X = p.getX(i), Y = p.getY(i), Z = p.getZ(i), r2 = X * X + Z * Z;
@@ -2263,7 +2283,7 @@ const L_REFL = 20;
   let reflecting = false, lit = false; const _cc = new THREE.Color();
   const mirrorOn = (no, geo, y, { k = 0.85, res = 512, round = true, asp = 1 } = {}) => {
     const d = DISH_LABELS.find((e) => e.no === no); if (!d) return;
-    const m = new Reflector(geo, { textureWidth: res, textureHeight: res, color: 0xc9ced6, clipBias: 0.0005, shader });
+    const m = new Reflector(geo, { textureWidth: LITE ? res >> 1 : res, textureHeight: LITE ? res >> 1 : res, color: 0xc9ced6, clipBias: 0.0005, shader, multisample: LITE ? 0 : 4 });
     m.material.transparent = true; m.material.depthWrite = false; m.material.uniforms.uK.value = k; m.material.uniforms.uRound.value = round ? 1 : 0; m.material.uniforms.uAsp.value = asp;
     m.rotation.x = -Math.PI / 2; m.position.y = y; m.renderOrder = 1; m.userData.noBake = 'live';
     d.group.traverse((o) => { if (o.isMesh && (o.layers.mask & 1)) o.layers.enable(L_REFL); });   // (glass and jelly live on their own layers: left out)
@@ -3901,13 +3921,13 @@ function renderRaster() {
 const L_CAPTURE = 3, L_HIDDEN = 5;
 const depthTex = new THREE.DepthTexture(1, 1);
 captureRT.depthTexture = depthTex;
-const roomRT = new THREE.WebGLCubeRenderTarget(512, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
+const roomRT = new THREE.WebGLCubeRenderTarget(LITE ? 256 : 512, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
 const roomCam = new THREE.CubeCamera(0.03, 20, roomRT);
 roomCam.position.set(0.0, TOP + 0.3, 0.12); scene.add(roomCam);   // sees layer 0 only: no glass bodies
 /* reflection probes: one cube capture per zone (the dining table, the flower stand), each parallax-corrected
    against the glasshouse's box, so a reflection of the curtain or the stand sits where that thing really is
    instead of sliding with the camera. Every shiny material takes the probe of the zone it stands in. */
-const standRT = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
+const standRT = new THREE.WebGLCubeRenderTarget(LITE ? 128 : 256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
 const standCam = new THREE.CubeCamera(0.03, 20, standRT);
 standCam.position.set(GB_TABLE.x + 0.75, TOP + 0.55, GB_TABLE.z); scene.add(standCam);   // (in front of the stand and above its vases: from among the stems the vases would refract close-ups of stems)
 const PROBE_BOX = { min: new THREE.Vector3(ROOM.xl, 0, ROOM.zb), max: new THREE.Vector3(ROOM.xr, ROOM.h + ROOM.ridge * 0.6, ROOM.zf) };
@@ -4570,7 +4590,7 @@ fill.position.set(-2, 1.6, 2.5); scene.add(fill);
 // Matches the baked morning sun (bake/bake.py); it now only lights the unbaked pieces: glass, wine, limes.
 const sun = new THREE.DirectionalLight(new THREE.Color(1.0, 0.78, 0.52), 3.4);   // golden hour
 sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.mapSize.setScalar(LITE ? 1024 : 2048);
 Object.assign(sun.shadow.camera, { left: -3.2, right: 3.2, top: 3.2, bottom: -3.2, near: 0.5, far: 16 });
 sun.shadow.radius = 5; sun.shadow.blurSamples = 12; sun.shadow.bias = -0.0005;
 sun.shadow.camera.layers.enable(L_GLASS); sun.shadow.camera.layers.enable(L_LIQUID);
@@ -4644,7 +4664,11 @@ setSun(0);
    While the view moves we rasterize (fast). Once it has been still for IDLE ms we build the BVH (first time only)
    and accumulate path-traced samples until MAX_SAMPLES, then stop drawing entirely. */
 const IDLE = 450, MAX_SAMPLES = 256;
-const pt = new WebGLPathTracer(renderer);
+let pt = null, ptSky = null;
+async function loadPathTracer() {
+  if (pt) return;
+  const { WebGLPathTracer, GradientEquirectTexture } = await import('three-gpu-pathtracer');
+  pt = new WebGLPathTracer(renderer);
 pt.bounces = 4;
 pt.transmissiveBounces = 8;
 pt.filterGlossyFactor = 0.5;
@@ -4655,8 +4679,9 @@ pt.tiles.set(3, 3);                       // spread each sample over 9 frames so
 pt.rasterizeSceneCallback = () => renderRaster();
 
 // Sky seen through the window. The room is closed, so this only lights what comes in through the opening.
-const ptSky = new GradientEquirectTexture(64);
+ptSky = new GradientEquirectTexture(64);
 ptSky.topColor.set(0xdfe8ef); ptSky.bottomColor.set(0x8a8070); ptSky.exponent = 1.5; ptSky.update();
+}
 
 // Soft studio-style fill from behind the camera, used only by the path tracer
 // (it stands in for the raster hemisphere light, which the path tracer does not support).
@@ -5139,7 +5164,7 @@ async function loadBaked() {
   bakeTargets();                               // (names the objects the bake lit, exactly as the export did)
   const byName = {};
   scene.traverse((o) => { if (o.isMesh && o.name) byName[o.name] = o; });
-  const lmCache = new Map(), lmTex = (file) => { if (!lmCache.has(file)) lmCache.set(file, loader.loadAsync(`bake/${file}`).then((t) => { t.colorSpace = THREE.SRGBColorSpace; t.channel = 1; return t; })); return lmCache.get(file); };
+  const lmCache = new Map(), lmTex = (file) => { if (!lmCache.has(file)) lmCache.set(file, loader.loadAsync(`bake/${LITE && LM_LITE.has(file) ? 'lite/' : ''}${file}`).then((t) => { t.colorSpace = THREE.SRGBColorSpace; t.channel = 1; return t; })); return lmCache.get(file); };
   const matCache = new Map();
   await Promise.all(meta.objects.map(async (ob) => {
     const mesh = byName[ob.name];
@@ -8394,7 +8419,7 @@ const SkyPhoto = (() => {
     if (ready) captureRoom(); else { const w = setInterval(() => { if (ready) { clearInterval(w); captureRoom(); } }, 300); }
     touch();
     // the sharper photograph for the visible sky, matched in brightness to the HDRI
-    new THREE.TextureLoader().load('bake/sky_4k.jpg', (jt) => {
+    if (!LITE) new THREE.TextureLoader().load('bake/sky_4k.jpg', (jt) => {
       Object.assign(jt, { colorSpace: THREE.SRGBColorSpace, minFilter: THREE.LinearFilter, generateMipmaps: false, anisotropy: 8 });
       const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128; const cg = cv.getContext('2d'); cg.drawImage(jt.image, 0, 0, 256, 128);
       const px = cg.getImageData(0, 0, 256, 60).data; let m = 0, k = 0; const lin = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
@@ -8626,7 +8651,8 @@ function frame() {
     if (!ptBuilt) {
       if (!ptBuilding) {                  // let the status paint before the (blocking) BVH build
         ptBuilding = true; setStatus(tr('stBuild'));
-        setTimeout(() => { buildPathTracer(); ptBuilding = false; touch(); lastChange = 0; }, 30);
+        loadPathTracer().then(() => new Promise((ok) => setTimeout(ok, 30))).then(() => { buildPathTracer(); ptBuilding = false; touch(); lastChange = 0; })
+          .catch((e) => { console.warn('path tracer unavailable', e); ptBuilding = false; ptToggle.checked = false; touch(); });
       }
       return;
     }
