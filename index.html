@@ -5297,7 +5297,7 @@ const WORKS = [                      // fill in titles, notes and links as the w
 ];
 const courseOff = (d) => !!WORKS[d.no - 1]?.off;                                   // a course set aside for now
 const courseNo = (no) => WORKS.slice(0, no - 1).filter((w) => !w.off).length + 1;   // its number as served (01–04)
-const MORE_URL = '';                 // "more from the archive"
+const MORE_URL = 'works/packaging/index.html';   // "more from the archive": the packaging work, a site of its own
 const Book = (() => {
   /* the long menu card in front of the guest, a lime resting on it (as at a set table). Click it to sit over it
      and read; click a course to hold that dish up; "more works" leads further into the archive. Beside it, the
@@ -5374,7 +5374,7 @@ const Book = (() => {
     const py = (1 - hit.uv.y) * CH, row = rows.find((r) => py >= r.y0 && py <= r.y1);
     if (!row) return;
     if (row.i === 'globe') { if (CUTE.globe) leave(() => CUTE.globe.go()); return; }
-    if (row.i === 'more') { if (MORE_URL) window.open(MORE_URL, '_blank', 'noopener'); else flashHint(tr('noLink')); return; }
+    if (row.i === 'more') { if (MORE_URL) leave(() => Folio.open({ kicker: ['更多作品', 'More work'], title: ['包裝設計', 'Packaging'], site: MORE_URL })); else flashHint(tr('noLink')); return; }
     const d = DISH_LABELS.find((x) => x.no === row.i + 1);
     if (d) leave(() => Inspect.open(d));
   }
