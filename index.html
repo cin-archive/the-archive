@@ -1763,10 +1763,10 @@ const DISH_LABELS = [];               // { lines, group, anchor } — a handwrit
   put(new THREE.CylinderGeometry(0.0016, 0.0016, 0.006, 12).translate(0, 0.088, 0), pickGold, 0, 0, 0, pick);   // the finial
   CRYSTALS.push({ parent: pick, pos: [0, 0.046, 0], rot: [0.3, 0.2, 0.5], seed: 23, radii: [0.0085, 0.0075, 0.008], flat: 0.0065, tint: [0.4, 0.4, 0.5], milk: 0.0 });
 
-  DISH_LABELS.push({ no: 2, lines: ['沉靜'], linesEn: ['Stillness'], titleEnLayout: ['STILLNESS', 'soak'], accent: '#7a4652',
+  DISH_LABELS.push({ no: 2, lines: ['沉靜'], linesEn: ['Stillness'], titleEnLayout: ['STILLNESS', 'votive'], accent: '#7a4652',
     group: dish, anchor: new THREE.Vector3(x - 0.02, TOP + 0.22, z),
-    text: ['SOAK 是一個關於水晶冥想的體驗網站。'],
-    textEn: ['SOAK is a website for an experience of crystal meditation.'] });
+    text: ['光諭 VOTIVE 是一顆會回答你的寶石。十五個問題，每個答案化成一枚元素落進晶體；按住它，光從上面落下，給你一句只屬於你的神諭。', '凝印後能存成動態桌布，帶走這一刻。'],
+    textEn: ['VOTIVE is a gem that answers back. Fifteen questions, and each answer drops an element into the crystal; hold it, light falls from above, and it gives you an oracle of your own.', 'Once sealed, it can be saved as a moving wallpaper.'] });
   TABLE_ITEMS.push([x, z, 0.065], [x + gx, z + gz, 0.035]);
 }
 // 03 — 津楚香舖: on a clear acrylic riser, a wide rustic plate (bronze glaze, scorched patches) with a round of
@@ -5285,7 +5285,8 @@ function captureRoom() {
 const WORKS = [                      // fill in titles, notes and links as the works are ready; a url opens that work's own site (works/…) in the folio
   { title: '承古', en: 'Heritage', note: '青花高足杯盛陳皮梨凍，山楂與茶凍。', noteEn: 'Pear jelly with tangerine peel in a blue-and-white stem cup; hawthorns, tea jelly.', url: 'works/yuyao/',
     site: ['同仁堂｜御藥傳奇－故宮特展', 'Tong Ren Tang: Legends of Imperial Medicine, the Palace Museum exhibition'] },
-  { title: '沉靜', en: 'Stillness', note: '水晶冥想的體驗網站。', noteEn: 'An experience of crystal meditation.', url: '', off: true },   // (off: not on the menu, its dish not touchable, for now)
+  { title: '沉靜', en: 'Stillness', note: '光諭：回答十五問，凝成一顆靈魂寶石。', noteEn: 'VOTIVE: fifteen questions, sealed into a soul gem.', url: 'works/votive/',
+    site: ['光諭 VOTIVE', 'VOTIVE · Oracle of Light'] },   // (the crystal on the pick: VOTIVE hangs here; votive/web/build_web.py makes works/votive/)
   { title: '候香', en: 'Waiting', note: '讓等待成為一段可被設計的體驗。', noteEn: 'Waiting, made into an experience worth attention.', url: 'works/jinchu/',
     site: ['津楚香舖', 'Jinchu Incense House'] },
   { title: '煥新', en: 'Renewal', note: '同仁堂前門藥店中央區改造。', noteEn: 'The central hall of Tong Ren Tang’s Qianmen pharmacy.', url: 'works/qianmen/',
@@ -5705,7 +5706,7 @@ const Inspect = (() => {
   const frameBox = document.getElementById('ds-frame');
   function loadSite() {
     if (!cur?.site || cur.loaded) return; cur.loaded = true;
-    const f = document.createElement('iframe'); f.title = $('ds-name').textContent; f.src = withLang(cur.site.url);
+    const f = document.createElement('iframe'); f.title = $('ds-name').textContent; f.allow = 'fullscreen; accelerometer; gyroscope'; f.src = withLang(cur.site.url);
     let shown = false;
     const show = () => { if (shown || !f.isConnected) return; shown = true; frameBox.classList.add('ready');
       try { const w = f.contentWindow;
@@ -6023,7 +6024,7 @@ const Folio = (() => {
     cur = p; active = 0; el.classList.toggle('site', !!p.site); paint(); el.classList.add('on'); el.setAttribute('aria-hidden', 'false'); paged();
     if (p.site) {                                        // the work's own site, in a frame; Esc inside it puts it down too
       siteBox.classList.remove('ready'); siteBox.replaceChildren();
-      const f = document.createElement('iframe'); f.title = L2(p.title); f.src = withLang(p.site);
+      const f = document.createElement('iframe'); f.title = L2(p.title); f.allow = 'fullscreen; accelerometer; gyroscope'; f.src = withLang(p.site);
       f.addEventListener('load', () => { siteBox.classList.add('ready');
         try { f.contentWindow.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); }); } catch (e) {} f.focus(); });
       siteBox.append(f); return;
